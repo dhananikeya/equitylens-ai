@@ -1847,6 +1847,10 @@ except pd.errors.ParserError:
         on_bad_lines="skip"
     )
 
+# Retain the existing coverage identifiers temporarily, but do not expose
+# any Finviz-derived numeric market fields while licensing is under review.
+company_universe = company_universe.reindex(columns=["Ticker", "Company", "Sector", "Industry", "Country"])
+
 required_universe_columns = {
     "Ticker", "Company", "Sector", "Industry", "Country"
 }
@@ -1934,13 +1938,9 @@ for _, _row in company_universe.iterrows():
     company_s1[_key] = _s1_by_ticker.get(_ticker, {})
     _company_key_by_ticker[_ticker] = _key
 
-public_market_data_enabled = True
+public_market_data_enabled = False  # Pending public-display permission
 
-public_finviz_data_enabled = bool(
-    st.secrets.get("PUBLIC_FINVIZ_DATA_ENABLED", False)
-    or st.secrets.get("FINVIZ_API_KEY")
-    or st.secrets.get("FINVIZ_EXPORT_URL")
-)
+public_finviz_data_enabled = False  # Pending explicit public-display permission
 
 industries = sorted({
     item.get("industry", "Unclassified")
