@@ -6,11 +6,17 @@ import "./style.css";
 
 import dataset from "./company-data.json";
 const companies = dataset.companies;
-const types = ["SEC filings","Financial metrics","Industry"];
+const types = ["SEC filings","Financial metrics","Industry","Risk themes"];
+const money = value => new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2}).format(value);
+function Metrics({title,record}){
+ if(!record || !Object.keys(record.values).length) return <p>{title}: No available records.</p>;
+ return <section><H5>{title}</H5><p className="muted">Period: {record.period || "Not specified"} {record.label || ""} · Values in source dataset units</p><table className="bp6-html-table bp6-html-table-striped"><tbody>{Object.entries(record.values).map(([k,v])=><tr key={k}><th>{k.replaceAll("_"," ")}</th><td>{money(v)}</td></tr>)}</tbody></table>{record.source && <a href={record.source} target="_blank" rel="noreferrer">Source filing</a>}</section>;
+}
 function App(){
  const [ticker,setTicker]=useState(companies.some(c=>c.ticker==="AAPL")?"AAPL":companies[0].ticker);
  const [selected,setSelected]=useState("SEC filings");
  const company=companies.find(c=>c.ticker===ticker);
+ const peers=companies.filter(c=>c.ticker!==ticker && company.industry && c.industry===company.industry);
  const url=company.cik?"https://www.sec.gov/edgar/browse/?CIK="+company.cik:null;
  return <main className="bp6-dark">
  <Navbar><Navbar.Group><Navbar.Heading>EquityLens / Intelligence</Navbar.Heading><Tag minimal>{companies.length} companies</Tag></Navbar.Group></Navbar>
@@ -21,7 +27,7 @@ function App(){
  <div className="layout"><Card><H3>{company.name}</H3><Tag>{company.ticker}</Tag> <Tag minimal>CIK {company.cik}</Tag>
  <div className="relationships">{types.map(type=><Button key={type} active={type===selected} onClick={()=>setSelected(type)}>{type}</Button>)}</div>
  <p className="muted">Select a related entity to inspect its source or status. SEC snapshot: {dataset.generatedAt || "Unknown"}</p></Card>
- <Card><H5>{selected}</H5>{selected==="SEC filings"?<><p>Inspect the original SEC company filing index.</p>{company.latestFiling && <p>Latest recorded filing: {company.latestFiling.form} · {company.latestFiling.date} {company.latestFiling.url && <a href={company.latestFiling.url} target="_blank" rel="noreferrer">View filing</a>}</p>}{url && <a href={url} target="_blank" rel="noreferrer">Open SEC EDGAR filings</a>}<p>SEC status: {company.secStatus}</p></>:selected==="Industry"?<p>{company.industry || "Unavailable"} · {company.sector || "Unavailable"}</p>:<p>Not loaded. Financial values will be connected to the existing EquityLens SEC pipeline in the next phase.</p>}</Card></div>
+ <Card><H5>{selected}</H5>{selected==="SEC filings"?<><p>Inspect the original SEC company filing index.</p>{company.latestFiling && <p>Latest recorded filing: {company.latestFiling.form} · {company.latestFiling.date} {company.latestFiling.url && <a href={company.latestFiling.url} target="_blank" rel="noreferrer">View filing</a>}</p>}{url && <a href={url} target="_blank" rel="noreferrer">Open SEC EDGAR filings</a>}<p>SEC status: {company.secStatus}</p></>:selected==="Industry"?<><p>{company.industry || "Unavailable"} · {company.sector || "Unavailable"}</p><H5>Same-industry companies ({peers.length})</H5><p className="muted">Classification matches, not verified direct competitors.</p><div className="relationships">{peers.map(p=><Button key={p.ticker} small onClick={()=>setTicker(p.ticker)}>{p.ticker}</Button>)}</div></>:selected==="Risk themes"?<>{company.research?<><p>{company.research.businessModel}</p><ul>{company.research.risks.map((risk,i)=><li key={i}>{risk}</li>)}</ul><p className="muted">Existing EquityLens research summaries, not verbatim disclosures.</p>{company.research.source && <a href={company.research.source} target="_blank" rel="noreferrer">Source filing</a>}</>:<p>No curated risk research available.</p>}</>:<><Metrics title="Annual financials" record={company.annual}/><Metrics title="Latest quarter" record={company.quarterly}/><Metrics title="Capital structure" record={company.capital}/></>}</Card></div>
  <footer>Educational research only. Not investment advice. Built using Palantir's open-source Blueprint UI toolkit; not affiliated with Palantir.</footer></section></main>;
 }
 createRoot(document.getElementById("root")).render(<App/>);
