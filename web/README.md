@@ -1,0 +1,2 @@
+# EquityLens V2 web preview
+Next.js static export using public repository snapshots. Run from this directory with Node 22 and Python 3: `npm install`, then `npm run dev`. `npm run build` generates `out/` for static hosting. No backend, API key or subscription required for this preview. Home, research and the approved Blueprint graph are implemented; remaining Streamlit sections are not migrated. No production deployment yet.
