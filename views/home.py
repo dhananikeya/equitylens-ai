@@ -1,4 +1,5 @@
 import streamlit as st
+import streamlit.components.v1 as components
 
 
 
@@ -12,6 +13,12 @@ def render_home(
     navigate_to,
     research_link,
 ):
+    st.caption("Market ticker · TradingView · Quote timing varies by exchange; data may be delayed.")
+    components.html(
+        "<!doctype html><html lang=\"en\"><head><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style>body{margin:0;background:#091318;color:#a9b8c7;font:12px Arial,sans-serif}a{color:#6ed9c6}</style></head><body><div class=\"tradingview-widget-container\"><div class=\"tradingview-widget-container__widget\"></div><div class=\"tradingview-widget-copyright\"><a href=\"https://www.tradingview.com/markets/\" rel=\"noopener nofollow\" target=\"_blank\"><span class=\"blue-text\">Market ticker</span></a><span class=\"trademark\"> by TradingView</span></div><script type=\"text/javascript\" src=\"https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js\" async>{\"symbols\":[{\"proName\":\"AMEX:SPY\",\"title\":\"S&P 500 ETF\"},{\"proName\":\"NASDAQ:QQQ\",\"title\":\"Nasdaq-100 ETF\"},{\"proName\":\"NASDAQ:AAPL\",\"title\":\"Apple\"},{\"proName\":\"NASDAQ:MSFT\",\"title\":\"Microsoft\"},{\"proName\":\"NASDAQ:NVDA\",\"title\":\"NVIDIA\"},{\"proName\":\"NASDAQ:AMZN\",\"title\":\"Amazon\"},{\"proName\":\"NASDAQ:GOOGL\",\"title\":\"Alphabet\"},{\"proName\":\"NASDAQ:META\",\"title\":\"Meta\"},{\"proName\":\"NASDAQ:TSLA\",\"title\":\"Tesla\"},{\"proName\":\"NYSE:JPM\",\"title\":\"JPMorgan\"},{\"proName\":\"NASDAQ:PLTR\",\"title\":\"Palantir\"}],\"colorTheme\":\"dark\",\"locale\":\"en\",\"showSymbolLogo\":true,\"isTransparent\":false,\"displayMode\":\"adaptive\"}</script></div></body></html>",
+        height=100,
+        scrolling=False,
+    )
     # Keep the reference landing page independent of legacy dashboard styles.
     st.markdown(
         """
