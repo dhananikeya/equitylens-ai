@@ -25,7 +25,7 @@ Production: main / Streamlit. Development: equitylens-v2 (public GitHub branch, 
 | Filing archive | Filings | Existing research | Verify data freshness and public access |
 | Filing excerpt comparison | Filings | V2 implemented and last V2 workflow passed | Verify current regression tests; release review |
 | Automatic filing extraction | Filings | Planning | SEC fair access, constrained extraction, tests |
-| Global inflation map | Market Monitor / Macro | Planning | World Bank indicator-specific terms, map geometry license, standalone prototype |
+| Global inflation map | Market Monitor / Macro | Approved standalone design; data connector and CI validation implemented | Confirm real API retrieval and test results; integrate approved map into V2 |
 | Global macro expansion | Market Monitor / Macro | Planning | Check each indicator's source and license |
 | Knowledge graph | Intelligence (V2) | Basic graph tested; advanced graph planned | Evidence-linked relationships, provenance, performance tests |
 | Financial anomaly detection | Company Research / Intelligence | Planning | Comparable SEC periods and units; tests |
@@ -49,3 +49,9 @@ Production restrictions committed through 00e8373fd8d7dafbe9b1f033fa6d4c6b81b396
 
 ## Legal issue escalation
 Record source, feature, exact clause/official URL, affected code/data, public exposure, uncertainty, mitigation, whether owner action is needed, and evidence of resolution. Unknown rights = no new public display. Never treat attribution or free access as permission.
+
+## Inflation validation milestone
+- Approved standalone design; simulated observations removed from connected prototype.
+- Added scripts/refresh_world_bank_inflation.py, scripts/test_world_bank_inflation.py and .github/workflows/world-bank-inflation.yml at revision 5c0a02d30880e7a69bdf84f2e70b77ab8d16d746.
+- CI status not yet verified: connector returned no PR-triggered runs for that revision. No actual observations verified, no production deployment.
+- Source attribution: World Bank, IMF International Financial Statistics; indicator FP.CPI.TOTL.ZG; CC BY 4.0 subject to source-specific exceptions. Map geometry: Natural Earth public domain.
