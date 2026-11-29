@@ -68,3 +68,8 @@ Record source, feature, exact clause/official URL, affected code/data, public ex
 - Topics: diversification, concentration risk, low-cost index funds and ETFs, expense ratios, benchmarks, uncertainty, distinction between company quality and investment suitability.
 - Prototype: original educational explanations and hypothetical examples; no personalized allocations, buy/sell signals, return guarantees, third-party fund data or unlicensed material.
 - Review: primary investor-education sources and applicable terms, calculation accuracy, neutral wording, risk disclosures and legal review if personalized advice is proposed.
+
+## Investment literacy implementation milestone
+- Learn / Investing Fundamentals integrated at 50bb2f93b7e48f1540f6d8e256878c51b9142ee0. Six existing workflows passed for that revision.
+- Dedicated Playwright regression tests added at 292b7edd4f12721661ca48977765726711733280: default and extreme concentration losses, equal fees, negative returns, disclosures and component overflow, on desktop and mobile configurations.
+- Dedicated test execution pending verification; no production deployment. No market-data dependency or personalized investment recommendations.
