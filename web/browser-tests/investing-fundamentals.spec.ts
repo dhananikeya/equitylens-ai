@@ -4,14 +4,14 @@ test("investment literacy concentration scenarios",async({page})=>{
  const lab=page.getByRole("region",{name:"Investing fundamentals"});
  await expect(lab).toBeVisible();
  await expect(lab.getByText("Portfolio loss: 15.0%")).toBeVisible();
- await expect(lab.getByTestId("risk-remaining")).toHaveText("$8,500");
+ await expect(lab.getByTestId("risk-remaining")).toHaveText("Remaining value: $8,500");
  await lab.locator("#risk-weight").fill("0");
  await expect(lab.getByText("Portfolio loss: 0.0%")).toBeVisible();
- await expect(lab.getByTestId("risk-remaining")).toHaveText("$10,000");
+ await expect(lab.getByTestId("risk-remaining")).toHaveText("Remaining value: $10,000");
  await lab.locator("#risk-weight").fill("100");
  await lab.locator("#risk-shock").fill("100");
  await expect(lab.getByText("Portfolio loss: 100.0%")).toBeVisible();
- await expect(lab.getByTestId("risk-remaining")).toHaveText("$0");
+ await expect(lab.getByTestId("risk-remaining")).toHaveText("Remaining value: $0");
  await expect(lab.getByText(/not a prediction or recommended allocation/)).toBeVisible();
 });
 test("fee model handles equal fees and negative return",async({page})=>{
