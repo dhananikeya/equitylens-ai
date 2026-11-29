@@ -17,8 +17,8 @@ def render_home(
 ):
     st.markdown(
         f"""
-        <div class="el-product-hero el-tool-hero">
-            <div class="el-eyebrow">EQUITYLENS AI · OPEN PUBLIC RESEARCH</div>
+        <div class="el-product-hero el-tool-hero el-public-home">
+            <div class="el-eyebrow">OPEN PUBLIC RESEARCH</div>
             <h1 class="el-product-title">
                 Understand companies.<br>
                 <span>Start with the evidence.</span>
@@ -26,14 +26,15 @@ def render_home(
             <p class="el-product-subtitle">
                 Explore public-company financials, SEC filings, industry comparisons and market context in one independent research workspace.
             </p>
-            <div style="margin:1.1rem 0 .5rem;color:#6ed9c6;font-size:1rem;font-weight:650;">Free to explore · No account required · No subscription</div>
+            <p class="el-home-access">Free to explore · No account required · No subscription</p>
+            <div class="el-home-cta"><a class="el-home-primary" href="?section=Company%20Research" target="_self">Explore companies <span aria-hidden="true">↗</span></a><a class="el-home-secondary" href="?section=Filings" target="_self">Browse SEC filings</a></div>
             <div class="el-badges">
                 <span class="el-badge">{len(company_universe):,}-company universe</span>
                 <span class="el-badge">{company_universe['Industry'].nunique():,} industries</span>
                 <span class="el-badge">SEC EDGAR sourced</span>
                 <span class="el-badge">Direct filing links</span>
             </div>
-            <div style="margin-top:1rem;color:#8F9CA6;font-size:.88rem;">
+            <div class="el-home-credit">
                 Independently created by Keya Dhanani · Educational research, not investment advice.
             </div>
         </div>
