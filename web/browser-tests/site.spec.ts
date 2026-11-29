@@ -60,3 +60,14 @@ test("filing filters, CSV download and learning paths",async({page})=>{
  await expect(page.getByRole("heading",{name:"What it means"})).toBeVisible();
  await noOverflow(page);
 });
+
+test("filing change comparison",async({page})=>{
+ await page.goto("/filings/");
+ await page.locator("#previous-excerpt").fill("Stable business.\n\nPrevious risk.");
+ await page.locator("#current-excerpt").fill("Stable business.\n\nUpdated risk.");
+ await page.getByRole("button",{name:"Compare disclosures"}).click();
+ await expect(page.getByText("1 matching paragraphs · 1 added · 1 removed")).toBeVisible();
+ await expect(page.locator(".filing-change.removed")).toContainText("Previous risk.");
+ await expect(page.locator(".filing-change.added")).toContainText("Updated risk.");
+ await noOverflow(page);
+});
