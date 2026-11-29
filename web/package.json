@@ -4,8 +4,8 @@
   "version": "0.1.0",
   "scripts": {
     "dev": "next dev",
-    "predev": "python3 ../intelligence/export_data.py && python3 scripts/export_market.py && python3 scripts/export_research.py",
-    "prebuild": "python3 ../intelligence/export_data.py && python3 scripts/export_market.py && python3 scripts/export_research.py",
+    "predev": "python3 ../intelligence/export_data.py && python3 scripts/export_market.py && python3 scripts/export_research.py && python3 scripts/export_directory.py",
+    "prebuild": "python3 ../intelligence/export_data.py && python3 scripts/export_market.py && python3 scripts/export_research.py && python3 scripts/export_directory.py",
     "build": "next build",
     "start": "next start",
     "test:e2e": "playwright test"
