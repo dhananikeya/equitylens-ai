@@ -3,6 +3,9 @@ on:
   push:
     branches: [equitylens-v2]
     paths: ['web/**', 'intelligence/export_data.py', 'data/**', '.github/workflows/v2-web.yml']
+  pull_request:
+    branches: [main]
+    paths: ['web/**', 'intelligence/**', 'data/**', 'views/learn.py', '.github/workflows/v2-web.yml']
   workflow_dispatch:
 permissions:
   contents: read
