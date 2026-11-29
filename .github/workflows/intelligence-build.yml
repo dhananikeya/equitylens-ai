@@ -1,0 +1,26 @@
+name: Intelligence build
+on:
+  push:
+    branches: [foundry-integration]
+    paths: ['intelligence/**', '.github/workflows/intelligence-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: intelligence
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: intelligence-preview
+          path: intelligence/dist
