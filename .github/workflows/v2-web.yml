@@ -23,6 +23,13 @@ jobs:
           python-version: '3.12'
       - run: npm install --no-audit --no-fund
         working-directory: web
+      - name: Test issuer directory parser
+        run: python -m unittest scripts.test_symbol_directory -v
+      - name: Retrieve SEC issuer directory
+        continue-on-error: true
+        run: python scripts/refresh_symbol_directory.py
+        env:
+          SEC_USER_AGENT: EquityLens AI research app dhananikeya@gmail.com
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
         working-directory: web
