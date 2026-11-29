@@ -33,6 +33,12 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npx playwright test
       - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: intelligence-browser-diagnostics
+          path: intelligence/test-results
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
         with:
           name: intelligence-preview
           path: intelligence/dist
