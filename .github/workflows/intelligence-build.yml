@@ -3,6 +3,9 @@ on:
   push:
     branches: [foundry-integration]
     paths: ['intelligence/**', 'views/intelligence.py', 'app.py', 'data/**', '.github/workflows/intelligence-build.yml']
+  pull_request:
+    branches: [main]
+    paths: ['intelligence/**', 'views/intelligence.py', 'app.py', '.github/workflows/intelligence-build.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -22,6 +25,7 @@ jobs:
         with:
           python-version: '3.12'
       - run: python -m py_compile ../app.py ../views/intelligence.py export_data.py
+      - run: python -m unittest discover -s tests -v
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: test -s dist/index.html
