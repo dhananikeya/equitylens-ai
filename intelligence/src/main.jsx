@@ -32,3 +32,15 @@ function App(){
  <footer>Educational research only. Not investment advice. Built using Palantir's open-source Blueprint UI toolkit; not affiliated with Palantir.</footer></section></main>;
 }
 createRoot(document.getElementById("root")).render(<App/>);
+
+ // Streamlit iframe handshake; standalone Vite mode remains supported.
+ if (window.parent !== window) {
+   const send = (type, payload = {}) => window.parent.postMessage({isStreamlitMessage:true,type,...payload}, "*");
+   const resize = () => send("streamlit:setFrameHeight", {height:Math.ceil(document.documentElement.scrollHeight)});
+   window.addEventListener("message", event => {
+     if (event.source === window.parent && event.data?.type === "streamlit:render") resize();
+   });
+   send("streamlit:componentReady",{apiVersion:1});
+   new ResizeObserver(resize).observe(document.getElementById("root"));
+   resize();
+ }
