@@ -68,6 +68,7 @@ from financial_utils import (
     safe_float,
 )
 from views.home import render_home
+from views.intelligence import render_intelligence
 from views.filings import render_filings
 from views.learn import render_learn
 from views.industry_comparison import render_industry_comparison
@@ -2026,6 +2027,7 @@ navigation_labels = {
     "Home": "Home",
     "Company Research": "Company Research — companies, tickers & SEC analysis",
     "Industry Comparison": "Industry Comparison — industries & peers",
+    "Intelligence": "Intelligence — company relationships & financial evidence",
     "Market Monitor": "Market Monitor — company monitor, markets, ticker & heat map",
     "Filings": "Filings — SEC tracker, S-1, 10-K & 10-Q",
     "Learn": "Learn — learn the basics, lessons & financial terms",
@@ -2214,6 +2216,10 @@ if active_destination == "Home":
         navigate_to=navigate_to,
         research_link=research_link,
     )
+
+
+if active_destination == "Intelligence":
+    render_intelligence()
 
 
 if active_destination == "Industry Comparison":
