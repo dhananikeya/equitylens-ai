@@ -1754,6 +1754,32 @@ hr {
     .el-evidence-strip { flex-direction:column; align-items:flex-start; }
     .el-evidence-note { white-space:normal; }
 }
+
+/* Public landing polish: override legacy dashboard hero styles. */
+.el-header-brand{font-size:1.25rem;font-weight:750;letter-spacing:-.035em;color:#eef3f5;margin-bottom:.55rem;display:flex;align-items:baseline;gap:.35rem;flex-wrap:wrap}
+.el-header-brand>span{color:#6ed9c6}.el-header-brand small{font-size:.61rem;letter-spacing:.12em;color:#a5b4be;margin-left:.65rem;font-weight:500}
+.st-key-top_command_bar{margin-bottom:.35rem!important;padding:.6rem .8rem!important}
+.st-key-top_command_bar .st-key-main_navigation [role="radiogroup"]{border:0!important;background:transparent!important;padding:0!important;gap:.25rem!important}
+.st-key-main_navigation [role="radiogroup"] label{position:relative;display:flex!important;align-items:center;gap:.25rem!important;border:1px solid transparent!important;border-radius:6px;padding:.35rem .65rem!important;min-height:40px}
+.st-key-main_navigation [role="radiogroup"] label:has(input:checked){background:#143b39!important;border-color:#397f76!important}
+.st-key-main_navigation [role="radiogroup"] label:has(input:checked) p{color:#a7f3e2!important}
+.st-key-main_navigation [role="radiogroup"] label:focus-within{outline:2px solid #6ed9c6!important;outline-offset:2px}
+.st-key-main_navigation [role="radiogroup"] label>div:first-child:not([data-testid="stMarkdownContainer"]){display:none!important}
+.el-product-hero.el-public-home{padding:clamp(1.25rem,3.3vw,2.6rem)!important;margin:.2rem 0 .8rem!important;background:radial-gradient(ellipse at 85% 25%,rgba(22,199,178,.09),transparent 65%),#0a1419!important}
+.el-public-home .el-eyebrow{margin-bottom:.65rem!important;color:#6ed9c6!important;font-size:.72rem!important;letter-spacing:.11em!important}
+.el-public-home h1.el-product-title{font-size:clamp(2rem,4.2vw,3.65rem)!important;line-height:1.1!important;letter-spacing:-.04em!important;color:#f2f6f8!important;margin:0!important}
+.el-public-home h1.el-product-title span{color:#b4c1c9!important}
+.el-public-home p.el-product-subtitle{margin:.85rem 0 0!important;color:#c1cdd5!important;font-size:1rem!important;line-height:1.55!important;max-width:780px!important}
+.el-home-access{margin:.8rem 0!important;color:#6ed9c6!important;font-weight:650!important;font-size:.94rem!important}
+.el-home-cta{display:flex;flex-wrap:wrap;gap:.65rem;margin:.85rem 0 1rem;position:relative;z-index:2}
+.el-home-cta a{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;min-height:44px;padding:.6rem 1.15rem;border-radius:7px;font-weight:650;text-decoration:none!important;font-size:.95rem}
+.el-home-cta a.el-home-primary{background:#6ed9c6!important;color:#071c1a!important;border:1px solid #6ed9c6!important}
+.el-home-cta a.el-home-secondary{background:#10232b!important;color:#e1eef1!important;border:1px solid #48616b!important}
+.el-home-cta a:hover{filter:brightness(1.1)}.el-home-cta a:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.el-public-home .el-badges{margin-top:.7rem!important;gap:.35rem!important}.el-public-home .el-badge{font-size:.72rem!important;padding:.35rem .6rem!important}
+.el-home-credit{color:#a5b4be;font-size:.78rem;margin-top:.65rem}
+@media(max-width:640px){.el-header-brand small{display:none}.el-product-hero.el-public-home{padding:1.15rem!important}.el-home-cta a{flex:1 1 100%}.st-key-top_command_bar{position:static!important}.st-key-main_navigation [role="radiogroup"] label{padding:.3rem .5rem!important;min-height:40px}}
+
 </style>
     """,
     unsafe_allow_html=True
@@ -2167,7 +2193,7 @@ inject_readability_styles(st)
 
 with st.container(key="top_command_bar"):
     st.markdown(
-        '<div class="el-kicker">EquityLens AI · Search and navigate</div>',
+        '<div class="el-header-brand">EquityLens <span>AI</span><small>PUBLIC COMPANY RESEARCH</small></div>',
         unsafe_allow_html=True,
     )
     st.selectbox(
