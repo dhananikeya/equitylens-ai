@@ -25,7 +25,7 @@ Production: main / Streamlit. Development: equitylens-v2 (public GitHub branch, 
 | Filing archive | Filings | Existing research | Verify data freshness and public access |
 | Filing excerpt comparison | Filings | V2 implemented and last V2 workflow passed | Verify current regression tests; release review |
 | Automatic filing extraction | Filings | Planning | SEC fair access, constrained extraction, tests |
-| Global inflation map | Market Monitor / Macro | Approved standalone design; data connector and CI validation implemented | Confirm real API retrieval and test results; integrate approved map into V2 |
+| Global inflation map | Market Monitor / Macro | Approved standalone design; live API validation passed | Integrate approved map into V2 and test geometry matching/browser data retrieval |
 | Global macro expansion | Market Monitor / Macro | Planning | Check each indicator's source and license |
 | Knowledge graph | Intelligence (V2) | Basic graph tested; advanced graph planned | Evidence-linked relationships, provenance, performance tests |
 | Financial anomaly detection | Company Research / Intelligence | Planning | Comparable SEC periods and units; tests |
@@ -55,3 +55,16 @@ Record source, feature, exact clause/official URL, affected code/data, public ex
 - Added scripts/refresh_world_bank_inflation.py, scripts/test_world_bank_inflation.py and .github/workflows/world-bank-inflation.yml at revision 5c0a02d30880e7a69bdf84f2e70b77ab8d16d746.
 - CI status not yet verified: connector returned no PR-triggered runs for that revision. No actual observations verified, no production deployment.
 - Source attribution: World Bank, IMF International Financial Statistics; indicator FP.CPI.TOTL.ZG; CC BY 4.0 subject to source-specific exceptions. Map geometry: Natural Earth public domain.
+
+## Verified World Bank milestone (2026-11-29)
+- Run https://github.com/dhananikeya/equitylens-ai/actions/runs/46256324729 passed all four inflation tests and actual API retrieval; all six companion workflow results for revision 7053d68d45a378e063cb17b7392350f00ce7f570 succeeded (six total including inflation).
+- Directory: 217 economies; valid observations: 2023=177, 2024=176, 2025=169. US 2023=4.11633838374487, 2024=2.94952520485207. These are source economy counts, not geometry match counts.
+- Artifact 15308257023 is retained for seven days; no deployment or permanent snapshot yet. Browser retrieval, geometry matching, attribution rendering and release approval remain pending.
+- Maintenance: GitHub warns checkout/setup-python/upload-artifact v4/v5/v4 target deprecated Node.js 20; plan verified upgrades before release.
+
+## Proposed education workstream: investment literacy
+- Motivation: distinguish financial statement research from investment recommendations; avoid encouraging excessive trading.
+- Destination: Learn / Investing fundamentals. Planning only, pending owner approval.
+- Topics: diversification, concentration risk, low-cost index funds and ETFs, expense ratios, benchmarks, uncertainty, distinction between company quality and investment suitability.
+- Prototype: original educational explanations and hypothetical examples; no personalized allocations, buy/sell signals, return guarantees, third-party fund data or unlicensed material.
+- Review: primary investor-education sources and applicable terms, calculation accuracy, neutral wording, risk disclosures and legal review if personalized advice is proposed.
