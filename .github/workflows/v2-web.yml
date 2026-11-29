@@ -23,6 +23,9 @@ jobs:
           python-version: '3.12'
       - run: npm install --no-audit --no-fund
         working-directory: web
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+        working-directory: web
       - run: npm run build
         working-directory: web
         env:
@@ -35,6 +38,16 @@ jobs:
           test -s web/out/market/index.html
           test -s web/out/filings/index.html
           test -s web/out/learn/index.html
+      - name: Record static export sizes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("web/out")
+          files = [p for p in root.rglob("*") if p.is_file()]
+          print("Total static export bytes:", sum(p.stat().st_size for p in files))
+          for p in sorted(files, key=lambda p: p.stat().st_size, reverse=True)[:15]:
+              print(p.stat().st_size, p.relative_to(root))
+          PY
       - run: npx playwright install --with-deps chromium
         working-directory: web
       - run: npm run test:e2e
