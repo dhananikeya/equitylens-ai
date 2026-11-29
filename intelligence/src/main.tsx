@@ -44,7 +44,9 @@ function App(){
  <Card><H5>{selected}</H5>{selected==="SEC filings"?<><p>Inspect the original SEC company filing index.</p>{company.latestFiling && <p>Latest recorded filing: {company.latestFiling.form} · {company.latestFiling.date} {company.latestFiling.url && <a href={company.latestFiling.url} target="_blank" rel="noreferrer">View filing</a>}</p>}{url && <a href={url} target="_blank" rel="noreferrer">Open SEC EDGAR filings</a>}<p>SEC status: {company.secStatus}</p></>:(selected==="Industry" || selected==="Peers")?<><p>{company.industry || "Unavailable"} · {company.sector || "Unavailable"}</p><H5>Same-industry companies ({peers.length})</H5><p className="muted">Classification matches, not verified direct competitors.</p><div className="relationships">{peers.map(p=><Button key={p.ticker} small onClick={()=>setTicker(p.ticker)}>{p.ticker}</Button>)}</div></>:selected==="Risk themes"?<>{company.research?<><p>{company.research.businessModel}</p><ul>{company.research.risks.map((risk,i)=><li key={i}>{risk}</li>)}</ul><p className="muted">Existing EquityLens research summaries, not verbatim disclosures.</p>{company.research.source && <a href={company.research.source} target="_blank" rel="noreferrer">Source filing</a>}</>:<p>No curated risk research available.</p>}</>:selected==="Capital structure"?<Metrics title="Capital structure" record={company.capital}/>:<><Metrics title="Annual financials" record={company.annual}/><Metrics title="Latest quarter" record={company.quarterly}/><Metrics title="Capital structure" record={company.capital}/></>}</Card></div>
  <footer>Educational research only. Not investment advice. Built using Palantir's open-source Blueprint UI toolkit; not affiliated with Palantir.</footer></section></main>;
 }
-createRoot(document.getElementById("root")!).render(<App/>);
+const root = document.getElementById("root");
+if (!root) throw new Error("Missing application root");
+createRoot(root).render(<App/>);
 
  // Streamlit iframe handshake; standalone Vite mode remains supported.
  if (window.parent !== window) {
@@ -54,6 +56,6 @@ createRoot(document.getElementById("root")!).render(<App/>);
      if (event.source === window.parent && event.data?.type === "streamlit:render") resize();
    });
    send("streamlit:componentReady",{apiVersion:1});
-   new ResizeObserver(resize).observe(document.getElementById("root"));
+   new ResizeObserver(resize).observe(root);
    resize();
  }
