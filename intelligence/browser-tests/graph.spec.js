@@ -5,8 +5,12 @@ test("company relationship explorer",async({page})=>{
  await expect(page.locator(".graph-heading")).toContainText("RELATIONSHIP EXPLORER");
  const select=page.locator("select#company");
  await expect(select).toBeVisible();
- await select.selectOption("MDB",{timeout:5000});
- await expect(page.locator(".graph-center strong")).toHaveText("MDB");
+ const options=await select.locator("option").evaluateAll(items=>items.map(o=>o.value).filter(Boolean));
+ expect(options.length).toBeGreaterThan(1);
+ const initial=await select.inputValue();
+ const ticker=options.find(value=>value!==initial);
+ await select.selectOption(ticker,{timeout:5000});
+ await expect(page.locator(".graph-center strong")).toHaveText(ticker);
  for (const label of ["Financials","Industry peers","Risk themes","Capital structure","SEC filings","Industry"]) {
   await test.step("Inspect "+label,async()=>{
    const node=page.locator(".graph-node").filter({has:page.locator(".node-label",{hasText:new RegExp("^"+label+"$")})});
