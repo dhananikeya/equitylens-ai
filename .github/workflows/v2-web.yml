@@ -30,6 +30,10 @@ jobs:
         run: python scripts/refresh_symbol_directory.py
         env:
           SEC_USER_AGENT: EquityLens AI research app dhananikeya@gmail.com
+      - name: Generate filing intelligence pilot snapshot
+        run: python -m scripts.export_filing_intelligence
+        env:
+          SEC_USER_AGENT: EquityLens AI research app dhananikeya@gmail.com
       - name: Audit production dependencies
         run: npm audit --omit=dev --audit-level=high
         working-directory: web
