@@ -3,10 +3,11 @@ import {createRoot} from "react-dom/client";
 import {Card, Button, HTMLSelect, Tag, Callout, Navbar, H3, H5} from "@blueprintjs/core";
 import "@blueprintjs/core/lib/css/blueprint.css";
 import "./style.css";
+import RelationshipGraph from "./RelationshipGraph.jsx";
 
 import dataset from "./company-data.json";
 const companies = dataset.companies;
-const types = ["SEC filings","Financial metrics","Industry","Risk themes"];
+
 const money = value => new Intl.NumberFormat("en-US",{notation:"compact",maximumFractionDigits:2}).format(value);
 function Metrics({title,record}){
  if(!record || !Object.keys(record.values).length) return <p>{title}: No available records.</p>;
@@ -25,9 +26,9 @@ function App(){
  <label htmlFor="company">Company</label>
  <HTMLSelect id="company" value={ticker} onChange={e=>setTicker(e.target.value)} options={companies.map(c=>({label:c.name+" ("+c.ticker+")",value:c.ticker}))}/>
  <div className="layout"><Card><H3>{company.name}</H3><Tag>{company.ticker}</Tag> <Tag minimal>CIK {company.cik}</Tag>
- <div className="relationships">{types.map(type=><Button key={type} active={type===selected} onClick={()=>setSelected(type)}>{type}</Button>)}</div>
+ <RelationshipGraph company={company} peers={peers} selected={selected} onSelect={setSelected}/>
  <p className="muted">Select a related entity to inspect its source or status. SEC snapshot: {dataset.generatedAt || "Unknown"}</p></Card>
- <Card><H5>{selected}</H5>{selected==="SEC filings"?<><p>Inspect the original SEC company filing index.</p>{company.latestFiling && <p>Latest recorded filing: {company.latestFiling.form} · {company.latestFiling.date} {company.latestFiling.url && <a href={company.latestFiling.url} target="_blank" rel="noreferrer">View filing</a>}</p>}{url && <a href={url} target="_blank" rel="noreferrer">Open SEC EDGAR filings</a>}<p>SEC status: {company.secStatus}</p></>:selected==="Industry"?<><p>{company.industry || "Unavailable"} · {company.sector || "Unavailable"}</p><H5>Same-industry companies ({peers.length})</H5><p className="muted">Classification matches, not verified direct competitors.</p><div className="relationships">{peers.map(p=><Button key={p.ticker} small onClick={()=>setTicker(p.ticker)}>{p.ticker}</Button>)}</div></>:selected==="Risk themes"?<>{company.research?<><p>{company.research.businessModel}</p><ul>{company.research.risks.map((risk,i)=><li key={i}>{risk}</li>)}</ul><p className="muted">Existing EquityLens research summaries, not verbatim disclosures.</p>{company.research.source && <a href={company.research.source} target="_blank" rel="noreferrer">Source filing</a>}</>:<p>No curated risk research available.</p>}</>:<><Metrics title="Annual financials" record={company.annual}/><Metrics title="Latest quarter" record={company.quarterly}/><Metrics title="Capital structure" record={company.capital}/></>}</Card></div>
+ <Card><H5>{selected}</H5>{selected==="SEC filings"?<><p>Inspect the original SEC company filing index.</p>{company.latestFiling && <p>Latest recorded filing: {company.latestFiling.form} · {company.latestFiling.date} {company.latestFiling.url && <a href={company.latestFiling.url} target="_blank" rel="noreferrer">View filing</a>}</p>}{url && <a href={url} target="_blank" rel="noreferrer">Open SEC EDGAR filings</a>}<p>SEC status: {company.secStatus}</p></>:(selected==="Industry" || selected==="Peers")?<><p>{company.industry || "Unavailable"} · {company.sector || "Unavailable"}</p><H5>Same-industry companies ({peers.length})</H5><p className="muted">Classification matches, not verified direct competitors.</p><div className="relationships">{peers.map(p=><Button key={p.ticker} small onClick={()=>setTicker(p.ticker)}>{p.ticker}</Button>)}</div></>:selected==="Risk themes"?<>{company.research?<><p>{company.research.businessModel}</p><ul>{company.research.risks.map((risk,i)=><li key={i}>{risk}</li>)}</ul><p className="muted">Existing EquityLens research summaries, not verbatim disclosures.</p>{company.research.source && <a href={company.research.source} target="_blank" rel="noreferrer">Source filing</a>}</>:<p>No curated risk research available.</p>}</>:selected==="Capital structure"?<Metrics title="Capital structure" record={company.capital}/>:<><Metrics title="Annual financials" record={company.annual}/><Metrics title="Latest quarter" record={company.quarterly}/><Metrics title="Capital structure" record={company.capital}/></>}</Card></div>
  <footer>Educational research only. Not investment advice. Built using Palantir's open-source Blueprint UI toolkit; not affiliated with Palantir.</footer></section></main>;
 }
 createRoot(document.getElementById("root")).render(<App/>);
