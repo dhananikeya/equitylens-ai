@@ -18,16 +18,15 @@ def render_home(
     st.markdown(
         f"""
         <div class="el-product-hero el-tool-hero">
-            <div class="el-eyebrow">Public-company research, made easier to navigate</div>
+            <div class="el-eyebrow">EQUITYLENS AI · OPEN PUBLIC RESEARCH</div>
             <h1 class="el-product-title">
-                Research public companies.<br>
-                <span>Without digging through hundreds of pages.</span>
+                Understand companies.<br>
+                <span>Start with the evidence.</span>
             </h1>
             <p class="el-product-subtitle">
-                EquityLens brings SEC filings, financial performance, business context,
-                market data, and source-linked research into one workspace so you can
-                understand a company faster and verify the original evidence yourself.
+                Explore public-company financials, SEC filings, industry comparisons and market context in one independent research workspace.
             </p>
+            <div style="margin:1.1rem 0 .5rem;color:#6ed9c6;font-size:1rem;font-weight:650;">Free to explore · No account required · No subscription</div>
             <div class="el-badges">
                 <span class="el-badge">{len(company_universe):,}-company universe</span>
                 <span class="el-badge">{company_universe['Industry'].nunique():,} industries</span>
@@ -41,6 +40,47 @@ def render_home(
         """,
         unsafe_allow_html=True,
     )
+
+    section("Explore the platform", "Choose your research workspace")
+    quick_actions = [
+        (
+            "Research a company",
+            "Company Research",
+            "Financials, business context, risks, and original filings.",
+        ),
+        (
+            "Compare companies",
+            "Industry Comparison",
+            "Compare growth, margins, and business models across peers.",
+        ),
+        (
+            "Explore markets",
+            "Market Monitor",
+            "Market movement, heat maps, rates, and economic releases.",
+        ),
+        (
+            "Track SEC filings",
+            "Filings",
+            "Search corporate disclosures and open the original documents.",
+        ),
+        (
+            "Learn the basics",
+            "Learn",
+            "Plain-language explanations of financial terms and concepts.",
+        ),
+    ]
+    action_columns = st.columns(2)
+    for action_index, (label, destination, description) in enumerate(quick_actions):
+        with action_columns[action_index % 2]:
+            st.button(
+                label,
+                key=f"home_action_{action_index}",
+                on_click=navigate_to,
+                args=(destination,),
+                use_container_width=True,
+                type="primary" if action_index == 0 else "secondary",
+            )
+            st.caption(description)
 
     homepage_proof = st.columns(4)
     homepage_proof[0].metric("Companies", f"{len(company_universe):,}")
@@ -76,41 +116,6 @@ def render_home(
         company_data,
         open_company_research,
     )
-
-    section("Start here", "What would you like to explore?")
-    quick_actions = [
-        (
-            "Research a company",
-            "Company Research",
-            "Financials, business context, risks, and original filings.",
-        ),
-        (
-            "Compare companies",
-            "Industry Comparison",
-            "Compare growth, margins, and business models across peers.",
-        ),
-        (
-            "Explore markets",
-            "Market Monitor",
-            "Market movement, heat maps, rates, and economic releases.",
-        ),
-        (
-            "Learn the basics",
-            "Learn",
-            "Plain-language explanations of financial terms and concepts.",
-        ),
-    ]
-    action_columns = st.columns(2)
-    for action_index, (label, destination, description) in enumerate(quick_actions):
-        with action_columns[action_index % 2]:
-            st.button(
-                label,
-                key=f"home_action_{action_index}",
-                on_click=navigate_to,
-                args=(destination,),
-                use_container_width=True,
-            )
-            st.caption(description)
 
     with st.expander("Coverage & sources"):
         coverage_sec_copy = (
