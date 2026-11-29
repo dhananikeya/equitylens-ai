@@ -1178,6 +1178,9 @@ def get_fed_monetary_updates(limit=6):
 
 @st.cache_data(ttl=900)
 def get_bloomberg_market_news(limit=10):
+    # Public republication permission has not been established.
+    return []
+
     """Return Bloomberg market headlines and outbound links only."""
     feed_candidates = [
         "https://feeds.bloomberg.com/markets/news.rss",
@@ -1501,6 +1504,9 @@ def render_market_news_cards(stories, market_context=None):
 
 
 def _fetch_optional_swap_rates(configured_endpoint=''):
+    # Public curve redistribution permission has not been established.
+    return []
+
     """
     Load USD SOFR OIS curve data.
 
