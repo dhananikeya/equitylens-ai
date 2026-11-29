@@ -73,8 +73,11 @@ class ResearchExperienceTests(unittest.TestCase):
             '"Learn":',
         ):
             self.assertIn(section, app)
-        self.assertIn('render_company_evidence(', app)
-        self.assertIn('render_report_download(', app)
+        view = Path('views/company_research.py').read_text(encoding='utf-8')
+        self.assertIn('render_company_research(', app)
+        self.assertIn('render_company_evidence(', view)
+        self.assertIn('render_report_download(', view)
+        self.assertIn('render_intelligence()', app)
         self.assertNotIn("from supabase import", app)
 
 
