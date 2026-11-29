@@ -35,6 +35,16 @@ jobs:
           test -s web/out/market/index.html
           test -s web/out/filings/index.html
           test -s web/out/learn/index.html
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: npm run test:e2e
+        working-directory: web
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: v2-browser-diagnostics
+          path: web/test-results
+          if-no-files-found: ignore
       - uses: actions/upload-artifact@v4
         with:
           name: equitylens-v2-static-preview
