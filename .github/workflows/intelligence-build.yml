@@ -2,7 +2,7 @@ name: Intelligence build
 on:
   push:
     branches: [foundry-integration]
-    paths: ['intelligence/**', '.github/workflows/intelligence-build.yml']
+    paths: ['intelligence/**', 'views/intelligence.py', 'app.py', 'data/**', '.github/workflows/intelligence-build.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -18,8 +18,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile ../app.py ../views/intelligence.py export_data.py
       - run: npm install --no-audit --no-fund
       - run: npm run build
+      - run: test -s dist/index.html
       - uses: actions/upload-artifact@v4
         with:
           name: intelligence-preview
