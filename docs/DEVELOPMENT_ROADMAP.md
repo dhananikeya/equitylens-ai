@@ -24,10 +24,10 @@ Production: main / Streamlit. Development: equitylens-v2 (public GitHub branch, 
 | Industry comparisons | Industry Comparison | Existing research | Remove unverified market inputs; verify classification rights |
 | Filing archive | Filings | Existing research | Verify data freshness and public access |
 | Filing excerpt comparison | Filings | V2 implemented and last V2 workflow passed | Verify current regression tests; release review |
-| Automatic filing extraction | Filings | Planning | SEC fair access, constrained extraction, tests |
-| Global inflation map | Market Monitor / Macro | Approved standalone design; live API validation passed | Integrate approved map into V2 and test geometry matching/browser data retrieval |
+| Automatic filing extraction | Filings | Three-issuer pilot integrated; V2 tests passed | Independent section-boundary review and wider coverage |
+| Global inflation map | Market Monitor / Macro | Integrated; mocked browser tests and real API CI retrieval passed | Real browser connectivity and release review |
 | Global macro expansion | Market Monitor / Macro | Planning | Check each indicator's source and license |
-| Knowledge graph | Intelligence (V2) | Basic graph tested; advanced graph planned | Evidence-linked relationships, provenance, performance tests |
+| Knowledge graph | Intelligence (V2) | Disclosure evidence chain integrated | Dedicated browser tests and provenance review |
 | Financial anomaly detection | Company Research / Intelligence | Planning | Comparable SEC periods and units; tests |
 | Economic Scenario Lab | Intelligence | Planning | Synthetic/verified SEC inputs; assumptions, no advice |
 | Education | Learn | Existing research | Verify links, source notices, terms |
@@ -73,3 +73,10 @@ Record source, feature, exact clause/official URL, affected code/data, public ex
 - Learn / Investing Fundamentals integrated at 50bb2f93b7e48f1540f6d8e256878c51b9142ee0. Six existing workflows passed for that revision.
 - Dedicated Playwright regression tests added at 292b7edd4f12721661ca48977765726711733280: default and extreme concentration losses, equal fees, negative returns, disclosures and component overflow, on desktop and mobile configurations.
 - Dedicated test execution pending verification; no production deployment. No market-data dependency or personalized investment recommendations.
+
+## Filing and evidence graph milestone
+- Investment literacy corrected regression suite passed at run 46321343351.
+- Integrated inflation map browser suite passed at run 46321613472; actual browser API connectivity remains unverified.
+- Real SEC retrieval/extraction run 46322040900: nine unit tests passed; six filings extracted; three issuer pairs compared (Apple 29, Microsoft 36, Alphabet 22 text-change groups). Independent boundary accuracy review remains outstanding.
+- Automatic filing comparison UI and build-time metadata snapshot passed seven workflows at revision 361ed760bd984e0e1dc8927f0780214a75f9e555, V2 run 46322416576. No issuer text redistributed.
+- Disclosure evidence chain integrated at 788c0049691acf1e4cc755058ebaaa66247963aa; dedicated tests added, results pending. Pilot only, no inferred relationships. Legacy Finviz-derived universe remains a release blocker. No production deployment.
