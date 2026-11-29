@@ -51,7 +51,7 @@ from macro_data import (
     render_market_news_cards,
     render_rates_ticker,
 )
-from ui_components import render_summary_cards, section
+from ui_components import render_summary_cards, section, format_utc_timestamp
 from financial_utils import (
     build_change_notes,
     calc_growth,
@@ -2258,6 +2258,23 @@ if active_destination == "Industry Comparison":
 
 
 if active_destination == "Company Research":
+    # Platform coverage is not the same as completed company-level research.
+    coverage_cols = st.columns(4)
+    coverage_cols[0].metric("Companies", f"{len(company_universe):,}")
+    coverage_cols[1].metric("Industries", f"{company_universe['Industry'].nunique():,}")
+    coverage_cols[2].metric("SEC filing feeds", f"{sec_synced_companies:,}" if sec_summary.get("_ready") else "Updating")
+    coverage_cols[3].metric("Structured research", f"{len(deep_research_tickers):,}")
+    st.caption("Coverage universe and completed structured research are tracked separately. Primary-source filings remain accessible while deeper research is expanded.")
+    with st.expander("Coverage & sources"):
+        st.caption(f"SEC coverage index: {format_utc_timestamp(sec_summary.get('generated_at_utc'), fallback='Refresh in progress')}")
+        st.write("Some companies have market data and SEC filings while structured research is still being added.")
+        st.caption("Primary sources: SEC EDGAR and company disclosures. Market-data sources are identified in each view.")
+    st.caption("Examples to explore")
+    example_cols = st.columns(3)
+    for example_col, (example_ticker, example_name) in zip(example_cols, [("AAPL", "Apple"), ("MSFT", "Microsoft"), ("NVDA", "NVIDIA")]):
+        if example_ticker in workspace_known_tickers:
+            example_col.button(example_name, key=f"research_example_{example_ticker}", on_click=open_company_research, args=(example_ticker,), use_container_width=True)
+    render_watchlist(st, company_data, open_company_research)
     render_company_research(
         workspace_universe=workspace_universe,
         company_data=company_data,
@@ -2293,6 +2310,28 @@ if active_destination == "Market Monitor":
 
 
 if active_destination == "Filings":
+    section("Recently updated", "Latest SEC filings detected")
+    recent_filing_rows = [
+        {
+            "Company": f"{row.get('ticker', '')} · {row.get('company', '')}".strip(" ·"),
+            "Filed": row.get("filing_date", ""),
+            "Form": row.get("form", ""),
+            "Description": row.get("description", ""),
+            "SEC Filing": row.get("url", ""),
+            "Research": research_link(row.get("ticker", "")) if row.get("ticker") else "",
+        }
+        for row in sec_summary.get("recent_filings", [])[:5]
+        if row.get("filing_date")
+    ]
+    if recent_filing_rows:
+        st.dataframe(pd.DataFrame(recent_filing_rows), use_container_width=True, hide_index=True,
+            column_config={
+                "SEC Filing": st.column_config.LinkColumn("SEC Filing", display_text="Open filing"),
+                "Research": st.column_config.LinkColumn("Research", display_text="Open company research"),
+            })
+        st.caption(f"Coverage index generated: {format_utc_timestamp(sec_summary.get('generated_at_utc'))}. Newly detected filings may precede standardized financial or qualitative research.")
+    else:
+        st.caption("Recent SEC filing activity will appear as the monitor populates.")
     render_filings(
         company_universe=company_universe,
         load_sec_filings=load_sec_filings,
@@ -2306,82 +2345,87 @@ if active_destination == "Learn":
 
 save_rendered_choices()
 
-st.markdown(
-    """
-    <div class="el-evidence-strip">
-        <div>
-            <div class="el-evidence-title">Evidence first. Judgment stays with you.</div>
-            <div class="el-evidence-copy">Source it · show the math · show the date · show the uncertainty.</div>
-        </div>
-    </div>
-    """,
-    unsafe_allow_html=True,
-)
-
-trust_cols = st.columns(5)
-trust_items = [
-    (
-        "Primary Source",
-        "Original SEC, government, or company disclosure.",
-    ),
-    (
-        "Reported",
-        "Value taken from a disclosed source record.",
-    ),
-    (
-        "Calculated",
-        "EquityLens formula using reported source values.",
-    ),
-    (
-        "Research Summary",
-        "Structured context based on available disclosures.",
-    ),
-    (
-        "Supplemental Data",
-        "Market or third-party context with its own update schedule.",
-    ),
-]
-for col, (label, description) in zip(trust_cols, trust_items):
-    with col:
-        st.markdown(f"**{label}**")
-        st.caption(description)
-
-with st.expander("Sources & methodology"):
+# Detailed source guidance belongs in the learning workspace, not on Home.
+if active_destination == "Learn":
     st.markdown(
         """
-        **Source priority**
-
-        1. SEC EDGAR filings, including 10-K, 10-Q, 8-K, S-1, F-1, 20-F, 6-K, and related amendments
-        2. U.S. Bureau of Labor Statistics for inflation, employment, earnings, ECI, and release schedules
-        3. U.S. Department of the Treasury for the official daily Treasury par yield curve
-        4. Federal Reserve and Federal Reserve Bank of New York for FOMC information, SOFR, and reference rates
-        5. Company investor-relations materials and company-reported disclosures
-        6. Supplemental market-data/news providers where permitted
-
-        EquityLens keeps reported figures separate from metrics calculated inside the app.
-        Material figures should show a reporting period and original-source link when one is available.
-        Local-LLM research summaries are qualitative context; reported financial facts are not generated by the model.
-        """
+        <div class="el-evidence-strip">
+            <div>
+                <div class="el-evidence-title">Evidence first. Judgment stays with you.</div>
+                <div class="el-evidence-copy">Source it · show the math · show the date · show the uncertainty.</div>
+            </div>
+        </div>
+        """,
+        unsafe_allow_html=True,
     )
 
-with st.expander("Educational disclosure"):
+    trust_cols = st.columns(5)
+    trust_items = [
+        (
+            "Primary Source",
+            "Original SEC, government, or company disclosure.",
+        ),
+        (
+            "Reported",
+            "Value taken from a disclosed source record.",
+        ),
+        (
+            "Calculated",
+            "EquityLens formula using reported source values.",
+        ),
+        (
+            "Research Summary",
+            "Structured context based on available disclosures.",
+        ),
+        (
+            "Supplemental Data",
+            "Market or third-party context with its own update schedule.",
+        ),
+    ]
+    for col, (label, description) in zip(trust_cols, trust_items):
+        with col:
+            st.markdown(f"**{label}**")
+            st.caption(description)
+
+    with st.expander("Sources & methodology"):
+        st.markdown(
+            """
+            **Source priority**
+
+            1. SEC EDGAR filings, including 10-K, 10-Q, 8-K, S-1, F-1, 20-F, 6-K, and related amendments
+            2. U.S. Bureau of Labor Statistics for inflation, employment, earnings, ECI, and release schedules
+            3. U.S. Department of the Treasury for the official daily Treasury par yield curve
+            4. Federal Reserve and Federal Reserve Bank of New York for FOMC information, SOFR, and reference rates
+            5. Company investor-relations materials and company-reported disclosures
+            6. Supplemental market-data/news providers where permitted
+
+            EquityLens keeps reported figures separate from metrics calculated inside the app.
+            Material figures should show a reporting period and original-source link when one is available.
+            Local-LLM research summaries are qualitative context; reported financial facts are not generated by the model.
+            """
+        )
+
+    with st.expander("Educational disclosure"):
+        st.caption(
+            """
+            EquityLens AI is an educational and research tool built from publicly available
+            financial information. It does not provide personalized investment advice,
+            investment recommendations, security rankings, or guarantees of future performance.
+
+            Financial and market information can be delayed, incomplete, revised, or affected
+            by later filings and restatements. Verify material information against the original
+            SEC filing, government release, or company disclosure.
+
+            EquityLens AI is an independent personal research project and is not affiliated with,
+            sponsored by, or endorsed by a broker, exchange, issuer, financial institution, or
+            similarly named product or service.
+            """
+        )
+
     st.caption(
-        """
-        EquityLens AI is an educational and research tool built from publicly available
-        financial information. It does not provide personalized investment advice,
-        investment recommendations, security rankings, or guarantees of future performance.
-
-        Financial and market information can be delayed, incomplete, revised, or affected
-        by later filings and restatements. Verify material information against the original
-        SEC filing, government release, or company disclosure.
-
-        EquityLens AI is an independent personal research project and is not affiliated with,
-        sponsored by, or endorsed by a broker, exchange, issuer, financial institution, or
-        similarly named product or service.
-        """
+        "© 2026 Keya Dhanani · EquityLens AI · Independent educational research project. "
+        "Public filings, company names, trademarks, and third-party source materials remain the property of their respective owners."
     )
 
-st.caption(
-    "© 2026 Keya Dhanani · EquityLens AI · Independent educational research project. "
-    "Public filings, company names, trademarks, and third-party source materials remain the property of their respective owners."
-)
+else:
+    st.caption("EquityLens AI · Independent educational research · Not investment advice.")
