@@ -24,7 +24,7 @@ jobs:
       - run: npm install --no-audit --no-fund
         working-directory: web
       - name: Test issuer directory parser
-        run: python -m unittest scripts.test_symbol_directory -v
+        run: python -m unittest scripts.test_symbol_directory backend.test_filing_changes -v
       - name: Retrieve SEC issuer directory
         continue-on-error: true
         run: python scripts/refresh_symbol_directory.py
