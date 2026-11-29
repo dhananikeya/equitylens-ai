@@ -29,6 +29,7 @@ jobs:
           test -s web/out/research/index.html
           test -s web/out/intelligence/index.html
           test -s web/out/industry/index.html
+          test -s web/out/market/index.html
       - uses: actions/upload-artifact@v4
         with:
           name: equitylens-v2-static-preview
