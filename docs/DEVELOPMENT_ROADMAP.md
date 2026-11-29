@@ -1,0 +1,51 @@
+# EquityLens AI — development and release register
+
+Last reviewed: 2026-11-29. Status is evidence-based, not a live dashboard. Update after each verified milestone.
+Budget target: $0; no paid services without owner approval.
+Production: main / Streamlit. Development: equitylens-v2 (public GitHub branch, NOT private). Do not commit unlicensed data or credentials to any branch.
+
+## Gates
+- [ ] Define feature, destination and source requirements.
+- [ ] Record source terms, permissions, display, storage, redistribution, attribution, rate limits and review date.
+- [ ] Build isolated prototype using permitted or synthetic data.
+- [ ] Integrate on V2 only.
+- [ ] Pass unit, desktop/mobile, security and data validation tests.
+- [ ] Owner release approval and licensing clearance.
+- [ ] Deploy and verify public behavior; document rollback.
+
+## Feature register
+| Feature | Destination | Current stage | Next gate |
+|---|---|---|---|
+| Five-card homepage | Home | Production code committed | Verify latest deployment |
+| TradingView ticker | Home | Production embed, attributed | Verify live display; retain attribution |
+| Custom ticker | Home | Standalone synthetic prototype | Licensed feed + browser tests; no release |
+| SEC issuer directory | Company Research | V2 integration; 10,400 records retrieved, 514 original ticker matches | Production-safe source replacement; daily refresh and deployment |
+| Financial statements | Company Research | Existing research | Verify every stored dataset's provenance |
+| Industry comparisons | Industry Comparison | Existing research | Remove unverified market inputs; verify classification rights |
+| Filing archive | Filings | Existing research | Verify data freshness and public access |
+| Filing excerpt comparison | Filings | V2 implemented and last V2 workflow passed | Verify current regression tests; release review |
+| Automatic filing extraction | Filings | Planning | SEC fair access, constrained extraction, tests |
+| Global inflation map | Market Monitor / Macro | Planning | World Bank indicator-specific terms, map geometry license, standalone prototype |
+| Global macro expansion | Market Monitor / Macro | Planning | Check each indicator's source and license |
+| Knowledge graph | Intelligence (V2) | Basic graph tested; advanced graph planned | Evidence-linked relationships, provenance, performance tests |
+| Financial anomaly detection | Company Research / Intelligence | Planning | Comparable SEC periods and units; tests |
+| Economic Scenario Lab | Intelligence | Planning | Synthetic/verified SEC inputs; assumptions, no advice |
+| Education | Learn | Existing research | Verify links, source notices, terms |
+| Governance register | Repository documentation | Created | Enforce release gates; review source inventory |
+| Public V2 deployment | Entire platform | Not released | Licensing, tests, owner approval and hosting terms |
+| Palantir Foundry | Intelligence / backend | Awaiting access | Actual authorized Foundry environment; no claim of integration |
+
+## Current evidence
+V2 workflow 46249148562 and four companion workflows passed at revision 79b911c1f9b67d7a280e2f5aa026c1f103b0d09b. This predates this register and does not verify latest production restrictions.
+Production restrictions committed through 00e8373fd8d7dafbe9b1f033fa6d4c6b81b39698; connector only returns PR-triggered runs, no verification available for that main revision.
+
+## Release blockers
+- Yahoo Finance, Finviz, Bloomberg and CheckMySwap: public-display rights not established. Production fetch guards committed, but historical datasets and residual display require review.
+- Twelve Data: no public-display license established; verify no active or stored data before release.
+- Finviz CSV remains publicly accessible in repository/history; removing numeric display alone does not resolve redistribution. Plan source replacement and obtain owner approval for repository visibility/history changes.
+- FRED series-specific rights and New York Fed reference-rate notices not fully verified.
+- V2 must not be publicly deployed with restricted datasets. Public GitHub branch is not a private sandbox.
+- No claim of guaranteed legal compliance; ambiguous rights require written provider permission or qualified legal advice.
+
+## Legal issue escalation
+Record source, feature, exact clause/official URL, affected code/data, public exposure, uncertainty, mitigation, whether owner action is needed, and evidence of resolution. Unknown rights = no new public display. Never treat attribution or free access as permission.
