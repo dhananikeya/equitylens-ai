@@ -618,8 +618,7 @@ def render_market_monitor(
             )
         else:
             st.info(
-                "The linked market-news feed is temporarily unavailable. "
-                "Market data above remains independent of the news feed."
+                "Automated news headlines are paused pending content licensing review."
             )
             st.link_button(
                 "Open Bloomberg Markets",
@@ -1200,7 +1199,7 @@ def render_market_monitor(
             )
         else:
             st.info(
-                "USD SOFR OIS curve data is temporarily unavailable. "
+                "Third-party swap curve display is paused pending licensing review. "
                 "Official Treasury and New York Fed reference rates remain separate."
             )
 
