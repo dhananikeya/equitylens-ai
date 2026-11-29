@@ -15,7 +15,7 @@ export default function InvestingFundamentals(){
  <div className="columns"><section className="panel"><h3>Concentration Risk Lab</h3><p>Hypothetical starting value: $10,000.</p>
  <label htmlFor="risk-weight">Exposure to one company: {weight}%</label><input id="risk-weight" type="range" min="0" max="100" step="5" value={weight} onChange={e=>W(+e.target.value)}/>
  <label htmlFor="risk-shock">Company price decline: {shock}%</label><input id="risk-shock" type="range" min="0" max="100" step="5" value={shock} onChange={e=>S(+e.target.value)}/>
- <p aria-live="polite"><strong>Portfolio loss: {loss.toFixed(1)}%</strong><br/>Remaining value: {money(10000*(1-loss/100))}</p>
+ <p aria-live="polite"><strong>Portfolio loss: {loss.toFixed(1)}%</strong><br/><span data-testid="risk-remaining">Remaining value: {money(10000*(1-loss/100))}</span></p>
  <div aria-hidden="true" style={{height:12,background:"#b95d59",borderRadius:6,overflow:"hidden"}}><div style={{height:"100%",width:(100-loss)+"%",background:"#469c96"}}/></div>
  <p className="note">All other holdings are assumed unchanged. This is a hypothetical stress example, not a prediction or recommended allocation.</p></section>
  <section className="panel"><h3>The cost of fees</h3><p>Hypothetical starting value: $10,000.</p>
