@@ -1,7 +1,7 @@
 name: Intelligence build
 on:
   push:
-    branches: [foundry-integration]
+    branches: [foundry-integration, main]
     paths: ['intelligence/**', 'views/intelligence.py', 'app.py', 'data/**', '.github/workflows/intelligence-build.yml']
   pull_request:
     branches: [main]
@@ -29,6 +29,9 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: test -s dist/index.html
+      - run: npm install --no-save --package-lock=false @playwright/test
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
       - uses: actions/upload-artifact@v4
         with:
           name: intelligence-preview
