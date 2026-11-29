@@ -6,9 +6,15 @@ import requests
 import streamlit as st
 import yfinance as yf
 
+# Public display permissions are pending. Do not enable without documented approval.
+PUBLIC_YAHOO_LICENSE_APPROVED = False
+PUBLIC_FINVIZ_LICENSE_APPROVED = False
+
 
 @st.cache_data(ttl=300)
 def get_live_market_data(symbols):
+    if not PUBLIC_YAHOO_LICENSE_APPROVED:
+        return {}
     """Fetch current-ish quote data from Yahoo Finance via yfinance."""
     symbols = [str(symbol).strip().upper() for symbol in symbols if symbol]
     if not symbols:
@@ -62,6 +68,8 @@ def get_live_market_data(symbols):
 
 @st.cache_data(ttl=120)
 def get_finviz_screener_data(symbols=None, filters=None):
+    if not PUBLIC_FINVIZ_LICENSE_APPROVED:
+        return pd.DataFrame()
     export_url = st.secrets.get("FINVIZ_EXPORT_URL")
     api_key = st.secrets.get("FINVIZ_API_KEY")
     configured_api_url = str(
@@ -214,6 +222,8 @@ def finviz_market_cap_dollars(value):
 
 @st.cache_data(ttl=900)
 def get_market_history(symbol, interval="1day", outputsize=60, calendar_range=None):
+    if not PUBLIC_YAHOO_LICENSE_APPROVED:
+        return pd.DataFrame()
     """Fetch chart history from Yahoo Finance via yfinance."""
     interval_map = {
         "15min": "15m",
@@ -315,6 +325,8 @@ def _yf_attribute(ticker_obj, *names):
 
 @st.cache_data(ttl=1800)
 def get_company_ownership_data(symbol):
+    if not PUBLIC_YAHOO_LICENSE_APPROVED:
+        return {"major": pd.DataFrame(), "institutional": pd.DataFrame(), "mutual_fund": pd.DataFrame()}
     """Load supplemental public ownership tables from Yahoo Finance."""
     ticker = yf.Ticker(str(symbol).upper())
     return {
@@ -340,6 +352,8 @@ def get_company_ownership_data(symbol):
 
 @st.cache_data(ttl=1800)
 def get_company_analyst_data(symbol):
+    if not PUBLIC_YAHOO_LICENSE_APPROVED:
+        return {"targets": {}, "recommendations": pd.DataFrame(), "upgrades": pd.DataFrame()}
     """Load third-party analyst summary data from Yahoo Finance."""
     ticker = yf.Ticker(str(symbol).upper())
 
@@ -413,6 +427,8 @@ def _statement_value(frame, row_names, column=None):
 
 @st.cache_data(ttl=1800)
 def get_company_financial_snapshot(symbol):
+    if not PUBLIC_YAHOO_LICENSE_APPROVED:
+        return {}
     """Supplement missing standardized financials with Yahoo Finance statement data."""
     ticker = yf.Ticker(str(symbol).upper())
 
@@ -646,6 +662,8 @@ MAJOR_ETF_UNIVERSE = {
 
 @st.cache_data(ttl=21600)
 def get_major_etf_exposure(symbol):
+    if not PUBLIC_YAHOO_LICENSE_APPROVED:
+        return []
     """Check a curated set of major ETFs for the selected equity."""
     selected = str(symbol).upper().strip()
     matches = []
