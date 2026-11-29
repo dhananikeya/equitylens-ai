@@ -3,10 +3,10 @@ on:
   workflow_dispatch:
   push:
     branches: [equitylens-v2]
-    paths: ['backend/filing_extraction.py','backend/test_filing_extraction.py','.github/workflows/sec-filing-extraction.yml']
+    paths: ['backend/filing_extraction.py','backend/test_filing_extraction.py','backend/sec_filing_client.py','backend/test_sec_filing_client.py','scripts/validate_sec_filing_extraction.py','.github/workflows/sec-filing-extraction.yml']
   pull_request:
     branches: [main]
-    paths: ['backend/filing_extraction.py','backend/test_filing_extraction.py','.github/workflows/sec-filing-extraction.yml']
+    paths: ['backend/filing_extraction.py','backend/test_filing_extraction.py','backend/sec_filing_client.py','backend/test_sec_filing_client.py','scripts/validate_sec_filing_extraction.py','.github/workflows/sec-filing-extraction.yml']
 permissions:
   contents: read
 jobs:
@@ -20,4 +20,9 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m unittest backend.test_filing_extraction -v
+      - run: python -m unittest backend.test_filing_extraction backend.test_sec_filing_client -v
+
+      - name: Validate real SEC filings
+        run: python -m scripts.validate_sec_filing_extraction
+        env:
+          SEC_USER_AGENT: EquityLens AI research app dhananikeya@gmail.com
