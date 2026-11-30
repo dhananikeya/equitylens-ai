@@ -80,3 +80,8 @@ Record source, feature, exact clause/official URL, affected code/data, public ex
 - Real SEC retrieval/extraction run 46322040900: nine unit tests passed; six filings extracted; three issuer pairs compared (Apple 29, Microsoft 36, Alphabet 22 text-change groups). Independent boundary accuracy review remains outstanding.
 - Automatic filing comparison UI and build-time metadata snapshot passed seven workflows at revision 361ed760bd984e0e1dc8927f0780214a75f9e555, V2 run 46322416576. No issuer text redistributed.
 - Disclosure evidence chain integrated at 788c0049691acf1e4cc755058ebaaa66247963aa; dedicated tests added, results pending. Pilot only, no inferred relationships. Legacy Finviz-derived universe remains a release blocker. No production deployment.
+
+## Financial change screening pilot
+- Integrated deterministic quarterly screening in Intelligence at b34f37d138ca3660a0d2836b3c92536564c92529. Existing curated quarterly dataset has 22 records; source comparability and units require independent review.
+- Flags: absolute relative change >=25% for positive baseline and nonnegative current value, margin movement >=5 percentage points, strict profit/loss reversal. No statistical inference, fraud diagnosis, peer ranking or forecast. Missing or unsuitable baselines suppress relative percentages.
+- Added Playwright calculation and UI tests; execution pending. Debt/cash flow and longer historical statistical screening remain planned. Disclosure evidence dedicated test run not yet returned by connector. No production deployment.
