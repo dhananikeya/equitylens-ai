@@ -90,3 +90,8 @@ Record source, feature, exact clause/official URL, affected code/data, public ex
 - Integrated synthetic annual income statement sensitivity model at 52cb970288f5a1d0dcae74c0f9134a3a3efe039d. Baseline USD millions: revenue 100, direct cost 55, operating expense 25, debt 40, rate 5%; baseline pretax 18.
 - Independent revenue, direct-cost, operating expense, rate shock and repricing exposure controls. No automatic CPI-to-company mapping, taxes, forecast, personalized advice or actual company input. New calculation and desktop/mobile tests added; results pending.
 - Six of seven workflows passed on abc0ba144b5dd471a6caf81503f3e2f7d09b1052 at first check; V2 browser suite running. No production deployment or new paid dependency.
+
+## Financial screening regression investigation
+- V2 run 46361769078: compilation and audit passed; 26 tests passed, two browser tests failed selecting RBRK, absent from legacy universe despite curated quarterly coverage. Disclosure evidence and screening calculation tests passed.
+- Browser fixture changed to DDOG, confirmed in both legacy universe and curated quarterly records (revenue 1121454000 versus 826760000). This corrects the test fixture, not the underlying coverage mismatch. Reconcile issuer coverage with SEC-derived identifiers before release.
+- Scenario lab integrated and tests added. New regression results not yet verified. Production unchanged.
