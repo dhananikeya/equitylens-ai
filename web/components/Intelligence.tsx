@@ -3,6 +3,7 @@ import React, {useEffect, useState} from "react";
 import {Card, Button, HTMLSelect, Tag, Callout, Navbar, H3, H5} from "@blueprintjs/core";
 import RelationshipGraph from "./RelationshipGraph";
 import DisclosureEvidence from "./DisclosureEvidence";
+import FinancialSignals from "./FinancialSignals";
 import type {Dataset, MetricRecord, Relationship} from "./types";
 
 
@@ -31,5 +32,5 @@ export default function Intelligence({data}:{data:Dataset}){
  <RelationshipGraph company={company} peers={peers} selected={selected} onSelect={setSelected}/>
  <p className="muted">Select a related entity to inspect its source or status. SEC snapshot: {snapshot.generatedAt || "Unknown"}</p></Card>
  <Card><H5>{selected}</H5>{selected==="SEC filings"?<><p>Inspect the original SEC company filing index.</p>{company.latestFiling && <p>Latest recorded filing: {company.latestFiling.form} · {company.latestFiling.date} {company.latestFiling.url && <a href={company.latestFiling.url} target="_blank" rel="noreferrer">View filing</a>}</p>}{url && <a href={url} target="_blank" rel="noreferrer">Open SEC EDGAR filings</a>}<p>SEC status: {company.secStatus}</p></>:(selected==="Industry" || selected==="Peers")?<><p>{company.industry || "Unavailable"} · {company.sector || "Unavailable"}</p><H5>Same-industry companies ({peers.length})</H5><p className="muted">Classification matches, not verified direct competitors.</p><div className="relationships">{peers.map(p=><Button key={p.ticker} small onClick={()=>setTicker(p.ticker)}>{p.ticker}</Button>)}</div></>:selected==="Risk themes"?<>{company.research?<><p>{company.research.businessModel}</p><ul>{company.research.risks.map((risk,i)=><li key={i}>{risk}</li>)}</ul><p className="muted">Existing EquityLens research summaries, not verbatim disclosures.</p>{company.research.source && <a href={company.research.source} target="_blank" rel="noreferrer">Source filing</a>}</>:<p>No curated risk research available.</p>}</>:selected==="Capital structure"?<Metrics title="Capital structure" record={company.capital}/>:<><Metrics title="Annual financials" record={company.annual}/><Metrics title="Latest quarter" record={company.quarterly}/><Metrics title="Capital structure" record={company.capital}/></>}</Card></div>
- <DisclosureEvidence key={ticker} ticker={ticker} cik={company.cik}/><footer>Educational research only. Not investment advice. Built using Palantir's open-source Blueprint UI toolkit; not affiliated with Palantir.</footer></section></main>;
+ <FinancialSignals key={"signals-"+ticker} ticker={ticker} record={company.quarterly}/><DisclosureEvidence key={ticker} ticker={ticker} cik={company.cik}/><footer>Educational research only. Not investment advice. Built using Palantir's open-source Blueprint UI toolkit; not affiliated with Palantir.</footer></section></main>;
 }
