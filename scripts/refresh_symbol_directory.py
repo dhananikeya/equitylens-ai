@@ -1,5 +1,5 @@
 """Refresh SEC issuer directory separately from curated research coverage."""
-import csv, json, os, re
+import json, os, re
 from datetime import datetime, timezone
 from pathlib import Path
 from urllib.request import Request, urlopen
@@ -27,8 +27,8 @@ def main():
     agent=os.environ.get("SEC_USER_AGENT","").strip()
     if not agent or "@" not in agent:
         raise ValueError("Set SEC_USER_AGENT to a descriptive application and contact email")
-    with (ROOT/"data/finviz_universe.csv").open(encoding="utf-8-sig",newline="") as f:
-        covered={r["Ticker"].strip().upper() for r in csv.DictReader(f)}
+    summary=json.loads((ROOT/"data/sec_summary.json").read_text(encoding="utf-8"))
+    covered={ticker for ticker,record in summary.get("companies",{}).items() if isinstance(record,dict) and record.get("has_filings") and str(record.get("cik") or "").isdigit()}
     with urlopen(Request(SOURCE,headers={"User-Agent":agent,"Accept":"application/json"}),timeout=35) as response:
         payload=json.load(response)
     rows=normalize(payload,covered)
