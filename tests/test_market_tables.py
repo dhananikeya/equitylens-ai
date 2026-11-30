@@ -39,13 +39,13 @@ class MarketTableTests(unittest.TestCase):
         self.assertIn("No table entries available", table_markup(EmptyTable()))
 
     def test_market_monitor_retains_features_without_provider_brand_text(self):
-        app = Path("app.py").read_text(encoding="utf-8")
-        self.assertIn('section("Screener", "Market Intelligence")', app)
-        self.assertIn("render_crisp_table(st, covered_finviz[visible_columns])", app)
+        app = Path("views/market_monitor.py").read_text(encoding="utf-8")
+        self.assertIn('"Price, Volume & Market Activity"', app)
+        self.assertIn("covered[visible]", app)
+        self.assertIn("get_finviz_screener_data(", app)
         self.assertIn("render_crisp_table(", app)
         self.assertIn("get_rates_bundle(", app)
-        self.assertIn("ThreadPoolExecutor(max_workers=3)", app)
-        self.assertIn("section(\"Rates\", \"Treasury, SOFR & Swap Monitor\")", app)
+        self.assertIn("Treasury, SOFR & Swap Monitor", app)
         self.assertNotIn("Finviz Market Intelligence", app)
         self.assertNotIn("Finviz supplies the screener", app)
         self.assertNotIn("Finviz Elite · market timing", app)

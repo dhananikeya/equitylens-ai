@@ -1,0 +1,22 @@
+import {test,expect} from "@playwright/test";
+test("global inflation monitor integrates approved geometry and verified-source controls",async({page})=>{
+ await page.route("https://api.worldbank.org/**",route=>route.fulfill({status:200,contentType:"application/json",headers:{"access-control-allow-origin":"*"},body:JSON.stringify([{pages:1},[{indicator:{id:"FP.CPI.TOTL.ZG"},countryiso3code:"USA",date:"2024",value:2.94952520485207},{indicator:{id:"FP.CPI.TOTL.ZG"},countryiso3code:"CAN",date:"2024",value:2.4},{indicator:{id:"FP.CPI.TOTL.ZG"},countryiso3code:"USA",date:"2023",value:4.11633838374487}]])}));
+ await page.goto("/market/");
+ await page.getByRole("button",{name:"Rates & macro"}).click();
+ const frame=page.frameLocator('iframe[title="Interactive global inflation map"]');
+ await expect(frame.locator("#map path")).toHaveCount(176);
+ await expect(frame.locator("#loadStatus")).toContainText("World Bank API");
+ await expect(frame.locator("#year")).toHaveValue("2024");
+ await frame.locator("#search").fill("United States");
+ await expect(frame.locator("#value")).toHaveText("2.9%");
+ await frame.locator("#year").selectOption("2023");
+ await expect(frame.locator("#value")).toHaveText("4.1%");
+ await frame.locator("#year").selectOption("2015");
+ await expect(frame.locator("#value")).toHaveText("No data");
+ await expect(frame.getByRole("link",{name:"CC BY 4.0"})).toBeVisible();
+ await expect(frame.locator('input[type="file"]')).toHaveCount(0);
+ await frame.locator("#reset").click();
+ await expect(frame.locator("#year")).toHaveValue("2024");
+ await expect(frame.locator("#search")).toHaveValue("");
+ expect(await frame.locator("body").evaluate(el=>el.scrollWidth<=el.clientWidth+2)).toBe(true);
+});

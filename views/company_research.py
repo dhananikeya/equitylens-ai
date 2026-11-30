@@ -72,18 +72,6 @@ def render_company_research(
     def reopen_recent_company(ticker):
         open_company_research(ticker)
 
-    recent_companies = st.session_state.get("recent_companies", [])
-    if recent_companies:
-        with st.expander("Recently viewed"):
-            for recent_ticker, recent_name in recent_companies:
-                st.button(
-                    f"{recent_name} ({recent_ticker})",
-                    key=f"recent_company_{recent_ticker}",
-                    on_click=reopen_recent_company,
-                    args=(recent_ticker,),
-                )
-            st.caption("Recent companies are remembered during this visit.")
-
     workspace_search = st.text_input(
         "Search company or ticker",
         placeholder="e.g. Amazon, AMZN, MongoDB or MDB",
@@ -91,53 +79,54 @@ def render_company_research(
         on_change=reset_coverage_selection,
     )
 
-    workspace_sectors = sorted(
-        [
-            value
-            for value in workspace_universe["Sector"].dropna().unique().tolist()
-            if str(value).strip()
-        ]
-    )
-
-    workspace_filters = st.columns(2)
-
-    with workspace_filters[0]:
-        workspace_sector = st.selectbox(
-            "Sector",
-            ["All sectors"] + workspace_sectors,
-            key="workspace_sector",
+    with st.expander("Browse by sector or industry", expanded=False):
+        workspace_sectors = sorted(
+            [
+                value
+                for value in workspace_universe["Sector"].dropna().unique().tolist()
+                if str(value).strip()
+            ]
         )
 
-    if workspace_sector == "All sectors":
-        workspace_sector_df = workspace_universe.copy()
-    else:
-        workspace_sector_df = workspace_universe[
-            workspace_universe["Sector"] == workspace_sector
-        ].copy()
+        workspace_filters = st.columns(2)
 
-    workspace_industries = sorted(
-        [
-            value
-            for value in workspace_sector_df["Industry"].dropna().unique().tolist()
-            if str(value).strip()
-        ]
-    )
+        with workspace_filters[0]:
+            workspace_sector = st.selectbox(
+                "Sector",
+                ["All sectors"] + workspace_sectors,
+                key="workspace_sector",
+            )
 
-    if st.session_state.get("workspace_industry", "All industries") not in ["All industries"] + workspace_industries:
-        remember_choice("workspace_industry", "All industries")
+        if workspace_sector == "All sectors":
+            workspace_sector_df = workspace_universe.copy()
+        else:
+            workspace_sector_df = workspace_universe[
+                workspace_universe["Sector"] == workspace_sector
+            ].copy()
 
-    with workspace_filters[1]:
-        workspace_industry = st.selectbox(
-            "Industry",
-            ["All industries"] + workspace_industries,
-            key="workspace_industry",
+        workspace_industries = sorted(
+            [
+                value
+                for value in workspace_sector_df["Industry"].dropna().unique().tolist()
+                if str(value).strip()
+            ]
         )
 
-    workspace_filtered = workspace_sector_df.copy()
-    if workspace_industry != "All industries":
-        workspace_filtered = workspace_filtered[
-            workspace_filtered["Industry"] == workspace_industry
-        ].copy()
+        if st.session_state.get("workspace_industry", "All industries") not in ["All industries"] + workspace_industries:
+            remember_choice("workspace_industry", "All industries")
+
+        with workspace_filters[1]:
+            workspace_industry = st.selectbox(
+                "Industry",
+                ["All industries"] + workspace_industries,
+                key="workspace_industry",
+            )
+
+        workspace_filtered = workspace_sector_df.copy()
+        if workspace_industry != "All industries":
+            workspace_filtered = workspace_filtered[
+                workspace_filtered["Industry"] == workspace_industry
+            ].copy()
 
     search_text = workspace_search.strip()
     # Text search always covers the full company universe. Sector/industry
@@ -231,7 +220,7 @@ def render_company_research(
                 hide_index=True,
             )
 
-    if coverage_event is not None:
+    if coverage_event is not None and not search_text:
         try:
             selected_rows = list(coverage_event.selection.rows)
         except Exception:
@@ -266,6 +255,8 @@ def render_company_research(
             st.stop()
 
     selected_ticker = str(selected_workspace_row.get("Ticker", "")).upper().strip()
+    st.markdown("#### Selected company")
+    st.write(f"{selected_workspace_row.get('Company', '')} ({selected_ticker})")
     st.session_state["last_research_ticker"] = selected_ticker
     selected_name = str(selected_workspace_row.get("Company", "")).strip()
     st.session_state["recent_companies"] = [
@@ -2379,4 +2370,14 @@ def render_company_research(
             "ETF holdings are supplemental market data and may be delayed."
         )
 
-
+    recent_companies = st.session_state.get("recent_companies", [])
+    if recent_companies:
+        with st.expander("Recently viewed", expanded=False):
+            for recent_ticker, recent_name in recent_companies:
+                st.button(
+                    f"{recent_name} ({recent_ticker})",
+                    key=f"recent_company_{recent_ticker}",
+                    on_click=reopen_recent_company,
+                    args=(recent_ticker,),
+                )
+            st.caption("Recent companies are remembered during this visit.")

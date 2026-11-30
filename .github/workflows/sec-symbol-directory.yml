@@ -1,0 +1,27 @@
+name: SEC symbol directory refresh
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['scripts/refresh_symbol_directory.py','scripts/test_symbol_directory.py','.github/workflows/sec-symbol-directory.yml']
+  schedule:
+    - cron: '25 11 * * *'
+permissions:
+  contents: read
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest scripts.test_symbol_directory -v
+      - run: python scripts/refresh_symbol_directory.py
+        env:
+          SEC_USER_AGENT: EquityLens AI research app dhananikeya@gmail.com
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sec-symbol-directory
+          path: data/sec_symbol_directory.json

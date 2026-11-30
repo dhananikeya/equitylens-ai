@@ -1,0 +1,48 @@
+name: Intelligence build
+on:
+  push:
+    branches: [foundry-integration, equitylens-v2, main]
+    paths: ['intelligence/**', 'backend/**', 'views/intelligence.py', 'app.py', 'data/**', '.github/workflows/intelligence-build.yml']
+  pull_request:
+    branches: [main]
+    paths: ['intelligence/**', 'views/intelligence.py', 'app.py', '.github/workflows/intelligence-build.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: intelligence
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile ../app.py ../views/intelligence.py export_data.py
+      - run: python -m unittest discover -s tests -v
+      - run: npm install --no-audit --no-fund
+      - run: npm run build
+      - run: test -s dist/index.html
+      - run: python -m pip install -r backend/requirements.txt httpx
+        working-directory: .
+      - run: python -m unittest backend.test_api -v
+        working-directory: .
+      - run: npm install --no-save --package-lock=false @playwright/test
+      - run: npx playwright install --with-deps chromium
+      - run: npx playwright test
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: intelligence-browser-diagnostics
+          path: intelligence/test-results
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: intelligence-preview
+          path: intelligence/dist

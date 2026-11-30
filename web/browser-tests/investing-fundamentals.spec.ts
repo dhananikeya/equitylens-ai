@@ -1,0 +1,32 @@
+import {test,expect} from "@playwright/test";
+test("investment literacy concentration scenarios",async({page})=>{
+ await page.goto("/learn/");
+ const lab=page.getByRole("region",{name:"Investing fundamentals"});
+ await expect(lab).toBeVisible();
+ await expect(lab.getByText("Portfolio loss: 15.0%")).toBeVisible();
+ await expect(lab.getByTestId("risk-remaining")).toHaveText("Remaining value: $8,500");
+ await lab.locator("#risk-weight").fill("0");
+ await expect(lab.getByText("Portfolio loss: 0.0%")).toBeVisible();
+ await expect(lab.getByTestId("risk-remaining")).toHaveText("Remaining value: $10,000");
+ await lab.locator("#risk-weight").fill("100");
+ await lab.locator("#risk-shock").fill("100");
+ await expect(lab.getByText("Portfolio loss: 100.0%")).toBeVisible();
+ await expect(lab.getByTestId("risk-remaining")).toHaveText("Remaining value: $0");
+ await expect(lab.getByText(/not a prediction or recommended allocation/)).toBeVisible();
+});
+test("fee model handles equal fees and negative return",async({page})=>{
+ await page.goto("/learn/");
+ const lab=page.getByRole("region",{name:"Investing fundamentals"});
+ await lab.locator("#fee-years").fill("1");
+ await lab.locator("#fee-gross").fill("0");
+ await lab.locator("#fee-a").fill("0");
+ await lab.locator("#fee-b").fill("0");
+ await expect(lab.getByText("$10,000",{exact:true})).toHaveCount(2);
+ await lab.locator("#fee-gross").fill("-5");
+ await lab.locator("#fee-b").fill("2");
+ await expect(lab.getByText("$9,500",{exact:true})).toBeVisible();
+ await expect(lab.getByText("$9,310",{exact:true})).toBeVisible();
+ await expect(lab.getByText(/Not a forecast/)).toBeVisible();
+ const overflow=await lab.evaluate(el=>el.scrollWidth>el.clientWidth+2);
+ expect(overflow).toBe(false);
+});

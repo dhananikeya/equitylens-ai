@@ -1,0 +1,24 @@
+name: World Bank inflation validation
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths: ['scripts/refresh_world_bank_inflation.py','scripts/test_world_bank_inflation.py','.github/workflows/world-bank-inflation.yml']
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest scripts.test_world_bank_inflation -v
+      - run: python scripts/refresh_world_bank_inflation.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: world-bank-inflation-validation
+          path: data/world_bank_inflation_validation.json
+          retention-days: 7

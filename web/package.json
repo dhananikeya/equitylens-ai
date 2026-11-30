@@ -1,0 +1,29 @@
+{
+  "name": "equitylens-web",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "next dev",
+    "predev": "python3 ../intelligence/export_data.py && python3 scripts/export_market.py && python3 scripts/export_research.py && python3 scripts/export_directory.py",
+    "prebuild": "python3 ../intelligence/export_data.py && python3 scripts/export_market.py && python3 scripts/export_research.py && python3 scripts/export_directory.py",
+    "build": "next build",
+    "start": "next start",
+    "test:e2e": "playwright test"
+  },
+  "dependencies": {
+    "next": "^15.5.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "@blueprintjs/core": "^6.0.0"
+  },
+  "devDependencies": {
+    "typescript": "~5.8.3",
+    "@types/node": "^22.0.0",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@playwright/test": "^1.56.0"
+  },
+  "overrides": {
+    "postcss": ">8.5.22 <9"
+  }
+}

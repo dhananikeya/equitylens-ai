@@ -1,0 +1,12 @@
+"use client";
+import {useState} from "react";
+import {financialSignals} from "./financialSignals";
+import type {MetricRecord} from "./types";
+const fmt=(n:number)=>n.toLocaleString("en-US",{maximumFractionDigits:2});
+export default function FinancialSignals({ticker,record}:{ticker:string;record:MetricRecord|null}){
+ const [only,setOnly]=useState(false);
+ const all=financialSignals(record),rows=all.filter(r=>!only||r.flag);
+ return <section className="panel" aria-labelledby="financial-signal-title"><p className="eyebrow">FINANCIAL INTELLIGENCE / PILOT</p><h2 id="financial-signal-title">Financial change screening</h2><p>Compare {ticker}'s recorded quarter with its stored prior-year quarter. Rule-based screening, not statistical anomaly detection or an accounting diagnosis.</p>
+ {!all.length?<p role="status">Insufficient comparable source-linked quarterly records.</p>:<><p className="note">Current period: {record?.period} · {record?.label}. Prior-year quarter and units follow the curated dataset; exact period dates and currency require source verification.</p><a href={record!.source} target="_blank" rel="noreferrer">Review source filing ↗</a><div className="stats"><div><span>Screened metrics</span><strong>{all.length}</strong></div><div><span>Threshold flags</span><strong>{all.filter(r=>r.flag).length}</strong></div></div><label style={{display:"flex",gap:8,alignItems:"center"}}><input style={{width:"auto"}} type="checkbox" checked={only} onChange={e=>setOnly(e.target.checked)}/>Show flagged changes only</label><div className="peer-table-scroll"><table className="peer-table"><thead><tr>{["Metric","Prior year","Current","Change","Screening result"].map(h=><th key={h}>{h}</th>)}</tr></thead><tbody>{rows.map(r=><tr key={r.metric}><th scope="row">{r.metric.replaceAll("_"," ")}</th><td>{fmt(r.previous)}{r.unit==="pp"?"%":""}</td><td>{fmt(r.current)}{r.unit==="pp"?"%":""}</td><td>{r.change===null?"N/A":fmt(r.change)+(r.unit==="pp"?" pp":"%")}</td><td>{r.flag?"Flag · ":""}{r.reason}</td></tr>)}</tbody></table></div>{!rows.length&&<p>No flagged changes in the available records.</p>}</>}
+ <p className="note">Illustrative fixed thresholds: 25% relative change, 5 percentage points of margin change, or a profit/loss sign reversal. Raw amounts use stored source units. Flags are not proof of fraud, distress, materiality or investment suitability. No peer ranking, forecasts or causal inference.</p></section>
+}

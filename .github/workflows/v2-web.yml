@@ -1,0 +1,75 @@
+name: V2 web build
+on:
+  push:
+    branches: [equitylens-v2]
+    paths: ['web/**', 'intelligence/export_data.py', 'data/**', '.github/workflows/v2-web.yml']
+  pull_request:
+    branches: [main]
+    paths: ['web/**', 'intelligence/**', 'data/**', 'views/learn.py', '.github/workflows/v2-web.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm install --no-audit --no-fund
+        working-directory: web
+      - name: Test issuer directory parser
+        run: python -m unittest scripts.test_symbol_directory backend.test_filing_changes -v
+      - name: Retrieve SEC issuer directory
+        continue-on-error: true
+        run: python scripts/refresh_symbol_directory.py
+        env:
+          SEC_USER_AGENT: EquityLens AI research app dhananikeya@gmail.com
+      - name: Generate filing intelligence pilot snapshot
+        run: python -m scripts.export_filing_intelligence
+        env:
+          SEC_USER_AGENT: EquityLens AI research app dhananikeya@gmail.com
+      - name: Audit production dependencies
+        run: npm audit --omit=dev --audit-level=high
+        working-directory: web
+      - run: npm run build
+        working-directory: web
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
+      - run: |
+          test -s web/out/index.html
+          test -s web/out/research/index.html
+          test -s web/out/intelligence/index.html
+          test -s web/out/industry/index.html
+          test -s web/out/market/index.html
+          test -s web/out/filings/index.html
+          test -s web/out/learn/index.html
+      - name: Record static export sizes
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("web/out")
+          files = [p for p in root.rglob("*") if p.is_file()]
+          print("Total static export bytes:", sum(p.stat().st_size for p in files))
+          for p in sorted(files, key=lambda p: p.stat().st_size, reverse=True)[:15]:
+              print(p.stat().st_size, p.relative_to(root))
+          PY
+      - run: npx playwright install --with-deps chromium
+        working-directory: web
+      - run: npm run test:e2e
+        working-directory: web
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: v2-browser-diagnostics
+          path: web/test-results
+          if-no-files-found: ignore
+      - uses: actions/upload-artifact@v4
+        with:
+          name: equitylens-v2-static-preview
+          path: web/out
