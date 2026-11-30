@@ -2258,23 +2258,6 @@ if active_destination == "Industry Comparison":
 
 
 if active_destination == "Company Research":
-    # Platform coverage is not the same as completed company-level research.
-    coverage_cols = st.columns(4)
-    coverage_cols[0].metric("Companies", f"{len(company_universe):,}")
-    coverage_cols[1].metric("Industries", f"{company_universe['Industry'].nunique():,}")
-    coverage_cols[2].metric("SEC filing feeds", f"{sec_synced_companies:,}" if sec_summary.get("_ready") else "Updating")
-    coverage_cols[3].metric("Structured research", f"{len(deep_research_tickers):,}")
-    st.caption("Coverage universe and completed structured research are tracked separately. Primary-source filings remain accessible while deeper research is expanded.")
-    with st.expander("Coverage & sources"):
-        st.caption(f"SEC coverage index: {format_utc_timestamp(sec_summary.get('generated_at_utc'), fallback='Refresh in progress')}")
-        st.write("Some companies have market data and SEC filings while structured research is still being added.")
-        st.caption("Primary sources: SEC EDGAR and company disclosures. Market-data sources are identified in each view.")
-    st.caption("Examples to explore")
-    example_cols = st.columns(3)
-    for example_col, (example_ticker, example_name) in zip(example_cols, [("AAPL", "Apple"), ("MSFT", "Microsoft"), ("NVDA", "NVIDIA")]):
-        if example_ticker in workspace_known_tickers:
-            example_col.button(example_name, key=f"research_example_{example_ticker}", on_click=open_company_research, args=(example_ticker,), use_container_width=True)
-    render_watchlist(st, company_data, open_company_research)
     render_company_research(
         workspace_universe=workspace_universe,
         company_data=company_data,
@@ -2296,6 +2279,25 @@ if active_destination == "Company Research":
         save_rendered_choices=save_rendered_choices,
         navigate_to=navigate_to,
     )
+
+    with st.expander("Platform coverage and discovery", expanded=False):
+        # Platform coverage is not the same as completed company-level research.
+        coverage_cols = st.columns(4)
+        coverage_cols[0].metric("Companies", f"{len(company_universe):,}")
+        coverage_cols[1].metric("Industries", f"{company_universe['Industry'].nunique():,}")
+        coverage_cols[2].metric("SEC filing feeds", f"{sec_synced_companies:,}" if sec_summary.get("_ready") else "Updating")
+        coverage_cols[3].metric("Structured research", f"{len(deep_research_tickers):,}")
+        st.caption("Coverage universe and completed structured research are tracked separately. Primary-source filings remain accessible while deeper research is expanded.")
+        with st.expander("Coverage & sources"):
+            st.caption(f"SEC coverage index: {format_utc_timestamp(sec_summary.get('generated_at_utc'), fallback='Refresh in progress')}")
+            st.write("SEC filings are available for covered companies while structured research is still being added.")
+            st.caption("Primary sources: SEC EDGAR and company disclosures. Market-data sources are identified in each view.")
+        st.caption("Examples to explore")
+        example_cols = st.columns(3)
+        for example_col, (example_ticker, example_name) in zip(example_cols, [("AAPL", "Apple"), ("MSFT", "Microsoft"), ("NVDA", "NVIDIA")]):
+            if example_ticker in workspace_known_tickers:
+                example_col.button(example_name, key=f"research_example_{example_ticker}", on_click=open_company_research, args=(example_ticker,), use_container_width=True)
+        render_watchlist(st, company_data, open_company_research)
 
 
 if active_destination == "Market Monitor":
