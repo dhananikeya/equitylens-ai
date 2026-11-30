@@ -85,3 +85,8 @@ Record source, feature, exact clause/official URL, affected code/data, public ex
 - Integrated deterministic quarterly screening in Intelligence at b34f37d138ca3660a0d2836b3c92536564c92529. Existing curated quarterly dataset has 22 records; source comparability and units require independent review.
 - Flags: absolute relative change >=25% for positive baseline and nonnegative current value, margin movement >=5 percentage points, strict profit/loss reversal. No statistical inference, fraud diagnosis, peer ranking or forecast. Missing or unsuitable baselines suppress relative percentages.
 - Added Playwright calculation and UI tests; execution pending. Debt/cash flow and longer historical statistical screening remain planned. Disclosure evidence dedicated test run not yet returned by connector. No production deployment.
+
+## Economic Scenario Lab pilot
+- Integrated synthetic annual income statement sensitivity model at 52cb970288f5a1d0dcae74c0f9134a3a3efe039d. Baseline USD millions: revenue 100, direct cost 55, operating expense 25, debt 40, rate 5%; baseline pretax 18.
+- Independent revenue, direct-cost, operating expense, rate shock and repricing exposure controls. No automatic CPI-to-company mapping, taxes, forecast, personalized advice or actual company input. New calculation and desktop/mobile tests added; results pending.
+- Six of seven workflows passed on abc0ba144b5dd471a6caf81503f3e2f7d09b1052 at first check; V2 browser suite running. No production deployment or new paid dependency.
