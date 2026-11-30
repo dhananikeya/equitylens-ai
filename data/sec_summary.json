@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-11-28T04:30:13+00:00",
+  "generated_at_utc": "2026-11-30T22:47:12+00:00",
   "company_count": 517,
   "synced_companies": 517,
   "companies": {
@@ -9,16 +9,16 @@
       "entity_name": "AGILENT TECHNOLOGIES, INC.",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-25",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1090872/000195917326008322/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
+        "description": "PRIMARY DOCUMENT",
+        "url": "https://www.sec.gov/Archives/edgar/data/1090872/000109087226000087/xslF345X06/form4.xml"
       },
       "registration_count": 7,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "AAPL": {
       "ticker": "AAPL",
@@ -265,15 +265,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-27",
-        "report_date": "2026-11-24",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
         "description": "OWNERSHIP DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/4977/000110465926132480/xslF345X06/tm2628499-13_4seq1.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/4977/000110465926132806/xslF345X06/tm2628499-14_4seq1.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "AIG": {
       "ticker": "AIG",
@@ -502,16 +502,16 @@
       "entity_name": "AMETEK INC/",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
-        "filing_date": "2026-11-27",
-        "report_date": "2026-11-24",
-        "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1037868/000103786826000201/xslF345X06/wk-form4_1795788765.xml"
+        "form": "CERT",
+        "filing_date": "2026-11-30",
+        "report_date": "",
+        "description": "NYSE CERTIFICATION",
+        "url": "https://www.sec.gov/Archives/edgar/data/1037868/000087666126000970/AME3034113026.pdf"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T14:43:52+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "AMGN": {
       "ticker": "AMGN",
@@ -604,16 +604,16 @@
       "entity_name": "Aon plc",
       "has_filings": true,
       "latest_filing": {
-        "form": "3",
-        "filing_date": "2026-11-27",
-        "report_date": "2026-11-16",
-        "description": "3",
-        "url": "https://www.sec.gov/Archives/edgar/data/315293/000119312526479244/xslF345X06/ownership.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
+        "description": "4",
+        "url": "https://www.sec.gov/Archives/edgar/data/315293/000119312526482020/xslF345X06/ownership.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T14:43:52+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "AOS": {
       "ticker": "AOS",
@@ -673,15 +673,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "144",
-        "filing_date": "2026-11-27",
+        "filing_date": "2026-11-30",
         "report_date": "",
         "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/820313/000195004726011585/xsl144X01/primary_doc.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/820313/000195004726011606/xsl144X01/primary_doc.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "APO": {
       "ticker": "APO",
@@ -859,16 +859,16 @@
       "entity_name": "American Water Works Company, Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "425",
-        "filing_date": "2026-11-20",
-        "report_date": "",
-        "description": "425",
-        "url": "https://www.sec.gov/Archives/edgar/data/1410636/000119312526470276/d349049d425.htm"
+        "form": "8-K",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-24",
+        "description": "FORM 8-K - ILLINOIS-AMERICAN WATER GENERAL RATE CASE ORDER",
+        "url": "https://www.sec.gov/Archives/edgar/data/1410636/000141063626000168/awk-20261124.htm"
       },
       "registration_count": 15,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-20T21:33:03+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "AXON": {
       "ticker": "AXON",
@@ -944,16 +944,16 @@
       "entity_name": "BANK OF AMERICA CORP /DE/",
       "has_filings": true,
       "latest_filing": {
-        "form": "424B2",
-        "filing_date": "2026-11-27",
+        "form": "FWP",
+        "filing_date": "2026-11-30",
         "report_date": "",
-        "description": "424B2",
-        "url": "https://www.sec.gov/Archives/edgar/data/70858/000191870426037415/bofa-424b2.htm"
+        "description": "FWP",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000191870426037630/bofa-bac_fwp.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "BALL": {
       "ticker": "BALL",
@@ -995,16 +995,16 @@
       "entity_name": "BEST BUY CO INC",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-27",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/764478/000195917326008372/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-27",
+        "description": "xslF345X06/doc4.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/764478/000122520826009215/xslF345X06/doc4.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "BDX": {
       "ticker": "BDX",
@@ -1012,16 +1012,16 @@
       "entity_name": "BECTON DICKINSON & CO",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-27",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/10795/000195004726011566/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-26",
+        "description": "FORM 4",
+        "url": "https://www.sec.gov/Archives/edgar/data/10795/000162828026076271/xslF345X06/wk-form4_1796075383.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "BE": {
       "ticker": "BE",
@@ -1081,15 +1081,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-25",
-        "report_date": "2026-11-24",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
         "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026076025/xslF345X06/wk-form4_1795646728.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1996862/000162828026076221/xslF345X06/wk-form4_1796073011.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "BIIB": {
       "ticker": "BIIB",
@@ -1131,16 +1131,16 @@
       "entity_name": "Baker Hughes Co",
       "has_filings": true,
       "latest_filing": {
-        "form": "8-K",
-        "filing_date": "2026-11-20",
-        "report_date": "2026-11-20",
-        "description": "8-K",
-        "url": "https://www.sec.gov/Archives/edgar/data/1701605/000170160526000038/bkr-20261120.htm"
+        "form": "S-3ASR",
+        "filing_date": "2026-11-30",
+        "report_date": "",
+        "description": "REGISTRATION STATEMENT",
+        "url": "https://www.sec.gov/Archives/edgar/data/1701605/000121390026124921/ea0291863-s3asr_baker.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-20T21:33:03+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "BLK": {
       "ticker": "BLK",
@@ -1301,16 +1301,16 @@
       "entity_name": "CITIGROUP INC",
       "has_filings": true,
       "latest_filing": {
-        "form": "FWP",
-        "filing_date": "2026-11-27",
+        "form": "424B2",
+        "filing_date": "2026-11-30",
         "report_date": "",
-        "description": "OFFERING SUMMARY",
-        "url": "https://www.sec.gov/Archives/edgar/data/831001/000095010326018426/dp257766_fwp-us26t4591.htm"
+        "description": "PRELIMINARY PRICING SUPPLEMENT",
+        "url": "https://www.sec.gov/Archives/edgar/data/831001/000191870426037633/form424b2.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "CAH": {
       "ticker": "CAH",
@@ -1370,15 +1370,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-13",
-        "report_date": "2026-11-12",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
         "description": "OWNERSHIP DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926127088/xslF345X06/tm2629746-1_4seq1.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/18230/000110465926132719/xslF345X06/tm2630771-3_4seq1.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-13T23:04:10+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "CB": {
       "ticker": "CB",
@@ -1387,15 +1387,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-27",
-        "report_date": "2026-11-24",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
         "description": "4",
-        "url": "https://www.sec.gov/Archives/edgar/data/896159/000119312526480255/xslF345X06/ownership.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/896159/000119312526482039/xslF345X06/ownership.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "CBRE": {
       "ticker": "CBRE",
@@ -1404,15 +1404,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-17",
-        "report_date": "2026-11-13",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-27",
         "description": "xslF345X06/doc4.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1138118/000122520826009032/xslF345X06/doc4.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1138118/000122520826009218/xslF345X06/doc4.xml"
       },
       "registration_count": 13,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-18T02:39:53+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "CCEP": {
       "ticker": "CCEP",
@@ -1420,16 +1420,16 @@
       "entity_name": "COCA-COLA EUROPACIFIC PARTNERS plc",
       "has_filings": true,
       "latest_filing": {
-        "form": "6-K",
-        "filing_date": "2026-11-27",
-        "report_date": "2026-11-27",
-        "description": "6-K",
-        "url": "https://www.sec.gov/Archives/edgar/data/1650107/000165010726000153/a20261127form6-kupdateofag.htm"
+        "form": "144",
+        "filing_date": "2026-11-30",
+        "report_date": "",
+        "description": "xsl144X01/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/1650107/000197337926000385/xsl144X01/primary_doc.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T14:43:52+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "CCI": {
       "ticker": "CCI",
@@ -1471,16 +1471,16 @@
       "entity_name": "CADENCE DESIGN SYSTEMS INC",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-25",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/813672/000192109426001250/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
+        "description": "FORM 4",
+        "url": "https://www.sec.gov/Archives/edgar/data/813672/000081367226000133/xslF345X06/wk-form4_1796073648.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "CDW": {
       "ticker": "CDW",
@@ -1573,16 +1573,16 @@
       "entity_name": "C. H. ROBINSON WORLDWIDE, INC.",
       "has_filings": true,
       "latest_filing": {
-        "form": "S-4",
-        "filing_date": "2026-11-25",
+        "form": "424B5",
+        "filing_date": "2026-11-30",
         "report_date": "",
-        "description": "S-4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1043277/000114036126045731/ny20083642x1_s4.htm"
+        "description": "424B5",
+        "url": "https://www.sec.gov/Archives/edgar/data/1043277/000114036126045996/ny20086156x1_424b5.htm"
       },
       "registration_count": 3,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "CHTR": {
       "ticker": "CHTR",
@@ -1829,15 +1829,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-25",
-        "report_date": "2026-11-23",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
         "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/820318/000089914026001413/xslF345X06/form4.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/820318/000089914026001416/xslF345X06/form4.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "COIN": {
       "ticker": "COIN",
@@ -1845,16 +1845,16 @@
       "entity_name": "Coinbase Global, Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
-        "filing_date": "2026-11-25",
-        "report_date": "2026-11-24",
-        "description": "xslF345X06/form4-11252026_041104.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1679788/000185143226000004/xslF345X06/form4-11252026_041104.xml"
+        "form": "8-K",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-30",
+        "description": "8-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000125/coin-20261130.htm"
       },
       "registration_count": 3,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "COO": {
       "ticker": "COO",
@@ -1879,16 +1879,16 @@
       "entity_name": "CONOCOPHILLIPS",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-25",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1163165/000195917326008311/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
+        "description": "4",
+        "url": "https://www.sec.gov/Archives/edgar/data/1163165/000119312526482117/xslF345X06/ownership.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "COR": {
       "ticker": "COR",
@@ -2135,15 +2135,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-27",
-        "report_date": "2026-11-24",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
         "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1058290/000187287026000021/xslF345X06/wk-form4_1795813332.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1058290/000155389526000014/xslF345X06/wk-form4_1796073151.xml"
       },
       "registration_count": 4,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "CTVA": {
       "ticker": "CTVA",
@@ -2559,16 +2559,16 @@
       "entity_name": "DTE ENERGY CO",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-25",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/936340/000195004726011523/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
+        "description": "FORM 4",
+        "url": "https://www.sec.gov/Archives/edgar/data/936340/000093634026000178/xslF345X06/wk-form4_1796052153.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "DUK": {
       "ticker": "DUK",
@@ -2576,16 +2576,16 @@
       "entity_name": "Duke Energy CORP",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
-        "filing_date": "2026-11-25",
-        "report_date": "2026-11-23",
-        "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1326160/000201796526000012/xslF345X06/wk-form4_1795642408.xml"
+        "form": "8-K",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-30",
+        "description": "FORM 8K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1326160/000110465926132820/tm2630694d1_8k.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "DVA": {
       "ticker": "DVA",
@@ -2644,16 +2644,16 @@
       "entity_name": "EBAY INC",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-27",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1065088/000195004726011576/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-27",
+        "description": "PRIMARY DOCUMENT",
+        "url": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000239/xslF345X06/form4.xml"
       },
       "registration_count": 7,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "ECHO": {
       "ticker": "ECHO",
@@ -2763,16 +2763,16 @@
       "entity_name": "ESTEE LAUDER COMPANIES INC",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-25",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1001250/000195004726011522/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
+        "description": "FORM 4",
+        "url": "https://www.sec.gov/Archives/edgar/data/1001250/000192346726000010/xslF345X06/wk-form4_1796057026.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "ELV": {
       "ticker": "ELV",
@@ -2934,15 +2934,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-23",
-        "report_date": "2026-11-20",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
         "description": "OWNERSHIP DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/1551182/000110465926131076/xslF345X06/tm2630470-2_4seq1.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1551182/000110465926132815/xslF345X06/tm2630844-1_4seq1.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-24T01:04:00+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "ETR": {
       "ticker": "ETR",
@@ -3426,16 +3426,16 @@
       "entity_name": "FIRST SOLAR, INC.",
       "has_filings": true,
       "latest_filing": {
-        "form": "SCHEDULE 13G/A",
-        "filing_date": "2026-11-12",
-        "report_date": "",
-        "description": "xslSCHEDULE_13G_X02/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1274494/000159588826000166/xslSCHEDULE_13G_X02/primary_doc.xml"
+        "form": "8-K",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-27",
+        "description": "8-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1274494/000127449426000215/fslr-20261127.htm"
       },
       "registration_count": 11,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-12T22:30:42+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "FTNT": {
       "ticker": "FTNT",
@@ -3443,16 +3443,16 @@
       "entity_name": "Fortinet, Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
-        "filing_date": "2026-11-24",
-        "report_date": "2026-11-20",
-        "description": "xslF345X06/form4-11242026_041101.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1262039/000147558726000017/xslF345X06/form4-11242026_041101.xml"
+        "form": "144",
+        "filing_date": "2026-11-30",
+        "report_date": "",
+        "description": "xsl144X01/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/1262039/000195004726011628/xsl144X01/primary_doc.xml"
       },
       "registration_count": 7,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T03:53:27+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "FTV": {
       "ticker": "FTV",
@@ -3648,15 +3648,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-20",
-        "report_date": "2026-11-18",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
         "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1467858/000154365526000009/xslF345X06/wk-form4_1795210239.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1467858/000154365526000011/xslF345X06/wk-form4_1796074026.xml"
       },
       "registration_count": 10,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-20T21:33:03+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "GNRC": {
       "ticker": "GNRC",
@@ -3664,16 +3664,16 @@
       "entity_name": "GENERAC HOLDINGS INC.",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-27",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1474735/000195917326008366/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-27",
+        "description": "FORM 4",
+        "url": "https://www.sec.gov/Archives/edgar/data/1474735/000143774926038455/xslF345X06/rdgdoc.xml"
       },
       "registration_count": 7,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "GOOG": {
       "ticker": "GOOG",
@@ -3766,16 +3766,16 @@
       "entity_name": "GOLDMAN SACHS GROUP INC",
       "has_filings": true,
       "latest_filing": {
-        "form": "424B2",
-        "filing_date": "2026-11-27",
+        "form": "FWP",
+        "filing_date": "2026-11-30",
         "report_date": "",
-        "description": "424B2",
-        "url": "https://www.sec.gov/Archives/edgar/data/886982/000119312526480347/gs-20261127.htm"
+        "description": "FWP",
+        "url": "https://www.sec.gov/Archives/edgar/data/886982/000119312526482324/mrvlc012_gsg_fwp.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "GWW": {
       "ticker": "GWW",
@@ -3936,16 +3936,16 @@
       "entity_name": "HONEYWELL INTERNATIONAL INC",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-02",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/773840/000195004726010582/xsl144X01/primary_doc.xml"
+        "form": "8-K",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-30",
+        "description": "8-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000146/hon-20261130.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-03T01:14:57+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "HONA": {
       "ticker": "HONA",
@@ -3971,15 +3971,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-19",
-        "report_date": "2026-11-17",
-        "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1783879/000187091426000031/xslF345X06/wk-form4_1795124028.xml"
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
+        "description": "OWNERSHIP DOCUMENT",
+        "url": "https://www.sec.gov/Archives/edgar/data/1783879/000110465926132872/xslF345X06/tm2630846-1_4seq1.xml"
       },
       "registration_count": 6,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-19T23:48:22+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "HPE": {
       "ticker": "HPE",
@@ -4073,15 +4073,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-25",
-        "report_date": "2026-11-23",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-27",
         "description": "OWNERSHIP DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/47111/000095014226003165/xslF345X06/es260859196_4-hsy.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/47111/000095014226003175/xslF345X06/es260860242_4-hsy.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "HUBB": {
       "ticker": "HUBB",
@@ -4328,15 +4328,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "8-K",
-        "filing_date": "2026-11-25",
-        "report_date": "2026-11-22",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-30",
         "description": "8-K",
-        "url": "https://www.sec.gov/Archives/edgar/data/51434/000162828026075971/ip-20261122.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/51434/000162828026076117/ip-20261130.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "IQV": {
       "ticker": "IQV",
@@ -4412,16 +4412,16 @@
       "entity_name": "GARTNER INC",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-25",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/749251/000195004726011520/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
+        "description": "PRIMARY DOCUMENT",
+        "url": "https://www.sec.gov/Archives/edgar/data/749251/000074925126000337/xslF345X06/form4.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "ITW": {
       "ticker": "ITW",
@@ -4566,15 +4566,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "424B2",
-        "filing_date": "2026-11-27",
+        "filing_date": "2026-11-30",
         "report_date": "",
-        "description": "PRELIMINARY PRICING SUPPLEMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/19617/000121390026124605/ea0313793-01_424b2.htm"
+        "description": "PRICING SUPPLEMENT",
+        "url": "https://www.sec.gov/Archives/edgar/data/19617/000121390026125042/ea0313854-01_424b2.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "KDP": {
       "ticker": "KDP",
@@ -4582,16 +4582,16 @@
       "entity_name": "Keurig Dr Pepper Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
-        "filing_date": "2026-11-25",
-        "report_date": "2026-11-23",
-        "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1418135/000174107526000003/xslF345X06/wk-form4_1795646019.xml"
+        "form": "8-K",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-24",
+        "description": "8-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000069/kdp-20261124.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "KEY": {
       "ticker": "KEY",
@@ -4617,15 +4617,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "144",
-        "filing_date": "2026-11-27",
+        "filing_date": "2026-11-30",
         "report_date": "",
         "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1601046/000195917326008349/xsl144X01/primary_doc.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1601046/000195917326008383/xsl144X01/primary_doc.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "KHC": {
       "ticker": "KHC",
@@ -5110,15 +5110,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "8-K",
-        "filing_date": "2026-11-16",
-        "report_date": "2026-11-16",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-30",
         "description": "8-K",
-        "url": "https://www.sec.gov/Archives/edgar/data/912595/000119312526463553/maa-20261116.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/912595/000119312526482059/maa-20261130.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-17T03:26:05+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "MAR": {
       "ticker": "MAR",
@@ -5127,15 +5127,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-18",
-        "report_date": "2026-11-16",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
         "description": "xslF345X06/doc4.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1048286/000122520826009057/xslF345X06/doc4.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1048286/000122520826009217/xslF345X06/doc4.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-19T01:10:03+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "MAS": {
       "ticker": "MAS",
@@ -5296,16 +5296,16 @@
       "entity_name": "Meta Platforms, Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
-        "filing_date": "2026-11-25",
-        "report_date": "2026-11-23",
-        "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000095010326018246/xslF345X06/ownership.xml"
+        "form": "144",
+        "filing_date": "2026-11-30",
+        "report_date": "",
+        "description": "xsl144X01/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/1326801/000192109426001260/xsl144X01/primary_doc.xml"
       },
       "registration_count": 9,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-26T04:35:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "MGM": {
       "ticker": "MGM",
@@ -5535,15 +5535,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "FWP",
-        "filing_date": "2026-11-27",
+        "filing_date": "2026-11-30",
         "report_date": "",
-        "description": "FREE WRITING PROSPECTUS TO PRELIMINARY PRICING SUPPLEMENT NO. 20,143",
-        "url": "https://www.sec.gov/Archives/edgar/data/895421/000183988226058542/ms20143_fwp-40216.htm"
+        "description": "FREE WRITING PROSPECTUS TO PRELIMINARY PRICING SUPPLEMENT NO. 20,165",
+        "url": "https://www.sec.gov/Archives/edgar/data/895421/000183988226058730/ms20165_fwp-40347.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "MSCI": {
       "ticker": "MSCI",
@@ -5586,15 +5586,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "144",
-        "filing_date": "2026-11-27",
+        "filing_date": "2026-11-30",
         "report_date": "",
         "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/68505/000195004726011586/xsl144X01/primary_doc.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/68505/000195004726011647/xsl144X01/primary_doc.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "MSTR": {
       "ticker": "MSTR",
@@ -5603,15 +5603,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "8-K",
-        "filing_date": "2026-11-23",
-        "report_date": "2026-11-23",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-30",
         "description": "8-K",
-        "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526470961/mstr-20261123.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm"
       },
       "registration_count": 8,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-23T13:21:53+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "MTB": {
       "ticker": "MTB",
@@ -5670,16 +5670,16 @@
       "entity_name": "Nebius Group N.V.",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
-        "filing_date": "2026-11-20",
-        "report_date": "2026-11-18",
-        "description": "PRIMARY DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000151384526000156/xslF345X06/form4.xml"
+        "form": "144",
+        "filing_date": "2026-11-30",
+        "report_date": "",
+        "description": "xsl144X01/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/1513845/000197337926000384/xsl144X01/primary_doc.xml"
       },
       "registration_count": 4,
       "registration_scan_complete": false,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-21T02:49:44+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "NCLH": {
       "ticker": "NCLH",
@@ -5704,16 +5704,16 @@
       "entity_name": "NASDAQ, INC.",
       "has_filings": true,
       "latest_filing": {
-        "form": "8-K",
-        "filing_date": "2026-11-18",
-        "report_date": "2026-11-18",
-        "description": "8-K",
-        "url": "https://www.sec.gov/Archives/edgar/data/1120193/000119312526467087/d61921d8k.htm"
+        "form": "144",
+        "filing_date": "2026-11-30",
+        "report_date": "",
+        "description": "xsl144X01/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/1120193/000195004726011605/xsl144X01/primary_doc.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-19T01:10:03+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "NDSN": {
       "ticker": "NDSN",
@@ -5789,16 +5789,16 @@
       "entity_name": "NISOURCE INC.",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-27",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1111711/000195917326008352/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-27",
+        "description": "PRIMARY DOCUMENT",
+        "url": "https://www.sec.gov/Archives/edgar/data/1111711/000111171126000104/xslF345X06/form4.xml"
       },
       "registration_count": 1,
       "registration_scan_complete": false,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "NKE": {
       "ticker": "NKE",
@@ -5823,16 +5823,16 @@
       "entity_name": "NORTHROP GRUMMAN CORP /DE/",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
-        "filing_date": "2026-11-04",
-        "report_date": "2026-11-02",
-        "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1133421/000162828026070174/xslF345X06/wk-form4_1793827081.xml"
+        "form": "8-K",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-23",
+        "description": "8-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/1133421/000162828026076247/noc-20261123.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-04T21:44:37+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "NOW": {
       "ticker": "NOW",
@@ -5977,15 +5977,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "8-K",
-        "filing_date": "2026-11-27",
-        "report_date": "2026-11-25",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-27",
         "description": "8-K",
-        "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000270/nws-20261125.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000271/nws-20261127.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "NWSA": {
       "ticker": "NWSA",
@@ -5994,15 +5994,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "8-K",
-        "filing_date": "2026-11-27",
-        "report_date": "2026-11-25",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-27",
         "description": "8-K",
-        "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000270/nws-20261125.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000271/nws-20261127.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "NXPI": {
       "ticker": "NXPI",
@@ -6130,15 +6130,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-27",
-        "report_date": "2026-11-24",
-        "description": "xslF345X06/form4-11272026_061105.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/898173/000109522826000008/xslF345X06/form4-11272026_061105.xml"
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
+        "description": "xslF345X06/form4-11302026_091110.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/898173/000202912226000004/xslF345X06/form4-11302026_091110.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "OTIS": {
       "ticker": "OTIS",
@@ -6197,16 +6197,16 @@
       "entity_name": "Palo Alto Networks Inc",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
-        "filing_date": "2026-11-24",
-        "report_date": "2026-11-20",
-        "description": "4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1327567/000149315226054010/xslF345X06/ownership.xml"
+        "form": "144",
+        "filing_date": "2026-11-30",
+        "report_date": "",
+        "description": "xsl144X01/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/1327567/000195004726011618/xsl144X01/primary_doc.xml"
       },
       "registration_count": 7,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T03:53:27+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "PAYX": {
       "ticker": "PAYX",
@@ -6367,16 +6367,16 @@
       "entity_name": "PROGRESSIVE CORP/OH/",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
-        "filing_date": "2026-11-23",
-        "report_date": "2026-11-20",
-        "description": "PRIMARY DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/80661/000008066126000386/xslF345X06/form4.xml"
+        "form": "144",
+        "filing_date": "2026-11-30",
+        "report_date": "",
+        "description": "xsl144X01/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/80661/000195917326008378/xsl144X01/primary_doc.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-24T01:04:00+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "PH": {
       "ticker": "PH",
@@ -6504,15 +6504,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-10",
-        "report_date": "2026-11-09",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
         "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/77360/000089706926001911/xslF345X06/form4.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/77360/000089706926002004/xslF345X06/form4.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-10T23:49:35+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "PNW": {
       "ticker": "PNW",
@@ -6589,15 +6589,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "424B2",
-        "filing_date": "2026-11-24",
+        "filing_date": "2026-11-30",
         "report_date": "",
         "description": "424B2",
-        "url": "https://www.sec.gov/Archives/edgar/data/1137774/000119312526475170/d146204d424b2.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/1137774/000119312526481572/d166384d424b2.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-24T20:56:05+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "PSA": {
       "ticker": "PSA",
@@ -6690,16 +6690,16 @@
       "entity_name": "PayPal Holdings, Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "8-K/A",
-        "filing_date": "2026-11-24",
-        "report_date": "2026-11-16",
-        "description": "8-K/A",
-        "url": "https://www.sec.gov/Archives/edgar/data/1633917/000119312526476056/d182608d8ka.htm"
+        "form": "3",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-20",
+        "description": "3",
+        "url": "https://www.sec.gov/Archives/edgar/data/1633917/000119312526482327/xslF345X06/ownership.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T03:53:27+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "Q": {
       "ticker": "Q",
@@ -6724,16 +6724,16 @@
       "entity_name": "QUALCOMM INC/DE",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-27",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/804328/000195004726011557/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-27",
+        "description": "PRIMARY DOCUMENT",
+        "url": "https://www.sec.gov/Archives/edgar/data/804328/000080432826000141/xslF345X06/edgardoc.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "RCL": {
       "ticker": "RCL",
@@ -6792,16 +6792,16 @@
       "entity_name": "REGENERON PHARMACEUTICALS, INC.",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-27",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/872589/000195004726011561/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
+        "description": "PRIMARY DOCUMENT",
+        "url": "https://www.sec.gov/Archives/edgar/data/872589/000122669026000006/xslF345X06/edgardoc.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "RF": {
       "ticker": "RF",
@@ -6860,16 +6860,16 @@
       "entity_name": "RALPH LAUREN CORP",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-25",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1037038/000196858226001180/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
+        "description": "OWNERSHIP DOCUMENT",
+        "url": "https://www.sec.gov/Archives/edgar/data/1037038/000095014226003177/xslF345X06/es260860134_4-louvet.xml"
       },
       "registration_count": 4,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "RMD": {
       "ticker": "RMD",
@@ -6877,16 +6877,16 @@
       "entity_name": "RESMED INC",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
-        "filing_date": "2026-11-25",
-        "report_date": "2026-11-23",
-        "description": "PRIMARY DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/943819/000094381926000142/xslF345X06/form4.xml"
+        "form": "144",
+        "filing_date": "2026-11-30",
+        "report_date": "",
+        "description": "xsl144X01/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/943819/000195917326008379/xsl144X01/primary_doc.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T13:43:17+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "ROK": {
       "ticker": "ROK",
@@ -6894,16 +6894,16 @@
       "entity_name": "ROCKWELL AUTOMATION, INC",
       "has_filings": true,
       "latest_filing": {
-        "form": "424B5",
-        "filing_date": "2026-11-25",
+        "form": "144",
+        "filing_date": "2026-11-30",
         "report_date": "",
-        "description": "424B5",
-        "url": "https://www.sec.gov/Archives/edgar/data/1024478/000119312526478684/d144291d424b5.htm"
+        "description": "xsl144X01/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/1024478/000192109426001261/xsl144X01/primary_doc.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "ROL": {
       "ticker": "ROL",
@@ -7081,16 +7081,16 @@
       "entity_name": "SHERWIN WILLIAMS CO",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
-        "filing_date": "2026-11-06",
-        "report_date": "2026-11-04",
-        "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/89800/000205072426000006/xslF345X06/wk-form4_1793999192.xml"
+        "form": "8-K",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-30",
+        "description": "8-K",
+        "url": "https://www.sec.gov/Archives/edgar/data/89800/000119312526481490/d157664d8k.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-06T22:04:25+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "SJM": {
       "ticker": "SJM",
@@ -7286,15 +7286,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-27",
-        "report_date": "2026-11-25",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-27",
         "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1032208/000146144626000024/xslF345X06/wk-form4_1795803821.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1032208/000146144626000026/xslF345X06/wk-form4_1796076894.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "STE": {
       "ticker": "STE",
@@ -7336,16 +7336,16 @@
       "entity_name": "STATE STREET CORP",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-25",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/93751/000195917326008324/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
+        "description": "FORM 4",
+        "url": "https://www.sec.gov/Archives/edgar/data/93751/000009375126000760/xslF345X06/wk-form4_1796073030.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "STX": {
       "ticker": "STX",
@@ -7558,15 +7558,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-17",
-        "report_date": "2026-11-15",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-27",
         "description": "xslF345X06/doc4.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1385157/000122520826009023/xslF345X06/doc4.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1385157/000122520826009180/xslF345X06/doc4.xml"
       },
       "registration_count": 3,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-17T20:53:29+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "TER": {
       "ticker": "TER",
@@ -7727,16 +7727,16 @@
       "entity_name": "Targa Resources Corp.",
       "has_filings": true,
       "latest_filing": {
-        "form": "SCHEDULE 13G/A",
-        "filing_date": "2026-11-16",
+        "form": "425",
+        "filing_date": "2026-11-30",
         "report_date": "",
-        "description": "xslSCHEDULE_13G_X02/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1389170/000090221926000361/xslSCHEDULE_13G_X02/primary_doc.xml"
+        "description": "425",
+        "url": "https://www.sec.gov/Archives/edgar/data/1389170/000119312526482244/d188079d425.htm"
       },
       "registration_count": 8,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-16T20:58:57+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "TRI": {
       "ticker": "TRI",
@@ -7880,16 +7880,16 @@
       "entity_name": "TAKE TWO INTERACTIVE SOFTWARE INC",
       "has_filings": true,
       "latest_filing": {
-        "form": "8-K",
-        "filing_date": "2026-11-20",
-        "report_date": "2026-11-20",
-        "description": "8-K",
-        "url": "https://www.sec.gov/Archives/edgar/data/946581/000162828026075217/ttwo-20261120.htm"
+        "form": "144",
+        "filing_date": "2026-11-30",
+        "report_date": "",
+        "description": "xsl144X01/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/946581/000195917326008388/xsl144X01/primary_doc.xml"
       },
       "registration_count": 2,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-20T21:33:03+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "TXN": {
       "ticker": "TXN",
@@ -7932,15 +7932,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-27",
-        "report_date": "2026-11-24",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
         "description": "PRIMARY DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/860731/000213003526000012/xslF345X06/primary_doc.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/860731/000213003526000013/xslF345X06/primary_doc.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "UAL": {
       "ticker": "UAL",
@@ -8101,16 +8101,16 @@
       "entity_name": "US BANCORP \\DE\\",
       "has_filings": true,
       "latest_filing": {
-        "form": "424B2",
-        "filing_date": "2026-11-25",
+        "form": "424B3",
+        "filing_date": "2026-11-30",
         "report_date": "",
-        "description": "PRICING SUPPLEMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/36104/000191870426037024/form424b2.htm"
+        "description": "PRELIMINARY PRICING SUPPLEMENT",
+        "url": "https://www.sec.gov/Archives/edgar/data/36104/000191870426037554/form424b3.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "V": {
       "ticker": "V",
@@ -8288,16 +8288,16 @@
       "entity_name": "VERTEX PHARMACEUTICALS INC / MA",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-27",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/875320/000195917326008348/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
+        "description": "FORM 4",
+        "url": "https://www.sec.gov/Archives/edgar/data/875320/000087532026000301/xslF345X06/wk-form4_1796072795.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "VST": {
       "ticker": "VST",
@@ -8373,16 +8373,16 @@
       "entity_name": "WESTINGHOUSE AIR BRAKE TECHNOLOGIES CORP",
       "has_filings": true,
       "latest_filing": {
-        "form": "8-K",
-        "filing_date": "2026-11-20",
-        "report_date": "2026-11-16",
-        "description": "8-K",
-        "url": "https://www.sec.gov/Archives/edgar/data/943452/000114036126045007/ef20086022_8k.htm"
+        "form": "144",
+        "filing_date": "2026-11-30",
+        "report_date": "",
+        "description": "xsl144X01/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/943452/000195004726011602/xsl144X01/primary_doc.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-20T13:43:36+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "WAT": {
       "ticker": "WAT",
@@ -8424,16 +8424,16 @@
       "entity_name": "Workday, Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "10-Q",
-        "filing_date": "2026-11-24",
-        "report_date": "2026-10-31",
-        "description": "10-Q",
-        "url": "https://www.sec.gov/Archives/edgar/data/1327811/000132781126000058/wday-20261031.htm"
+        "form": "144",
+        "filing_date": "2026-11-30",
+        "report_date": "",
+        "description": "xsl144X01/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/1327811/000195004726011638/xsl144X01/primary_doc.xml"
       },
       "registration_count": 4,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T03:53:27+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "WDC": {
       "ticker": "WDC",
@@ -8458,16 +8458,16 @@
       "entity_name": "WEC ENERGY GROUP, INC.",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-25",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/783325/000195004726011517/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-25",
+        "description": "FORM 4",
+        "url": "https://www.sec.gov/Archives/edgar/data/783325/000187517026000007/xslF345X06/wk-form4_1796065884.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "WELL": {
       "ticker": "WELL",
@@ -8493,15 +8493,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "424B2",
-        "filing_date": "2026-11-27",
+        "filing_date": "2026-11-30",
         "report_date": "",
-        "description": "PRICING SUPPLEMENT NO. 360",
-        "url": "https://www.sec.gov/Archives/edgar/data/72971/000183988226058474/r10850wfc_424b2-40040.htm"
+        "description": "AMENDMENT NO. 1 DATED NOVEMBER 30, 2026 TO PRELIMINARY PRICING SUPPLEMENT NO. 44",
+        "url": "https://www.sec.gov/Archives/edgar/data/72971/000183988226058685/r11192wfc_424b2-40364.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T22:57:55+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "WM": {
       "ticker": "WM",
@@ -8543,16 +8543,16 @@
       "entity_name": "Walmart Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-11-27",
+        "form": "S-3ASR",
+        "filing_date": "2026-11-30",
         "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/104169/000195917326008341/xsl144X01/primary_doc.xml"
+        "description": "S-3ASR",
+        "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000179/s-3asr113026.htm"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-27T14:43:52+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "WRB": {
       "ticker": "WRB",
@@ -8680,15 +8680,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-25",
-        "report_date": "2026-11-23",
+        "filing_date": "2026-11-30",
+        "report_date": "2026-11-26",
         "description": "PRIMARY DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000044/xslF345X06/form4.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/2115436/000211543626000052/xslF345X06/form4.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-25T22:46:49+00:00"
+      "last_checked_utc": "2026-11-30T22:47:12+00:00"
     },
     "XYL": {
       "ticker": "XYL",
@@ -8795,6 +8795,168 @@
   },
   "recent_filings": [
     {
+      "ticker": "AWK",
+      "company": "American Water Works Company, Inc.",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-24",
+      "description": "FORM 8-K - ILLINOIS-AMERICAN WATER GENERAL RATE CASE ORDER",
+      "url": "https://www.sec.gov/Archives/edgar/data/1410636/000141063626000168/awk-20261124.htm"
+    },
+    {
+      "ticker": "CCEP",
+      "company": "COCA-COLA EUROPACIFIC PARTNERS plc",
+      "form": "6-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-30",
+      "description": "6-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1650107/000165010726000155/a20261130ccepform6-kweekly.htm"
+    },
+    {
+      "ticker": "CHRW",
+      "company": "C. H. ROBINSON WORLDWIDE, INC.",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-30",
+      "description": "FORM 8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1043277/000114036126045989/ny20086156x3_8k.htm"
+    },
+    {
+      "ticker": "COIN",
+      "company": "Coinbase Global, Inc.",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-30",
+      "description": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1679788/000167978826000125/coin-20261130.htm"
+    },
+    {
+      "ticker": "DUK",
+      "company": "Duke Energy CORP",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-30",
+      "description": "FORM 8K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1326160/000110465926132820/tm2630694d1_8k.htm"
+    },
+    {
+      "ticker": "FSLR",
+      "company": "FIRST SOLAR, INC.",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-27",
+      "description": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1274494/000127449426000215/fslr-20261127.htm"
+    },
+    {
+      "ticker": "HON",
+      "company": "HONEYWELL INTERNATIONAL INC",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-30",
+      "description": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/773840/000077384026000146/hon-20261130.htm"
+    },
+    {
+      "ticker": "IP",
+      "company": "INTERNATIONAL PAPER CO /NEW/",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-30",
+      "description": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/51434/000162828026076117/ip-20261130.htm"
+    },
+    {
+      "ticker": "KDP",
+      "company": "Keurig Dr Pepper Inc.",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-24",
+      "description": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1418135/000141813526000069/kdp-20261124.htm"
+    },
+    {
+      "ticker": "MAA",
+      "company": "MID AMERICA APARTMENT COMMUNITIES INC.",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-30",
+      "description": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/912595/000119312526482059/maa-20261130.htm"
+    },
+    {
+      "ticker": "MSTR",
+      "company": "Strategy Inc",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-30",
+      "description": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1050446/000119312526480940/mstr-20261130.htm"
+    },
+    {
+      "ticker": "NOC",
+      "company": "NORTHROP GRUMMAN CORP /DE/",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-23",
+      "description": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1133421/000162828026076247/noc-20261123.htm"
+    },
+    {
+      "ticker": "NWS",
+      "company": "NEWS CORP",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-27",
+      "description": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000271/nws-20261127.htm"
+    },
+    {
+      "ticker": "NWSA",
+      "company": "NEWS CORP",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-27",
+      "description": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000271/nws-20261127.htm"
+    },
+    {
+      "ticker": "PRU",
+      "company": "PRUDENTIAL FINANCIAL INC",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-30",
+      "description": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1137774/000119312526480753/d157297d8k.htm"
+    },
+    {
+      "ticker": "SHW",
+      "company": "SHERWIN WILLIAMS CO",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-30",
+      "description": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/89800/000119312526481490/d157664d8k.htm"
+    },
+    {
+      "ticker": "TRGP",
+      "company": "Targa Resources Corp.",
+      "form": "8-K",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-11-29",
+      "description": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/1389170/000119312526481017/d77030d8k.htm"
+    },
+    {
+      "ticker": "WMT",
+      "company": "Walmart Inc.",
+      "form": "10-Q",
+      "filing_date": "2026-11-30",
+      "report_date": "2026-10-31",
+      "description": "10-Q",
+      "url": "https://www.sec.gov/Archives/edgar/data/104169/000010416926000174/wmt-20261031.htm"
+    },
+    {
       "ticker": "CCEP",
       "company": "COCA-COLA EUROPACIFIC PARTNERS plc",
       "form": "6-K",
@@ -8856,168 +9018,6 @@
       "report_date": "2026-11-27",
       "description": "8-K",
       "url": "https://www.sec.gov/Archives/edgar/data/1512673/000119312526480257/d66844d8k.htm"
-    },
-    {
-      "ticker": "ADSK",
-      "company": "Autodesk, Inc.",
-      "form": "10-Q",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-10-31",
-      "description": "10-Q",
-      "url": "https://www.sec.gov/Archives/edgar/data/769397/000076939726000071/adsk-20261031.htm"
-    },
-    {
-      "ticker": "AMT",
-      "company": "AMERICAN TOWER CORP /MA/",
-      "form": "8-K",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-11-25",
-      "description": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1053507/000119312526478472/d114688d8k.htm"
-    },
-    {
-      "ticker": "AXON",
-      "company": "AXON ENTERPRISE, INC.",
-      "form": "8-K",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-11-19",
-      "description": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1069183/000162828026075976/axon-20261119.htm"
-    },
-    {
-      "ticker": "AXP",
-      "company": "AMERICAN EXPRESS CO",
-      "form": "8-K",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-11-25",
-      "description": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000440/axp-20261125.htm"
-    },
-    {
-      "ticker": "DE",
-      "company": "DEERE & CO",
-      "form": "8-K",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-11-25",
-      "description": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/315189/000110465926131741/de-20261125x8k.htm"
-    },
-    {
-      "ticker": "FE",
-      "company": "FIRSTENERGY CORP",
-      "form": "8-K",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-11-25",
-      "description": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1031296/000119312526478506/d195970d8k.htm"
-    },
-    {
-      "ticker": "FE",
-      "company": "FIRSTENERGY CORP",
-      "form": "8-K",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-11-25",
-      "description": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1031296/000119312526476850/d185350d8k.htm"
-    },
-    {
-      "ticker": "IP",
-      "company": "INTERNATIONAL PAPER CO /NEW/",
-      "form": "8-K",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-11-22",
-      "description": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/51434/000162828026075971/ip-20261122.htm"
-    },
-    {
-      "ticker": "LOW",
-      "company": "LOWES COMPANIES INC",
-      "form": "10-Q",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-10-30",
-      "description": "FORM 10-Q",
-      "url": "https://www.sec.gov/Archives/edgar/data/60667/000006066726000130/low-20261030.htm"
-    },
-    {
-      "ticker": "MDLZ",
-      "company": "Mondelez International, Inc.",
-      "form": "8-K",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-11-20",
-      "description": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1103982/000162828026075952/mdlz-20261120.htm"
-    },
-    {
-      "ticker": "NWS",
-      "company": "NEWS CORP",
-      "form": "8-K",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-11-24",
-      "description": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000269/nws-20261124.htm"
-    },
-    {
-      "ticker": "NWSA",
-      "company": "NEWS CORP",
-      "form": "8-K",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-11-24",
-      "description": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1564708/000156470826000269/nws-20261124.htm"
-    },
-    {
-      "ticker": "NXPI",
-      "company": "NXP Semiconductors N.V.",
-      "form": "8-K/A",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-11-18",
-      "description": "8-K/A",
-      "url": "https://www.sec.gov/Archives/edgar/data/1413447/000141344726000064/nxpi-20261118.htm"
-    },
-    {
-      "ticker": "NXPI",
-      "company": "NXP Semiconductors N.V.",
-      "form": "8-K",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-11-24",
-      "description": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1413447/000119312526478623/d188453d8k.htm"
-    },
-    {
-      "ticker": "RJF",
-      "company": "RAYMOND JAMES FINANCIAL INC",
-      "form": "8-K",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-11-25",
-      "description": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/720005/000072000526000088/rjf-20261125.htm"
-    },
-    {
-      "ticker": "SW",
-      "company": "Smurfit Westrock plc",
-      "form": "8-K",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-11-24",
-      "description": "FORM 8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/2005951/000110465926131797/tm2629851d16_8k.htm"
-    },
-    {
-      "ticker": "TGT",
-      "company": "TARGET CORP",
-      "form": "10-Q",
-      "filing_date": "2026-11-25",
-      "report_date": "2026-10-31",
-      "description": "10-Q",
-      "url": "https://www.sec.gov/Archives/edgar/data/27419/000002741926000053/tgt-20261031.htm"
-    },
-    {
-      "ticker": "ADI",
-      "company": "ANALOG DEVICES INC",
-      "form": "10-K",
-      "filing_date": "2026-11-24",
-      "report_date": "2026-10-31",
-      "description": "10-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/6281/000000628126000089/adi-20261031.htm"
     }
   ]
 }
