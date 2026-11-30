@@ -15,7 +15,8 @@ test("financial screening thresholds and sign reversals",()=>{
 });
 test("financial screening displays curated quarterly comparison and flag filter",async({page})=>{
  await page.goto("/intelligence/");
- await page.locator("#company").selectOption("RBRK");
+ await expect(page.locator('#company option[value="DDOG"]')).toHaveCount(1);
+ await page.locator("#company").selectOption("DDOG");
  const section=page.getByRole("region",{name:"Financial change screening"});
  await expect(section.getByText("Current period:",{exact:false})).toBeVisible();
  await expect(section.getByRole("link",{name:"Review source filing"})).toHaveAttribute("href",/^https:\/\/www\.sec\.gov\/Archives\//);
