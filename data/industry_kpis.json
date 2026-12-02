@@ -7,7 +7,8 @@
       "period": "Q3 2026",
       "period_end": "2026-09-30",
       "published": "2026-10-02",
-      "source_url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments"
+      "source_url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments",
+      "basis": "Reported"
     },
     {
       "metric": "Vehicle production",
@@ -16,7 +17,8 @@
       "period": "Q3 2026",
       "period_end": "2026-09-30",
       "published": "2026-10-02",
-      "source_url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments"
+      "source_url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments",
+      "basis": "Reported"
     },
     {
       "metric": "Energy storage deployments",
@@ -25,7 +27,8 @@
       "period": "Q3 2026",
       "period_end": "2026-09-30",
       "published": "2026-10-02",
-      "source_url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments"
+      "source_url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments",
+      "basis": "Reported"
     }
   ],
   "AMZN": [
@@ -36,7 +39,8 @@
       "period": "Q3 2026",
       "period_end": "2026-09-30",
       "published": "2026-10-29",
-      "source_url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx"
+      "source_url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
+      "basis": "Reported"
     },
     {
       "metric": "AWS operating income",
@@ -45,7 +49,8 @@
       "period": "Q3 2026",
       "period_end": "2026-09-30",
       "published": "2026-10-29",
-      "source_url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx"
+      "source_url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
+      "basis": "Reported"
     },
     {
       "metric": "Advertising services revenue",
@@ -54,16 +59,19 @@
       "period": "Q3 2026",
       "period_end": "2026-09-30",
       "published": "2026-10-29",
-      "source_url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx"
+      "source_url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
+      "basis": "Reported"
     },
     {
       "metric": "AWS operating margin",
-      "value": 38.7,
+      "value": 38.65,
       "unit": "%",
       "period": "Q3 2026",
       "period_end": "2026-09-30",
       "published": "2026-10-29",
-      "source_url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx"
+      "source_url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx",
+      "basis": "Calculated",
+      "formula": "17.773 / 45.984 × 100"
     }
   ],
   "CRWD": [
@@ -74,7 +82,8 @@
       "period": "Q3 FY2027",
       "period_end": "2026-10-31",
       "published": "2026-11-23",
-      "source_url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial"
+      "source_url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial",
+      "basis": "Reported"
     },
     {
       "metric": "Net new ARR",
@@ -83,7 +92,8 @@
       "period": "Q3 FY2027",
       "period_end": "2026-10-31",
       "published": "2026-11-23",
-      "source_url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial"
+      "source_url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial",
+      "basis": "Reported"
     },
     {
       "metric": "Subscription revenue",
@@ -92,7 +102,8 @@
       "period": "Q3 FY2027",
       "period_end": "2026-10-31",
       "published": "2026-11-23",
-      "source_url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial"
+      "source_url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial",
+      "basis": "Reported"
     },
     {
       "metric": "ARR year-over-year growth",
@@ -101,7 +112,41 @@
       "period": "Q3 FY2027",
       "period_end": "2026-10-31",
       "published": "2026-11-23",
-      "source_url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial"
+      "source_url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial",
+      "basis": "Reported"
+    }
+  ],
+  "AAPL": [
+    {
+      "metric": "iPhone net sales",
+      "value": 57.583,
+      "unit": "USD billions",
+      "period": "Q4 FY2026",
+      "period_end": "2026-09-26",
+      "published": "2026-11-02",
+      "source_url": "https://images.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf",
+      "basis": "Reported"
+    },
+    {
+      "metric": "Services net sales",
+      "value": 31.573,
+      "unit": "USD billions",
+      "period": "Q4 FY2026",
+      "period_end": "2026-09-26",
+      "published": "2026-11-02",
+      "source_url": "https://images.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf",
+      "basis": "Reported"
+    },
+    {
+      "metric": "Services gross margin",
+      "value": 75.95,
+      "unit": "%",
+      "period": "Q4 FY2026",
+      "period_end": "2026-09-26",
+      "published": "2026-11-02",
+      "source_url": "https://images.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf",
+      "basis": "Calculated",
+      "formula": "(31,573 - 7,593) / 31,573 × 100"
     }
   ]
 }
