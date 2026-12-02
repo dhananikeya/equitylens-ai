@@ -919,6 +919,57 @@ def render_company_research(
                     column_config={"Source": st.column_config.LinkColumn(display_text="Open SEC filing")})
         else:
             st.caption("No qualifying dated disclosures are available in the current SEC filing history.")
+    with st.expander("Investment Thesis Lab · Explore your assumptions", expanded=False):
+        st.caption("Educational scenario modeling, not a prediction, recommendation, or intrinsic-value estimate. All future inputs are assumptions you control.")
+        import math
+        annual_records = brief_income.get("annual_history") or []
+        annual_base = annual_records[-1] if annual_records else {}
+        reported_revenue = safe_float(annual_base.get("revenue"))
+        usable_base = reported_revenue is not None and math.isfinite(reported_revenue) and reported_revenue > 0
+        if usable_base:
+            st.caption(f"Starting reference: fiscal year {annual_base.get('fiscal_year', 'unavailable')} · {brief_income.get('annual_source', 'Annual statement')}. Enter revenue in billions of a single consistent currency.")
+        else:
+            st.caption("No usable positive annual revenue is available. Enter your own starting revenue; the default is hypothetical.")
+        inputs = st.columns(2)
+        with inputs[0]:
+            base = st.number_input("Starting annual revenue (billions)", min_value=0.001, value=float(max(0.001, reported_revenue / 1e9)) if usable_base else 1.0, step=0.1, format="%.3f", key=f"thesis_base_{selected_ticker}")
+            years = st.slider("Projection horizon (years)", 1, 10, 3, key=f"thesis_years_{selected_ticker}")
+            growth = st.slider("Annual revenue growth (%)", -50.0, 100.0, 10.0, 0.5, key=f"thesis_growth_{selected_ticker}")
+        with inputs[1]:
+            margin = st.slider("Future net profit margin (%)", -50.0, 70.0, 15.0, 0.5, key=f"thesis_margin_{selected_ticker}")
+            multiple = st.slider("Future P/E multiple", 1.0, 80.0, 20.0, 0.5, key=f"thesis_multiple_{selected_ticker}")
+            discount = st.slider("Annual discount rate (%)", 0.0, 35.0, 10.0, 0.5, key=f"thesis_discount_{selected_ticker}")
+        future_revenue = base * (1 + growth/100)**years
+        future_earnings = future_revenue * margin/100
+        future_value = future_earnings * multiple if future_earnings > 0 else None
+        discounted_value = future_value / (1 + discount/100)**years if future_value is not None else None
+        thesis_cols = st.columns(2)
+        thesis_cols[0].metric("Projected annual revenue", f"{future_revenue:,.2f}B")
+        thesis_cols[1].metric("Projected annual net income", f"{future_earnings:,.2f}B")
+        thesis_cols = st.columns(2)
+        thesis_cols[0].metric("Implied future equity value", f"{future_value:,.2f}B" if future_value is not None else "N/A")
+        thesis_cols[1].metric("Discounted terminal equity value", f"{discounted_value:,.2f}B" if discounted_value is not None else "N/A")
+        if future_value is None:
+            st.caption("P/E valuation is not meaningful with non-positive projected earnings.")
+        projection_years = list(range(years+1))
+        projection = [base*(1+growth/100)**year for year in projection_years]
+        thesis_fig = go.Figure(go.Scatter(x=projection_years, y=projection, mode="lines+markers", name="Scenario revenue", line={"color":"#16C7B2"}))
+        thesis_fig.update_layout(height=260, margin=dict(l=8,r=8,t=12,b=8), xaxis_title="Years from starting period", yaxis_title="Revenue (billions)")
+        st.plotly_chart(thesis_fig, use_container_width=True, config={"displayModeBar":False}, key=f"thesis_projection_{selected_ticker}")
+        st.markdown("**Sensitivity analysis · implied future equity value (billions)**")
+        margin_cases = sorted(set(max(-50.0,min(70.0,margin+delta)) for delta in (-5,0,5)))
+        growth_cases = sorted(set(max(-50.0,min(100.0,growth+delta)) for delta in (-5,0,5)))
+        sensitivity = []
+        for g in growth_cases:
+            row = {"Annual revenue growth":f"{g:.1f}%"}
+            for m in margin_cases:
+                earnings = base*(1+g/100)**years*m/100
+                row[f"Margin {m:.1f}%"] = f"{earnings*multiple:,.2f}" if earnings>0 else "N/A"
+            sensitivity.append(row)
+        st.dataframe(pd.DataFrame(sensitivity), hide_index=True, use_container_width=True)
+        st.caption("Formula: starting annual revenue × (1 + growth)^years × net margin × P/E. Discounted terminal value excludes interim dividends, cash flows, dilution and changes in capital structure. This is not a DCF or a share price target. All outputs use the same currency unit as your starting revenue.")
+        if brief_income.get("source_url"):
+            st.link_button("Review source financial filing", brief_income["source_url"], key=f"thesis_source_{selected_ticker}")
     section("Business outlook", "What is management focused on?")
     outlook = selected_analysis.get("management_strategy") or selected_analysis.get("growth_strategy")
     if outlook:
