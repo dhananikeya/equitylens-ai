@@ -756,7 +756,37 @@ def render_company_research(
             st.link_button("Verify quarterly figures in source filing", change_source_url, key=f"changes_source_{selected_ticker}")
         if latest_quarter and latest_quarter.get("url") and latest_quarter.get("url") != change_source_url:
             st.link_button("Open latest available SEC quarterly report", latest_quarter["url"], key=f"changes_latest_quarter_{selected_ticker}")
-        st.caption("Textual changes to strategy and risk disclosures are not yet automatically verified by this view.")
+        st.markdown("**Balance sheet changes · annual comparison**")
+        annual_balances = selected_financial_fallback.get("balance_history") or []
+        if len(annual_balances) >= 2:
+            latest_bal, prior_bal = annual_balances[-1], annual_balances[-2]
+            latest_date = pd.to_datetime(latest_bal.get("period_end"), errors="coerce")
+            prior_date = pd.to_datetime(prior_bal.get("period_end"), errors="coerce")
+            if pd.notna(latest_date) and pd.notna(prior_date) and 350 <= (latest_date-prior_date).days <= 380:
+                st.caption(f"{prior_bal['period_end']} → {latest_bal['period_end']} · Yahoo Finance annual balance sheets. Separate from the quarterly income comparison above.")
+                balance_changes = []
+                for field, label in [("assets","Assets"),("liabilities","Liabilities"),("equity","Shareholders’ equity"),("cash","Cash & short-term investments"),("debt","Total debt"),("current_assets","Current assets"),("current_liabilities","Current liabilities")]:
+                    old, new = finite_number(prior_bal.get(field)), finite_number(latest_bal.get(field))
+                    if old is None or new is None:
+                        continue
+                    balance_changes.append({"Metric":label,"Prior":format_money(old),"Latest":format_money(new),"Change":format_money(new-old),"% change":f"{(new-old)/old*100:+.1f}%" if old>0 else "N/A"})
+                for numerator, denominator, label in [("current_assets","current_liabilities","Current ratio"),("debt","equity","Debt / equity")]:
+                    def ratio(record):
+                        n, d = finite_number(record.get(numerator)), finite_number(record.get(denominator))
+                        return n/d if n is not None and d is not None and d>0 else None
+                    old, new = ratio(prior_bal), ratio(latest_bal)
+                    if old is not None and new is not None:
+                        balance_changes.append({"Metric":label,"Prior":f"{old:.2f}x","Latest":f"{new:.2f}x","Change":f"{new-old:+.2f}x","% change":"N/A"})
+                if balance_changes:
+                    st.dataframe(pd.DataFrame(balance_changes), hide_index=True, use_container_width=True)
+                else:
+                    st.caption("No comparable balance sheet fields are available.")
+                st.caption("Changes are descriptive, not health scores. Liquidity and leverage ratios may be less informative for financial institutions.")
+            else:
+                st.caption("Two consecutive comparable annual balance sheet dates are not available.")
+        else:
+            st.caption("Comparable annual balance sheet history is unavailable.")
+        st.caption("Use the separate filing text comparison below to investigate changes in disclosures.")
     section("Corporate accountability", "Promise vs. Performance")
     st.caption("Compare original management guidance with subsequently reported results. Guidance is a forecast, not a guarantee. Only source-verified records are shown.")
     try:
