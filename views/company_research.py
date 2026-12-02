@@ -688,6 +688,75 @@ def render_company_research(
             st.caption("Historical balance sheets are unavailable for this company.")
         if latest_annual and latest_annual.get("url"):
             st.link_button("Verify balance sheet in the annual SEC filing", latest_annual["url"], key=f"health_source_{selected_ticker}")
+    # What's Changed: comparable quarters only; do not mix different providers or periods.
+    with st.expander("What's Changed? · Latest financial developments", expanded=True):
+        current = selected_qdata.get("latest_quarter") or {}
+        previous = selected_qdata.get("prior_quarter") or {}
+        year_ago = selected_qdata.get("prior_year_quarter") or {}
+        current_date = selected_qdata.get("period_end") or selected_qdata.get("quarter_label")
+        change_source = "Structured quarterly company dataset"
+        change_source_url = selected_qdata.get("source_filing")
+        # A newer supplemental quarter takes precedence, but all comparisons then
+        # come from the same supplemental quarterly series.
+        dated_quarters = {}
+        for record in selected_fallback_quarters:
+            date = pd.to_datetime(record.get("period_end"), errors="coerce")
+            if pd.notna(date):
+                dated_quarters[date] = record
+        ordered_dates = sorted(dated_quarters)
+        structured_date = pd.to_datetime(selected_qdata.get("period_end"), errors="coerce")
+        if ordered_dates and (not current or pd.isna(structured_date) or ordered_dates[-1] > structured_date):
+            latest_date = ordered_dates[-1]
+            current = dated_quarters[latest_date]
+            current_date = latest_date.date().isoformat()
+            def matching_quarter(min_days, max_days, target_days):
+                matches = [d for d in ordered_dates if min_days <= (latest_date-d).days <= max_days]
+                return dated_quarters[min(matches, key=lambda d: abs((latest_date-d).days-target_days))] if matches else {}
+            previous = matching_quarter(75, 105, 91)
+            year_ago = matching_quarter(350, 380, 365)
+            change_source = "Yahoo Finance supplemental quarterly statements"
+            change_source_url = None
+        st.caption(f"Quarter ended {current_date or 'Unavailable'} · {change_source}. Comparisons use the same dataset; no annual or year-to-date values are mixed in.")
+        change_basis = st.radio("Compare with", ["Same quarter last year", "Previous quarter"], horizontal=True, key=f"changes_basis_{selected_ticker}")
+        baseline = year_ago if change_basis == "Same quarter last year" else previous
+        def finite_number(value):
+            n = safe_float(value)
+            return n if n is not None and pd.notna(n) and abs(n) != float("inf") else None
+        rows = []
+        if current and baseline:
+            for key, label in [("revenue","Revenue"), ("gross_profit","Gross profit"), ("operating_income","Operating income"), ("net_income","Net income")]:
+                now, before = finite_number(current.get(key)), finite_number(baseline.get(key))
+                if now is None or before is None:
+                    continue
+                difference = now-before
+                relative = f"{difference/before*100:+.1f}%" if before > 0 else "N/A"
+                if before < 0 <= now:
+                    note = "Loss to profit / break-even"
+                elif before >= 0 > now:
+                    note = "Moved into loss"
+                elif difference > 0:
+                    note = "Increased"
+                elif difference < 0:
+                    note = "Decreased"
+                else:
+                    note = "Unchanged"
+                rows.append({"Metric":label, "Prior":format_money(before), "Latest":format_money(now), "Change":format_money(difference), "% change":relative, "Direction":note})
+            for key, label in [("gross_profit","Gross margin"),("operating_income","Operating margin"),("net_income","Net margin")]:
+                now = calc_margin(finite_number(current.get(key)), finite_number(current.get("revenue")))
+                before = calc_margin(finite_number(baseline.get(key)), finite_number(baseline.get("revenue")))
+                if now is None or before is None:
+                    continue
+                rows.append({"Metric":label, "Prior":pct(before), "Latest":pct(now), "Change":f"{now-before:+.1f} pp", "% change":"N/A", "Direction":"Expanded" if now>before else "Contracted" if now<before else "Unchanged"})
+        if rows:
+            st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+            st.caption("Percentage changes are suppressed when the baseline is zero or negative. Margin changes are percentage points. Direction is descriptive, not an investment rating.")
+        else:
+            st.caption("A comparable quarterly reporting period is not available yet.")
+        if change_source_url:
+            st.link_button("Verify quarterly figures in source filing", change_source_url, key=f"changes_source_{selected_ticker}")
+        if latest_quarter and latest_quarter.get("url") and latest_quarter.get("url") != change_source_url:
+            st.link_button("Open latest available SEC quarterly report", latest_quarter["url"], key=f"changes_latest_quarter_{selected_ticker}")
+        st.caption("Textual changes to strategy and risk disclosures are not yet automatically verified by this view.")
     section("Corporate accountability", "Promise vs. Performance")
     st.caption("Compare original management guidance with subsequently reported results. Guidance is a forecast, not a guarantee. Only source-verified records are shown.")
     try:
