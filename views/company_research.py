@@ -688,6 +688,53 @@ def render_company_research(
             st.caption("Historical balance sheets are unavailable for this company.")
         if latest_annual and latest_annual.get("url"):
             st.link_button("Verify balance sheet in the annual SEC filing", latest_annual["url"], key=f"health_source_{selected_ticker}")
+    section("Corporate accountability", "Promise vs. Performance")
+    st.caption("Compare original management guidance with subsequently reported results. Guidance is a forecast, not a guarantee. Only source-verified records are shown.")
+    try:
+        from pathlib import Path
+        guidance_path = Path(__file__).resolve().parents[1] / "data" / "management_guidance.json"
+        guidance_records = json.loads(guidance_path.read_text(encoding="utf-8")).get(selected_ticker, [])
+    except (OSError, ValueError, TypeError):
+        guidance_records = []
+    guidance_rows = []
+    for item in guidance_records:
+        midpoint = safe_float(item.get("midpoint"))
+        tolerance = safe_float(item.get("tolerance_pct"))
+        actual = safe_float(item.get("actual"))
+        if midpoint is None or tolerance is None or midpoint <= 0 or tolerance < 0:
+            continue
+        lower, upper = midpoint * (1-tolerance/100), midpoint * (1+tolerance/100)
+        status = "Outcome not verified"
+        if actual is not None and pd.notna(actual) and item.get("result_url"):
+            status = "Above guidance" if actual > upper else "Below guidance" if actual < lower else "Within guidance"
+        guidance_rows.append({
+            "Period": item["period"], "Metric": item["metric"],
+            "Guidance": f"{lower:.2f} – {upper:.2f}",
+            "Actual": actual if status != "Outcome not verified" else None,
+            "Unit": item["unit"], "Outcome": status,
+            "Original guidance": item.get("guidance_url"), "Reported result": item.get("result_url"),
+        })
+    if guidance_rows:
+        guidance_frame = pd.DataFrame(guidance_rows)
+        st.dataframe(guidance_frame, hide_index=True, use_container_width=True, column_config={
+            "Actual": st.column_config.NumberColumn(format="%.3f"),
+            "Original guidance": st.column_config.LinkColumn(display_text="View guidance"),
+            "Reported result": st.column_config.LinkColumn(display_text="View result"),
+        })
+        # Group only comparable metrics and units in a single chart.
+        for (metric, unit), group in guidance_frame.groupby(["Metric", "Unit"], sort=False):
+            verified = group.dropna(subset=["Actual"])
+            if not verified.empty:
+                mids = [float(sum(map(float, value.split(" – ")))/2) for value in verified["Guidance"]]
+                halfwidths = [(float(value.split(" – ")[1])-float(value.split(" – ")[0]))/2 for value in verified["Guidance"]]
+                fig = go.Figure()
+                fig.add_bar(x=verified["Period"], y=mids, name="Original guidance midpoint", error_y=dict(type="data", array=halfwidths), marker_color="#829CB0")
+                fig.add_bar(x=verified["Period"], y=verified["Actual"], name="Reported outcome", marker_color="#16C7B2")
+                fig.update_layout(barmode="group", height=300, margin=dict(l=8,r=8,t=24,b=8), title=f"{metric} · {unit}", legend=dict(orientation="h"))
+                st.plotly_chart(fig, use_container_width=True, config={"displayModeBar":False}, key=f"guidance_{selected_ticker}_{metric}_{unit}")
+        st.caption("Selected historical guidance records, not a comprehensive management scorecard. Outcomes are evaluated against the original published range.")
+    else:
+        st.caption("Verified guidance history is not yet available for this company. Coverage is being expanded from original earnings releases.")
     section("Business outlook", "What is management focused on?")
     outlook = selected_analysis.get("management_strategy") or selected_analysis.get("growth_strategy")
     if outlook:
