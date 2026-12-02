@@ -2050,6 +2050,7 @@ def reset_coverage_selection():
 # One toolbar searches destinations across the website.
 navigation_labels = {
     "Home": "Home",
+    "Feedback": "Feedback — voluntary beta feedback",
     "Company Research": "Company Research — companies, tickers & SEC analysis",
     "Industry Comparison": "Industry Comparison — industries & peers",
     "Market Monitor": "Market Monitor — company monitor, markets, ticker & heat map",
@@ -2208,7 +2209,7 @@ with st.container(key="top_command_bar"):
     )
     active_destination = st.radio(
         "Explore EquityLens",
-        options=list(navigation_labels),
+        options=[name for name in navigation_labels if name != "Feedback"] + (["Feedback"] if st.session_state.get("main_navigation") == "Feedback" else []),
         horizontal=True,
         key="main_navigation",
         label_visibility="collapsed",
@@ -2345,8 +2346,9 @@ if active_destination == "Learn":
     render_learn()
 
 
-from beta_feedback import render_beta_feedback
-render_beta_feedback(st)
+if active_destination == "Feedback":
+    from beta_feedback import render_beta_feedback
+    render_beta_feedback(st)
 
 save_rendered_choices()
 
@@ -2434,3 +2436,9 @@ if active_destination == "Learn":
 
 else:
     st.caption("EquityLens AI · Independent educational research · Not investment advice.")
+
+
+# Feedback stays in the footer; the survey itself is only on its dedicated page.
+if active_destination != "Feedback":
+    st.markdown("""<div style="border-top:1px solid #29434c;margin-top:2rem;padding-top:1rem;color:#9eafb9;font-size:.84rem">Help improve EquityLens.</div>""", unsafe_allow_html=True)
+    st.button("Share beta feedback", key="footer_beta_feedback", on_click=navigate_to, args=("Feedback",))
