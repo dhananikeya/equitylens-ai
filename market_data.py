@@ -6,8 +6,9 @@ import requests
 import streamlit as st
 import yfinance as yf
 
-# Public display permissions are pending. Do not enable without documented approval.
-PUBLIC_YAHOO_LICENSE_APPROVED = False
+# Yahoo public display enabled following owner-confirmed permission.
+# Finviz remains disabled pending separate confirmation.
+PUBLIC_YAHOO_LICENSE_APPROVED = True
 PUBLIC_FINVIZ_LICENSE_APPROVED = False
 
 
