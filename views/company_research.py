@@ -618,6 +618,40 @@ def render_company_research(
         if brief_income.get("source_url"):
             st.link_button("Verify Financial DNA in the source filing", brief_income["source_url"], key=f"dna_source_{selected_ticker}")
 
+    with st.expander("Cash flow & capital allocation · How the company uses cash", expanded=True):
+        cash_history = selected_financial_fallback.get("cashflow_history") or []
+        if cash_history:
+            cash_latest = cash_history[-1]
+            st.caption(f"Annual period ended {cash_latest['period_end']} · Yahoo Finance cash flow statements. Signed amounts: outflows are typically negative.")
+            cash_cols = st.columns(3)
+            cash_cols[0].metric("Operating cash flow", format_money(cash_latest.get("operating_cash_flow")))
+            cash_cols[1].metric("Capital expenditure", format_money(cash_latest.get("capital_expenditure")))
+            cash_cols[2].metric("Free cash flow", format_money(cash_latest.get("free_cash_flow")))
+            if cash_latest.get("free_cash_flow_calculated"):
+                st.caption("Free cash flow calculated as operating cash flow plus signed capital expenditure.")
+            cash_frame = pd.DataFrame(cash_history)
+            cash_fig = go.Figure()
+            for field, label, color in [
+                ("operating_cash_flow", "Operating cash flow", "#16C7B2"),
+                ("capital_expenditure", "Capital expenditure", "#C76568"),
+                ("free_cash_flow", "Free cash flow", "#829CB0"),
+            ]:
+                if field in cash_frame and cash_frame[field].notna().any():
+                    cash_fig.add_bar(x=cash_frame["period_end"], y=cash_frame[field], name=label, marker_color=color)
+            if cash_fig.data:
+                cash_fig.update_layout(barmode="group", height=320, margin=dict(l=8,r=8,t=12,b=8), legend=dict(orientation="h"), xaxis_title="Fiscal period end", yaxis_title="Reported amount")
+                st.plotly_chart(cash_fig, use_container_width=True, config={"displayModeBar": False}, key=f"cashflow_chart_{selected_ticker}")
+            st.markdown("**Capital allocation · latest annual period**")
+            alloc_rows = [{"Cash flow category": label, "Amount": format_money(cash_latest.get(field))} for label, field in [
+                ("Dividends paid", "dividends_paid"), ("Share repurchases", "share_repurchases"),
+                ("Net investing cash flow", "investing_cash_flow"), ("Net financing cash flow", "financing_cash_flow")
+            ]]
+            st.dataframe(pd.DataFrame(alloc_rows), hide_index=True, use_container_width=True)
+            st.caption("These cash flow categories can overlap; do not sum them. Missing amounts are not zero. Cash flow measures may have different interpretations for financial institutions.")
+        else:
+            st.caption("Annual cash flow data is unavailable from the supplemental provider for this company.")
+        if latest_annual and latest_annual.get("url"):
+            st.link_button("Review cash flow in the annual SEC filing", latest_annual["url"], key=f"cashflow_source_{selected_ticker}")
     section("Business outlook", "What is management focused on?")
     outlook = selected_analysis.get("management_strategy") or selected_analysis.get("growth_strategy")
     if outlook:
