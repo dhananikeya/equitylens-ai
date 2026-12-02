@@ -556,6 +556,38 @@ def get_company_financial_snapshot(symbol):
         key=lambda row: str(row.get("period_end", "")),
     )
 
+    # Annual cash flows: retain actual dates and signs from a single statement.
+    try:
+        cashflow = ticker.cashflow
+    except Exception:
+        cashflow = pd.DataFrame()
+    cashflow_history = []
+    if isinstance(cashflow, pd.DataFrame) and not cashflow.empty:
+        for column in cashflow.columns[:5]:
+            date = pd.to_datetime(column, errors="coerce")
+            if pd.isna(date):
+                continue
+            operating = _statement_value(cashflow, ["Operating Cash Flow", "Cash Flow From Continuing Operating Activities"], column)
+            capex = _statement_value(cashflow, ["Capital Expenditure"], column)
+            free_cash = _statement_value(cashflow, ["Free Cash Flow"], column)
+            calculated = free_cash is None and operating is not None and capex is not None and capex <= 0
+            if calculated:
+                free_cash = operating + capex
+            row = {
+                "period_end": date.date().isoformat(),
+                "operating_cash_flow": operating,
+                "capital_expenditure": capex,
+                "free_cash_flow": free_cash,
+                "free_cash_flow_calculated": calculated,
+                "dividends_paid": _statement_value(cashflow, ["Cash Dividends Paid", "Common Stock Dividend Paid"], column),
+                "share_repurchases": _statement_value(cashflow, ["Repurchase Of Capital Stock", "Common Stock Payments"], column),
+                "investing_cash_flow": _statement_value(cashflow, ["Investing Cash Flow"], column),
+                "financing_cash_flow": _statement_value(cashflow, ["Financing Cash Flow"], column),
+            }
+            if any(row[k] is not None for k in ("operating_cash_flow", "capital_expenditure", "free_cash_flow", "investing_cash_flow", "financing_cash_flow")):
+                cashflow_history.append(row)
+    cashflow_history.sort(key=lambda row: row["period_end"])
+
     latest_income = annual_history[-1] if annual_history else {}
     latest_balance_column = balance.columns[0] if not balance.empty else None
 
@@ -624,6 +656,7 @@ def get_company_financial_snapshot(symbol):
         "latest": latest_income,
         "history": annual_history,
         "quarterly_history": quarterly_history,
+        "cashflow_history": cashflow_history,
         "capital_structure": {
             "shares_outstanding": shares_outstanding,
             "total_debt": total_debt,
