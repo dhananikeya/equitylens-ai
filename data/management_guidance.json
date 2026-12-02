@@ -1,0 +1,34 @@
+{
+  "NVDA": [
+    {
+      "period": "Q2 FY2026",
+      "metric": "Revenue",
+      "unit": "USD billions",
+      "midpoint": 45,
+      "tolerance_pct": 2,
+      "actual": 46.743,
+      "guidance_url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-First-Quarter-Fiscal-2026/",
+      "result_url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2026/"
+    },
+    {
+      "period": "Q3 FY2026",
+      "metric": "Revenue",
+      "unit": "USD billions",
+      "midpoint": 54,
+      "tolerance_pct": 2,
+      "actual": 57.006,
+      "guidance_url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Second-Quarter-Fiscal-2026/",
+      "result_url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2026/"
+    },
+    {
+      "period": "Q4 FY2026",
+      "metric": "Revenue",
+      "unit": "USD billions",
+      "midpoint": 65,
+      "tolerance_pct": 2,
+      "actual": 68.127,
+      "guidance_url": "https://investor.nvidia.com/news/press-release-details/2025/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2026/",
+      "result_url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Fourth-Quarter-and-Fiscal-2026/"
+    }
+  ]
+}
