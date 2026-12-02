@@ -604,297 +604,312 @@ def render_company_research(
     if latest_quarter and latest_quarter.get("url"):
         source_cols[1].link_button("Quarterly SEC report", latest_quarter["url"], key=f"brief_quarter_{selected_ticker}")
     st.caption("Research context only; not investment advice. Missing data is not zero.")
-    with st.expander("Market statistics & historical financials", expanded=False):
-        section("Market & financial details", "Detailed statistics")
-        st.caption(f"Yahoo Finance · daily quote session: {selected_quote.get('quote_session') or 'Unavailable'} · currency: {currency or 'Unavailable'} · supplemental quote fields may have different update times and may be delayed.")
-        snapshot_groups = [
-            [("Previous close", brief_number(selected_quote.get("previous_close"))),
-             ("Open", brief_number(selected_quote.get("open"))),
-             ("Bid", brief_bid_ask(quote_meta.get("bid"), quote_meta.get("bidSize"))),
-             ("Ask", brief_bid_ask(quote_meta.get("ask"), quote_meta.get("askSize")))],
-            [("Day range", brief_range(selected_quote.get("day_low"), selected_quote.get("day_high"))),
-             ("52-week range", brief_range(quote_meta.get("fiftyTwoWeekLow"), quote_meta.get("fiftyTwoWeekHigh"))),
-             ("Volume", brief_number(selected_quote.get("volume"), 0)),
-             ("Average volume", brief_number(quote_meta.get("averageVolume"), 0))],
-            [("Market cap", brief_money(quote_meta.get("marketCap"))),
-             ("Beta", brief_number(quote_meta.get("beta"))),
-             ("P/E (TTM)", brief_number(quote_meta.get("trailingPE"))),
-             ("EPS (TTM)", brief_number(quote_meta.get("trailingEps")))],
-            [("Earnings date (est.)", earnings_date.strftime("%b %d, %Y") if pd.notna(earnings_date) else "N/A"),
-             ("Annual dividend rate", brief_number(quote_meta.get("dividendRate"))),
-             ("Analyst mean target", brief_number(quote_meta.get("targetMeanPrice"))),
-             ("Last available price", brief_number(selected_price))],
-        ]
-        snapshot_html = "".join(
-            '<div class="el-brief-group">' + "".join(
-                f'<div class="el-brief-row"><span>{html.escape(label)}</span><strong>{html.escape(str(value))}</strong></div>'
-                for label, value in group
-            ) + '</div>' for group in snapshot_groups
-        )
-        st.markdown(
-            """<style>
-            .el-brief-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:10px 0 24px}
-            .el-brief-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #34434c;font-size:.88rem}
-            .el-brief-row span{color:#a9b8c7}.el-brief-row strong{text-align:right;overflow-wrap:anywhere;color:#e9f0f4}
-            @media(max-width:1000px){.el-brief-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-            @media(max-width:480px){.el-brief-grid{grid-template-columns:1fr}}
-            </style><div class="el-brief-grid">""" + snapshot_html + "</div>",
-            unsafe_allow_html=True,
-        )
-        section("Fundamentals", "Growth, profitability & financial position")
-        st.caption(f"Income statement: {brief_income['period']} · {brief_income['source']} · growth: {brief_income['growth_basis']}.")
-        brief_metrics = st.columns(4)
-        brief_metrics[0].metric("Revenue", format_money(brief_record.get("revenue")))
-        brief_metrics[1].metric("Revenue growth", pct(brief_income["growth"]))
-        brief_metrics[2].metric("Net income", format_money(brief_record.get("net_income")))
-        brief_metrics[3].metric("Operating margin", pct(calc_margin(brief_record.get("operating_income"), brief_record.get("revenue"))))
-        annual = brief_income["annual_history"]
-        if len(annual) >= 2:
-            growth_frame = pd.DataFrame(annual)
-            if {"fiscal_year", "revenue"}.issubset(growth_frame.columns):
-                growth_chart = go.Figure()
-                for key, label, color in [("revenue", "Revenue", "#16C7B2"), ("net_income", "Net income", "#829CB0")]:
-                    if key in growth_frame.columns:
-                        growth_chart.add_bar(x=growth_frame["fiscal_year"].astype(str), y=growth_frame[key], name=label, marker_color=color)
-                growth_chart.update_layout(barmode="group", height=260, margin=dict(l=8,r=8,t=12,b=8), xaxis_title="Fiscal year", yaxis_title="Reported amount", legend=dict(orientation="h"), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
-                st.plotly_chart(growth_chart, use_container_width=True, config={"displayModeBar": False})
-                st.caption(brief_income["annual_source"])
-        st.caption(f"Balance sheet: {brief_balance.get('balance_sheet_as_of') or 'Date unavailable'} · {'Structured company dataset' if has_balance else 'Yahoo Finance supplemental data'}.")
-        balance_metrics = st.columns(3)
-        balance_metrics[0].metric("Cash & investments", format_money(brief_balance.get("cash_and_investments")))
-        balance_metrics[1].metric("Total debt", format_money(brief_balance.get("total_debt")))
-        balance_metrics[2].metric("Total assets", format_money(assets))
+    st.markdown("### Explore detailed intelligence")
+    st.caption("Select the tools you want to explore. Unselected tools are not rendered, keeping the initial research view lighter.")
+    active_tools = st.multiselect(
+        "Research tools",
+        ["Market statistics & historical financials", "Financial DNA", "Cash flow & capital allocation",
+         "Financial health", "What's Changed?", "Filing intelligence", "Promise vs. Performance",
+         "Company Evolution Timeline", "Investment Thesis Lab", "Business segment intelligence", "Industry intelligence"],
+        default=[], key=f"intelligence_tools_{selected_ticker}", placeholder="Choose one or more research tools"
+    )
+    cash_records = selected_financial_fallback.get("cashflow_history") or []
+    annual_cash = cash_records[-1] if cash_records else {}
+    if "Market statistics & historical financials" in active_tools:
+        with st.expander("Market statistics & historical financials", expanded=True):
+            section("Market & financial details", "Detailed statistics")
+            st.caption(f"Yahoo Finance · daily quote session: {selected_quote.get('quote_session') or 'Unavailable'} · currency: {currency or 'Unavailable'} · supplemental quote fields may have different update times and may be delayed.")
+            snapshot_groups = [
+                [("Previous close", brief_number(selected_quote.get("previous_close"))),
+                 ("Open", brief_number(selected_quote.get("open"))),
+                 ("Bid", brief_bid_ask(quote_meta.get("bid"), quote_meta.get("bidSize"))),
+                 ("Ask", brief_bid_ask(quote_meta.get("ask"), quote_meta.get("askSize")))],
+                [("Day range", brief_range(selected_quote.get("day_low"), selected_quote.get("day_high"))),
+                 ("52-week range", brief_range(quote_meta.get("fiftyTwoWeekLow"), quote_meta.get("fiftyTwoWeekHigh"))),
+                 ("Volume", brief_number(selected_quote.get("volume"), 0)),
+                 ("Average volume", brief_number(quote_meta.get("averageVolume"), 0))],
+                [("Market cap", brief_money(quote_meta.get("marketCap"))),
+                 ("Beta", brief_number(quote_meta.get("beta"))),
+                 ("P/E (TTM)", brief_number(quote_meta.get("trailingPE"))),
+                 ("EPS (TTM)", brief_number(quote_meta.get("trailingEps")))],
+                [("Earnings date (est.)", earnings_date.strftime("%b %d, %Y") if pd.notna(earnings_date) else "N/A"),
+                 ("Annual dividend rate", brief_number(quote_meta.get("dividendRate"))),
+                 ("Analyst mean target", brief_number(quote_meta.get("targetMeanPrice"))),
+                 ("Last available price", brief_number(selected_price))],
+            ]
+            snapshot_html = "".join(
+                '<div class="el-brief-group">' + "".join(
+                    f'<div class="el-brief-row"><span>{html.escape(label)}</span><strong>{html.escape(str(value))}</strong></div>'
+                    for label, value in group
+                ) + '</div>' for group in snapshot_groups
+            )
+            st.markdown(
+                """<style>
+                .el-brief-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:10px 0 24px}
+                .el-brief-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #34434c;font-size:.88rem}
+                .el-brief-row span{color:#a9b8c7}.el-brief-row strong{text-align:right;overflow-wrap:anywhere;color:#e9f0f4}
+                @media(max-width:1000px){.el-brief-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+                @media(max-width:480px){.el-brief-grid{grid-template-columns:1fr}}
+                </style><div class="el-brief-grid">""" + snapshot_html + "</div>",
+                unsafe_allow_html=True,
+            )
+            section("Fundamentals", "Growth, profitability & financial position")
+            st.caption(f"Income statement: {brief_income['period']} · {brief_income['source']} · growth: {brief_income['growth_basis']}.")
+            brief_metrics = st.columns(4)
+            brief_metrics[0].metric("Revenue", format_money(brief_record.get("revenue")))
+            brief_metrics[1].metric("Revenue growth", pct(brief_income["growth"]))
+            brief_metrics[2].metric("Net income", format_money(brief_record.get("net_income")))
+            brief_metrics[3].metric("Operating margin", pct(calc_margin(brief_record.get("operating_income"), brief_record.get("revenue"))))
+            annual = brief_income["annual_history"]
+            if len(annual) >= 2:
+                growth_frame = pd.DataFrame(annual)
+                if {"fiscal_year", "revenue"}.issubset(growth_frame.columns):
+                    growth_chart = go.Figure()
+                    for key, label, color in [("revenue", "Revenue", "#16C7B2"), ("net_income", "Net income", "#829CB0")]:
+                        if key in growth_frame.columns:
+                            growth_chart.add_bar(x=growth_frame["fiscal_year"].astype(str), y=growth_frame[key], name=label, marker_color=color)
+                    growth_chart.update_layout(barmode="group", height=260, margin=dict(l=8,r=8,t=12,b=8), xaxis_title="Fiscal year", yaxis_title="Reported amount", legend=dict(orientation="h"), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+                    st.plotly_chart(growth_chart, use_container_width=True, config={"displayModeBar": False})
+                    st.caption(brief_income["annual_source"])
+            st.caption(f"Balance sheet: {brief_balance.get('balance_sheet_as_of') or 'Date unavailable'} · {'Structured company dataset' if has_balance else 'Yahoo Finance supplemental data'}.")
+            balance_metrics = st.columns(3)
+            balance_metrics[0].metric("Cash & investments", format_money(brief_balance.get("cash_and_investments")))
+            balance_metrics[1].metric("Total debt", format_money(brief_balance.get("total_debt")))
+            balance_metrics[2].metric("Total assets", format_money(assets))
     # Financial DNA: reconcile reported income-statement stages without inventing segment data.
-    with st.expander("Financial DNA · Where revenue goes", expanded=False):
-        st.caption(f"{brief_income['period']} · {brief_income['source']}. Calculated differences from the same reporting record.")
-        dna_values = [safe_float(brief_record.get(k)) for k in ("revenue", "gross_profit", "operating_income", "net_income")]
-        if all(v is not None and pd.notna(v) for v in dna_values):
-            rev, gross, operating, net = dna_values
-            dna_fig = go.Figure(go.Waterfall(
-                orientation="v",
-                measure=["absolute", "relative", "total", "relative", "total", "relative", "total"],
-                x=["Revenue", "Cost of revenue", "Gross profit", "Net operating costs", "Operating income", "Net non-operating & tax effect", "Net income"],
-                y=[rev, gross-rev, 0, operating-gross, 0, net-operating, 0],
-                connector={"line": {"color": "#829CB0"}},
-                decreasing={"marker": {"color": "#C76568"}},
-                increasing={"marker": {"color": "#16C7B2"}},
-                totals={"marker": {"color": "#547E9B"}},
-                hovertemplate="%{x}: %{y:,.2f}<extra></extra>",
-            ))
-            dna_fig.update_layout(height=340, margin=dict(l=8,r=8,t=16,b=8), showlegend=False, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", yaxis_title="Reported amount")
-            st.plotly_chart(dna_fig, use_container_width=True, config={"displayModeBar": False})
-            st.caption("Net operating costs and non-operating/tax effects are reconciled differences, not separately reported expense categories. A negative profit remains negative. Financial institutions may use different income-statement definitions.")
-        else:
-            st.caption("A complete same-period income statement is not available for this visualization. See Financials for available reported values.")
-        if brief_income.get("source_url"):
-            st.link_button("Verify Financial DNA in the source filing", brief_income["source_url"], key=f"dna_source_{selected_ticker}")
-
-    with st.expander("Cash flow & capital allocation · How the company uses cash", expanded=False):
-        cash_history = selected_financial_fallback.get("cashflow_history") or []
-        if cash_history:
-            cash_latest = cash_history[-1]
-            st.caption(f"Annual period ended {cash_latest['period_end']} · Yahoo Finance cash flow statements. Signed amounts: outflows are typically negative.")
-            cash_cols = st.columns(3)
-            cash_cols[0].metric("Operating cash flow", format_money(cash_latest.get("operating_cash_flow")))
-            cash_cols[1].metric("Capital expenditure", format_money(cash_latest.get("capital_expenditure")))
-            cash_cols[2].metric("Free cash flow", format_money(cash_latest.get("free_cash_flow")))
-            if cash_latest.get("free_cash_flow_calculated"):
-                st.caption("Free cash flow calculated as operating cash flow plus signed capital expenditure.")
-            cash_frame = pd.DataFrame(cash_history)
-            cash_fig = go.Figure()
-            for field, label, color in [
-                ("operating_cash_flow", "Operating cash flow", "#16C7B2"),
-                ("capital_expenditure", "Capital expenditure", "#C76568"),
-                ("free_cash_flow", "Free cash flow", "#829CB0"),
-            ]:
-                if field in cash_frame and cash_frame[field].notna().any():
-                    cash_fig.add_bar(x=cash_frame["period_end"], y=cash_frame[field], name=label, marker_color=color)
-            if cash_fig.data:
-                cash_fig.update_layout(barmode="group", height=320, margin=dict(l=8,r=8,t=12,b=8), legend=dict(orientation="h"), xaxis_title="Fiscal period end", yaxis_title="Reported amount")
-                st.plotly_chart(cash_fig, use_container_width=True, config={"displayModeBar": False}, key=f"cashflow_chart_{selected_ticker}")
-            st.markdown("**Capital allocation · latest annual period**")
-            alloc_rows = [{"Cash flow category": label, "Amount": format_money(cash_latest.get(field))} for label, field in [
-                ("Dividends paid", "dividends_paid"), ("Share repurchases", "share_repurchases"),
-                ("Net investing cash flow", "investing_cash_flow"), ("Net financing cash flow", "financing_cash_flow")
-            ]]
-            st.dataframe(pd.DataFrame(alloc_rows), hide_index=True, use_container_width=True)
-            st.caption("These cash flow categories can overlap; do not sum them. Missing amounts are not zero. Cash flow measures may have different interpretations for financial institutions.")
-        else:
-            st.caption("Annual cash flow data is unavailable from the supplemental provider for this company.")
-        if latest_annual and latest_annual.get("url"):
-            st.link_button("Review cash flow in the annual SEC filing", latest_annual["url"], key=f"cashflow_source_{selected_ticker}")
-    with st.expander("Financial health · Balance sheet trends", expanded=False):
-        balance_history = selected_financial_fallback.get("balance_history") or []
-        if balance_history:
-            st.caption("Annual balance sheets · Yahoo Finance supplemental statements · each point represents its own reported period end.")
-            last_balance = balance_history[-1]
-            health_cols = st.columns(3)
-            health_cols[0].metric("Total assets", format_money(last_balance.get("assets")))
-            health_cols[1].metric("Total liabilities", format_money(last_balance.get("liabilities")))
-            health_cols[2].metric("Shareholders’ equity", format_money(last_balance.get("equity")))
-            health_frame = pd.DataFrame(balance_history)
-            for title, fields in [
-                ("Assets, liabilities and equity", [("assets","Assets","#16C7B2"),("liabilities","Liabilities","#C76568"),("equity","Equity","#829CB0")]),
-                ("Cash and debt", [("cash","Cash & short-term investments","#16C7B2"),("debt","Total debt","#C76568")]),
-            ]:
-                health_fig = go.Figure()
-                for field, label, color in fields:
-                    if field in health_frame and health_frame[field].notna().any():
-                        health_fig.add_trace(go.Scatter(x=health_frame["period_end"], y=health_frame[field], mode="lines+markers", name=label, line={"color":color}, connectgaps=False))
-                if health_fig.data:
-                    health_fig.update_layout(title=title, height=280, margin=dict(l=8,r=8,t=40,b=8), legend=dict(orientation="h"), xaxis_title="Fiscal period end", yaxis_title="Reported amount")
-                    st.plotly_chart(health_fig, use_container_width=True, config={"displayModeBar":False}, key=f"health_{title}_{selected_ticker}")
-            def same_period_ratio(numerator, denominator):
-                n, d = safe_float(numerator), safe_float(denominator)
-                if n is None or d is None or not pd.notna(n) or not pd.notna(d) or d <= 0:
-                    return "N/A"
-                return f"{n/d:.2f}x"
-            ratio_rows = [{"Period end": row["period_end"],
-                           "Debt / equity": same_period_ratio(row.get("debt"), row.get("equity")),
-                           "Current ratio": same_period_ratio(row.get("current_assets"), row.get("current_liabilities"))}
-                          for row in balance_history]
-            st.dataframe(pd.DataFrame(ratio_rows), hide_index=True, use_container_width=True)
-            st.caption("Ratios use same-period figures and are suppressed for missing or non-positive denominators. Current ratio and debt/equity may be less informative for banks and insurers. These are research metrics, not financial health scores.")
-        else:
-            st.caption("Historical balance sheets are unavailable for this company.")
-        if latest_annual and latest_annual.get("url"):
-            st.link_button("Verify balance sheet in the annual SEC filing", latest_annual["url"], key=f"health_source_{selected_ticker}")
-    # What's Changed: comparable quarters only; do not mix different providers or periods.
-    with st.expander("What's Changed? · Latest financial developments", expanded=False):
-        current = selected_qdata.get("latest_quarter") or {}
-        previous = selected_qdata.get("prior_quarter") or {}
-        year_ago = selected_qdata.get("prior_year_quarter") or {}
-        current_date = selected_qdata.get("period_end") or selected_qdata.get("quarter_label")
-        change_source = "Structured quarterly company dataset"
-        change_source_url = selected_qdata.get("source_filing")
-        # A newer supplemental quarter takes precedence, but all comparisons then
-        # come from the same supplemental quarterly series.
-        dated_quarters = {}
-        for record in selected_fallback_quarters:
-            date = pd.to_datetime(record.get("period_end"), errors="coerce")
-            if pd.notna(date):
-                dated_quarters[date] = record
-        ordered_dates = sorted(dated_quarters)
-        structured_date = pd.to_datetime(selected_qdata.get("period_end"), errors="coerce")
-        if ordered_dates and (not current or pd.isna(structured_date) or ordered_dates[-1] > structured_date):
-            latest_date = ordered_dates[-1]
-            current = dated_quarters[latest_date]
-            current_date = latest_date.date().isoformat()
-            def matching_quarter(min_days, max_days, target_days):
-                matches = [d for d in ordered_dates if min_days <= (latest_date-d).days <= max_days]
-                return dated_quarters[min(matches, key=lambda d: abs((latest_date-d).days-target_days))] if matches else {}
-            previous = matching_quarter(75, 105, 91)
-            year_ago = matching_quarter(350, 380, 365)
-            change_source = "Yahoo Finance supplemental quarterly statements"
-            change_source_url = None
-        st.caption(f"Quarter ended {current_date or 'Unavailable'} · {change_source}. Comparisons use the same dataset; no annual or year-to-date values are mixed in.")
-        change_basis = st.radio("Compare with", ["Same quarter last year", "Previous quarter"], horizontal=True, key=f"changes_basis_{selected_ticker}")
-        baseline = year_ago if change_basis == "Same quarter last year" else previous
-        def finite_number(value):
-            n = safe_float(value)
-            return n if n is not None and pd.notna(n) and abs(n) != float("inf") else None
-        rows = []
-        if current and baseline:
-            for key, label in [("revenue","Revenue"), ("gross_profit","Gross profit"), ("operating_income","Operating income"), ("net_income","Net income")]:
-                now, before = finite_number(current.get(key)), finite_number(baseline.get(key))
-                if now is None or before is None:
-                    continue
-                difference = now-before
-                relative = f"{difference/before*100:+.1f}%" if before > 0 else "N/A"
-                if before < 0 <= now:
-                    note = "Loss to profit / break-even"
-                elif before >= 0 > now:
-                    note = "Moved into loss"
-                elif difference > 0:
-                    note = "Increased"
-                elif difference < 0:
-                    note = "Decreased"
-                else:
-                    note = "Unchanged"
-                rows.append({"Metric":label, "Prior":format_money(before), "Latest":format_money(now), "Change":format_money(difference), "% change":relative, "Direction":note})
-            for key, label in [("gross_profit","Gross margin"),("operating_income","Operating margin"),("net_income","Net margin")]:
-                now = calc_margin(finite_number(current.get(key)), finite_number(current.get("revenue")))
-                before = calc_margin(finite_number(baseline.get(key)), finite_number(baseline.get("revenue")))
-                if now is None or before is None:
-                    continue
-                rows.append({"Metric":label, "Prior":pct(before), "Latest":pct(now), "Change":f"{now-before:+.1f} pp", "% change":"N/A", "Direction":"Expanded" if now>before else "Contracted" if now<before else "Unchanged"})
-        if rows:
-            st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
-            st.caption("Percentage changes are suppressed when the baseline is zero or negative. Margin changes are percentage points. Direction is descriptive, not an investment rating.")
-        else:
-            st.caption("A comparable quarterly reporting period is not available yet.")
-        if change_source_url:
-            st.link_button("Verify quarterly figures in source filing", change_source_url, key=f"changes_source_{selected_ticker}")
-        if latest_quarter and latest_quarter.get("url") and latest_quarter.get("url") != change_source_url:
-            st.link_button("Open latest available SEC quarterly report", latest_quarter["url"], key=f"changes_latest_quarter_{selected_ticker}")
-        st.markdown("**Balance sheet changes · annual comparison**")
-        annual_balances = selected_financial_fallback.get("balance_history") or []
-        if len(annual_balances) >= 2:
-            latest_bal, prior_bal = annual_balances[-1], annual_balances[-2]
-            latest_date = pd.to_datetime(latest_bal.get("period_end"), errors="coerce")
-            prior_date = pd.to_datetime(prior_bal.get("period_end"), errors="coerce")
-            if pd.notna(latest_date) and pd.notna(prior_date) and 350 <= (latest_date-prior_date).days <= 380:
-                st.caption(f"{prior_bal['period_end']} → {latest_bal['period_end']} · Yahoo Finance annual balance sheets. Separate from the quarterly income comparison above.")
-                balance_changes = []
-                for field, label in [("assets","Assets"),("liabilities","Liabilities"),("equity","Shareholders’ equity"),("cash","Cash & short-term investments"),("debt","Total debt"),("current_assets","Current assets"),("current_liabilities","Current liabilities")]:
-                    old, new = finite_number(prior_bal.get(field)), finite_number(latest_bal.get(field))
-                    if old is None or new is None:
-                        continue
-                    balance_changes.append({"Metric":label,"Prior":format_money(old),"Latest":format_money(new),"Change":format_money(new-old),"% change":f"{(new-old)/old*100:+.1f}%" if old>0 else "N/A"})
-                for numerator, denominator, label in [("current_assets","current_liabilities","Current ratio"),("debt","equity","Debt / equity")]:
-                    def ratio(record):
-                        n, d = finite_number(record.get(numerator)), finite_number(record.get(denominator))
-                        return n/d if n is not None and d is not None and d>0 else None
-                    old, new = ratio(prior_bal), ratio(latest_bal)
-                    if old is not None and new is not None:
-                        balance_changes.append({"Metric":label,"Prior":f"{old:.2f}x","Latest":f"{new:.2f}x","Change":f"{new-old:+.2f}x","% change":"N/A"})
-                if balance_changes:
-                    st.dataframe(pd.DataFrame(balance_changes), hide_index=True, use_container_width=True)
-                else:
-                    st.caption("No comparable balance sheet fields are available.")
-                st.caption("Changes are descriptive, not health scores. Liquidity and leverage ratios may be less informative for financial institutions.")
+    if "Financial DNA" in active_tools:
+        with st.expander("Financial DNA · Where revenue goes", expanded=True):
+            st.caption(f"{brief_income['period']} · {brief_income['source']}. Calculated differences from the same reporting record.")
+            dna_values = [safe_float(brief_record.get(k)) for k in ("revenue", "gross_profit", "operating_income", "net_income")]
+            if all(v is not None and pd.notna(v) for v in dna_values):
+                rev, gross, operating, net = dna_values
+                dna_fig = go.Figure(go.Waterfall(
+                    orientation="v",
+                    measure=["absolute", "relative", "total", "relative", "total", "relative", "total"],
+                    x=["Revenue", "Cost of revenue", "Gross profit", "Net operating costs", "Operating income", "Net non-operating & tax effect", "Net income"],
+                    y=[rev, gross-rev, 0, operating-gross, 0, net-operating, 0],
+                    connector={"line": {"color": "#829CB0"}},
+                    decreasing={"marker": {"color": "#C76568"}},
+                    increasing={"marker": {"color": "#16C7B2"}},
+                    totals={"marker": {"color": "#547E9B"}},
+                    hovertemplate="%{x}: %{y:,.2f}<extra></extra>",
+                ))
+                dna_fig.update_layout(height=340, margin=dict(l=8,r=8,t=16,b=8), showlegend=False, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", yaxis_title="Reported amount")
+                st.plotly_chart(dna_fig, use_container_width=True, config={"displayModeBar": False})
+                st.caption("Net operating costs and non-operating/tax effects are reconciled differences, not separately reported expense categories. A negative profit remains negative. Financial institutions may use different income-statement definitions.")
             else:
-                st.caption("Two consecutive comparable annual balance sheet dates are not available.")
-        else:
-            st.caption("Comparable annual balance sheet history is unavailable.")
-        st.caption("Use the separate filing text comparison below to investigate changes in disclosures.")
-    with st.expander("Filing intelligence · Compare annual disclosures", expanded=False):
-        st.caption("Compare wording in Risk Factors and Management Discussion across consecutive original 10-K reports. Text differences are research leads, not verified new risks or strategy changes.")
-        annual_reports = {}
-        for filing in selected_filings:
-            if filing.get("form") == "10-K" and filing.get("report_date") and filing.get("url"):
-                annual_reports.setdefault(filing["report_date"], filing)
-        report_dates = sorted(annual_reports, reverse=True)
-        if len(report_dates) >= 2:
-            newer, older = (annual_reports[d] for d in report_dates[:2])
-            st.caption(f"Reporting periods: {older['report_date']} → {newer['report_date']}")
-            cols = st.columns(2)
-            cols[0].link_button("Previous annual report", older["url"])
-            cols[1].link_button("Latest annual report", newer["url"])
-            if st.button("Compare disclosure wording", key=f"compare_disclosures_{selected_ticker}"):
-                from sec_data import get_annual_disclosure_sections, compare_disclosure_sections
-                try:
-                    with st.spinner("Retrieving and comparing original SEC reports…"):
-                        old_sections = get_annual_disclosure_sections(older["url"])
-                        new_sections = get_annual_disclosure_sections(newer["url"])
-                    for name in ("Risk factors", "Management discussion"):
-                        st.markdown(f"**{name}**")
-                        diff = compare_disclosure_sections(old_sections.get(name, []), new_sections.get(name, []))
-                        if diff is None:
-                            st.caption("Comparable section extraction was unsuccessful. Review the original filings.")
+                st.caption("A complete same-period income statement is not available for this visualization. See Financials for available reported values.")
+            if brief_income.get("source_url"):
+                st.link_button("Verify Financial DNA in the source filing", brief_income["source_url"], key=f"dna_source_{selected_ticker}")
+
+    if "Cash flow & capital allocation" in active_tools:
+        with st.expander("Cash flow & capital allocation · How the company uses cash", expanded=True):
+            cash_history = selected_financial_fallback.get("cashflow_history") or []
+            if cash_history:
+                cash_latest = cash_history[-1]
+                st.caption(f"Annual period ended {cash_latest['period_end']} · Yahoo Finance cash flow statements. Signed amounts: outflows are typically negative.")
+                cash_cols = st.columns(3)
+                cash_cols[0].metric("Operating cash flow", format_money(cash_latest.get("operating_cash_flow")))
+                cash_cols[1].metric("Capital expenditure", format_money(cash_latest.get("capital_expenditure")))
+                cash_cols[2].metric("Free cash flow", format_money(cash_latest.get("free_cash_flow")))
+                if cash_latest.get("free_cash_flow_calculated"):
+                    st.caption("Free cash flow calculated as operating cash flow plus signed capital expenditure.")
+                cash_frame = pd.DataFrame(cash_history)
+                cash_fig = go.Figure()
+                for field, label, color in [
+                    ("operating_cash_flow", "Operating cash flow", "#16C7B2"),
+                    ("capital_expenditure", "Capital expenditure", "#C76568"),
+                    ("free_cash_flow", "Free cash flow", "#829CB0"),
+                ]:
+                    if field in cash_frame and cash_frame[field].notna().any():
+                        cash_fig.add_bar(x=cash_frame["period_end"], y=cash_frame[field], name=label, marker_color=color)
+                if cash_fig.data:
+                    cash_fig.update_layout(barmode="group", height=320, margin=dict(l=8,r=8,t=12,b=8), legend=dict(orientation="h"), xaxis_title="Fiscal period end", yaxis_title="Reported amount")
+                    st.plotly_chart(cash_fig, use_container_width=True, config={"displayModeBar": False}, key=f"cashflow_chart_{selected_ticker}")
+                st.markdown("**Capital allocation · latest annual period**")
+                alloc_rows = [{"Cash flow category": label, "Amount": format_money(cash_latest.get(field))} for label, field in [
+                    ("Dividends paid", "dividends_paid"), ("Share repurchases", "share_repurchases"),
+                    ("Net investing cash flow", "investing_cash_flow"), ("Net financing cash flow", "financing_cash_flow")
+                ]]
+                st.dataframe(pd.DataFrame(alloc_rows), hide_index=True, use_container_width=True)
+                st.caption("These cash flow categories can overlap; do not sum them. Missing amounts are not zero. Cash flow measures may have different interpretations for financial institutions.")
+            else:
+                st.caption("Annual cash flow data is unavailable from the supplemental provider for this company.")
+            if latest_annual and latest_annual.get("url"):
+                st.link_button("Review cash flow in the annual SEC filing", latest_annual["url"], key=f"cashflow_source_{selected_ticker}")
+    if "Financial health" in active_tools:
+        with st.expander("Financial health · Balance sheet trends", expanded=True):
+            balance_history = selected_financial_fallback.get("balance_history") or []
+            if balance_history:
+                st.caption("Annual balance sheets · Yahoo Finance supplemental statements · each point represents its own reported period end.")
+                last_balance = balance_history[-1]
+                health_cols = st.columns(3)
+                health_cols[0].metric("Total assets", format_money(last_balance.get("assets")))
+                health_cols[1].metric("Total liabilities", format_money(last_balance.get("liabilities")))
+                health_cols[2].metric("Shareholders’ equity", format_money(last_balance.get("equity")))
+                health_frame = pd.DataFrame(balance_history)
+                for title, fields in [
+                    ("Assets, liabilities and equity", [("assets","Assets","#16C7B2"),("liabilities","Liabilities","#C76568"),("equity","Equity","#829CB0")]),
+                    ("Cash and debt", [("cash","Cash & short-term investments","#16C7B2"),("debt","Total debt","#C76568")]),
+                ]:
+                    health_fig = go.Figure()
+                    for field, label, color in fields:
+                        if field in health_frame and health_frame[field].notna().any():
+                            health_fig.add_trace(go.Scatter(x=health_frame["period_end"], y=health_frame[field], mode="lines+markers", name=label, line={"color":color}, connectgaps=False))
+                    if health_fig.data:
+                        health_fig.update_layout(title=title, height=280, margin=dict(l=8,r=8,t=40,b=8), legend=dict(orientation="h"), xaxis_title="Fiscal period end", yaxis_title="Reported amount")
+                        st.plotly_chart(health_fig, use_container_width=True, config={"displayModeBar":False}, key=f"health_{title}_{selected_ticker}")
+                def same_period_ratio(numerator, denominator):
+                    n, d = safe_float(numerator), safe_float(denominator)
+                    if n is None or d is None or not pd.notna(n) or not pd.notna(d) or d <= 0:
+                        return "N/A"
+                    return f"{n/d:.2f}x"
+                ratio_rows = [{"Period end": row["period_end"],
+                               "Debt / equity": same_period_ratio(row.get("debt"), row.get("equity")),
+                               "Current ratio": same_period_ratio(row.get("current_assets"), row.get("current_liabilities"))}
+                              for row in balance_history]
+                st.dataframe(pd.DataFrame(ratio_rows), hide_index=True, use_container_width=True)
+                st.caption("Ratios use same-period figures and are suppressed for missing or non-positive denominators. Current ratio and debt/equity may be less informative for banks and insurers. These are research metrics, not financial health scores.")
+            else:
+                st.caption("Historical balance sheets are unavailable for this company.")
+            if latest_annual and latest_annual.get("url"):
+                st.link_button("Verify balance sheet in the annual SEC filing", latest_annual["url"], key=f"health_source_{selected_ticker}")
+    # What's Changed: comparable quarters only; do not mix different providers or periods.
+    if "What's Changed?" in active_tools:
+        with st.expander("What's Changed? · Latest financial developments", expanded=True):
+            current = selected_qdata.get("latest_quarter") or {}
+            previous = selected_qdata.get("prior_quarter") or {}
+            year_ago = selected_qdata.get("prior_year_quarter") or {}
+            current_date = selected_qdata.get("period_end") or selected_qdata.get("quarter_label")
+            change_source = "Structured quarterly company dataset"
+            change_source_url = selected_qdata.get("source_filing")
+            # A newer supplemental quarter takes precedence, but all comparisons then
+            # come from the same supplemental quarterly series.
+            dated_quarters = {}
+            for record in selected_fallback_quarters:
+                date = pd.to_datetime(record.get("period_end"), errors="coerce")
+                if pd.notna(date):
+                    dated_quarters[date] = record
+            ordered_dates = sorted(dated_quarters)
+            structured_date = pd.to_datetime(selected_qdata.get("period_end"), errors="coerce")
+            if ordered_dates and (not current or pd.isna(structured_date) or ordered_dates[-1] > structured_date):
+                latest_date = ordered_dates[-1]
+                current = dated_quarters[latest_date]
+                current_date = latest_date.date().isoformat()
+                def matching_quarter(min_days, max_days, target_days):
+                    matches = [d for d in ordered_dates if min_days <= (latest_date-d).days <= max_days]
+                    return dated_quarters[min(matches, key=lambda d: abs((latest_date-d).days-target_days))] if matches else {}
+                previous = matching_quarter(75, 105, 91)
+                year_ago = matching_quarter(350, 380, 365)
+                change_source = "Yahoo Finance supplemental quarterly statements"
+                change_source_url = None
+            st.caption(f"Quarter ended {current_date or 'Unavailable'} · {change_source}. Comparisons use the same dataset; no annual or year-to-date values are mixed in.")
+            change_basis = st.radio("Compare with", ["Same quarter last year", "Previous quarter"], horizontal=True, key=f"changes_basis_{selected_ticker}")
+            baseline = year_ago if change_basis == "Same quarter last year" else previous
+            def finite_number(value):
+                n = safe_float(value)
+                return n if n is not None and pd.notna(n) and abs(n) != float("inf") else None
+            rows = []
+            if current and baseline:
+                for key, label in [("revenue","Revenue"), ("gross_profit","Gross profit"), ("operating_income","Operating income"), ("net_income","Net income")]:
+                    now, before = finite_number(current.get(key)), finite_number(baseline.get(key))
+                    if now is None or before is None:
+                        continue
+                    difference = now-before
+                    relative = f"{difference/before*100:+.1f}%" if before > 0 else "N/A"
+                    if before < 0 <= now:
+                        note = "Loss to profit / break-even"
+                    elif before >= 0 > now:
+                        note = "Moved into loss"
+                    elif difference > 0:
+                        note = "Increased"
+                    elif difference < 0:
+                        note = "Decreased"
+                    else:
+                        note = "Unchanged"
+                    rows.append({"Metric":label, "Prior":format_money(before), "Latest":format_money(now), "Change":format_money(difference), "% change":relative, "Direction":note})
+                for key, label in [("gross_profit","Gross margin"),("operating_income","Operating margin"),("net_income","Net margin")]:
+                    now = calc_margin(finite_number(current.get(key)), finite_number(current.get("revenue")))
+                    before = calc_margin(finite_number(baseline.get(key)), finite_number(baseline.get("revenue")))
+                    if now is None or before is None:
+                        continue
+                    rows.append({"Metric":label, "Prior":pct(before), "Latest":pct(now), "Change":f"{now-before:+.1f} pp", "% change":"N/A", "Direction":"Expanded" if now>before else "Contracted" if now<before else "Unchanged"})
+            if rows:
+                st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+                st.caption("Percentage changes are suppressed when the baseline is zero or negative. Margin changes are percentage points. Direction is descriptive, not an investment rating.")
+            else:
+                st.caption("A comparable quarterly reporting period is not available yet.")
+            if change_source_url:
+                st.link_button("Verify quarterly figures in source filing", change_source_url, key=f"changes_source_{selected_ticker}")
+            if latest_quarter and latest_quarter.get("url") and latest_quarter.get("url") != change_source_url:
+                st.link_button("Open latest available SEC quarterly report", latest_quarter["url"], key=f"changes_latest_quarter_{selected_ticker}")
+            st.markdown("**Balance sheet changes · annual comparison**")
+            annual_balances = selected_financial_fallback.get("balance_history") or []
+            if len(annual_balances) >= 2:
+                latest_bal, prior_bal = annual_balances[-1], annual_balances[-2]
+                latest_date = pd.to_datetime(latest_bal.get("period_end"), errors="coerce")
+                prior_date = pd.to_datetime(prior_bal.get("period_end"), errors="coerce")
+                if pd.notna(latest_date) and pd.notna(prior_date) and 350 <= (latest_date-prior_date).days <= 380:
+                    st.caption(f"{prior_bal['period_end']} → {latest_bal['period_end']} · Yahoo Finance annual balance sheets. Separate from the quarterly income comparison above.")
+                    balance_changes = []
+                    for field, label in [("assets","Assets"),("liabilities","Liabilities"),("equity","Shareholders’ equity"),("cash","Cash & short-term investments"),("debt","Total debt"),("current_assets","Current assets"),("current_liabilities","Current liabilities")]:
+                        old, new = finite_number(prior_bal.get(field)), finite_number(latest_bal.get(field))
+                        if old is None or new is None:
                             continue
-                        st.caption(f"{diff['added_count']} unmatched newer text passages · {diff['removed_count']} unmatched older text passages")
-                        for label, passages in (("Examples in newer report", diff["added"]), ("Examples in older report", diff["removed"])):
-                            st.markdown(label)
-                            for passage in passages:
-                                st.text(passage[:1500] + ("…" if len(passage)>1500 else ""))
-                        st.caption("Formatting, dates, revised wording and section extraction can create differences. Verify the full passage and context in the original filings.")
-                except Exception:
-                    st.info("The SEC reports could not be retrieved or compared. The original source links remain available.")
-        else:
-            st.caption("Two original annual 10-K reports are not available in the loaded filing history.")
-    section("Corporate accountability", "Promise vs. Performance")
-    st.caption("Compare original management guidance with subsequently reported results. Guidance is a forecast, not a guarantee. Only source-verified records are shown.")
+                        balance_changes.append({"Metric":label,"Prior":format_money(old),"Latest":format_money(new),"Change":format_money(new-old),"% change":f"{(new-old)/old*100:+.1f}%" if old>0 else "N/A"})
+                    for numerator, denominator, label in [("current_assets","current_liabilities","Current ratio"),("debt","equity","Debt / equity")]:
+                        def ratio(record):
+                            n, d = finite_number(record.get(numerator)), finite_number(record.get(denominator))
+                            return n/d if n is not None and d is not None and d>0 else None
+                        old, new = ratio(prior_bal), ratio(latest_bal)
+                        if old is not None and new is not None:
+                            balance_changes.append({"Metric":label,"Prior":f"{old:.2f}x","Latest":f"{new:.2f}x","Change":f"{new-old:+.2f}x","% change":"N/A"})
+                    if balance_changes:
+                        st.dataframe(pd.DataFrame(balance_changes), hide_index=True, use_container_width=True)
+                    else:
+                        st.caption("No comparable balance sheet fields are available.")
+                    st.caption("Changes are descriptive, not health scores. Liquidity and leverage ratios may be less informative for financial institutions.")
+                else:
+                    st.caption("Two consecutive comparable annual balance sheet dates are not available.")
+            else:
+                st.caption("Comparable annual balance sheet history is unavailable.")
+            st.caption("Use the separate filing text comparison below to investigate changes in disclosures.")
+    if "Filing intelligence" in active_tools:
+        with st.expander("Filing intelligence · Compare annual disclosures", expanded=True):
+            st.caption("Compare wording in Risk Factors and Management Discussion across consecutive original 10-K reports. Text differences are research leads, not verified new risks or strategy changes.")
+            annual_reports = {}
+            for filing in selected_filings:
+                if filing.get("form") == "10-K" and filing.get("report_date") and filing.get("url"):
+                    annual_reports.setdefault(filing["report_date"], filing)
+            report_dates = sorted(annual_reports, reverse=True)
+            if len(report_dates) >= 2:
+                newer, older = (annual_reports[d] for d in report_dates[:2])
+                st.caption(f"Reporting periods: {older['report_date']} → {newer['report_date']}")
+                cols = st.columns(2)
+                cols[0].link_button("Previous annual report", older["url"])
+                cols[1].link_button("Latest annual report", newer["url"])
+                if st.button("Compare disclosure wording", key=f"compare_disclosures_{selected_ticker}"):
+                    from sec_data import get_annual_disclosure_sections, compare_disclosure_sections
+                    try:
+                        with st.spinner("Retrieving and comparing original SEC reports…"):
+                            old_sections = get_annual_disclosure_sections(older["url"])
+                            new_sections = get_annual_disclosure_sections(newer["url"])
+                        for name in ("Risk factors", "Management discussion"):
+                            st.markdown(f"**{name}**")
+                            diff = compare_disclosure_sections(old_sections.get(name, []), new_sections.get(name, []))
+                            if diff is None:
+                                st.caption("Comparable section extraction was unsuccessful. Review the original filings.")
+                                continue
+                            st.caption(f"{diff['added_count']} unmatched newer text passages · {diff['removed_count']} unmatched older text passages")
+                            for label, passages in (("Examples in newer report", diff["added"]), ("Examples in older report", diff["removed"])):
+                                st.markdown(label)
+                                for passage in passages:
+                                    st.text(passage[:1500] + ("…" if len(passage)>1500 else ""))
+                            st.caption("Formatting, dates, revised wording and section extraction can create differences. Verify the full passage and context in the original filings.")
+                    except Exception:
+                        st.info("The SEC reports could not be retrieved or compared. The original source links remain available.")
+            else:
+                st.caption("Two original annual 10-K reports are not available in the loaded filing history.")
     try:
         from pathlib import Path
         guidance_path = Path(__file__).resolve().parents[1] / "data" / "management_guidance.json"
@@ -919,190 +934,197 @@ def render_company_research(
             "Unit": item["unit"], "Outcome": status,
             "Original guidance": item.get("guidance_url"), "Reported result": item.get("result_url"),
         })
-    if guidance_rows:
-        guidance_frame = pd.DataFrame(guidance_rows)
-        st.dataframe(guidance_frame, hide_index=True, use_container_width=True, column_config={
-            "Actual": st.column_config.NumberColumn(format="%.3f"),
-            "Original guidance": st.column_config.LinkColumn(display_text="View guidance"),
-            "Reported result": st.column_config.LinkColumn(display_text="View result"),
-        })
-        # Group only comparable metrics and units in a single chart.
-        for (metric, unit), group in guidance_frame.groupby(["Metric", "Unit"], sort=False):
-            verified = group.dropna(subset=["Actual"])
-            if not verified.empty:
-                mids = [float(sum(map(float, value.split(" – ")))/2) for value in verified["Guidance"]]
-                halfwidths = [(float(value.split(" – ")[1])-float(value.split(" – ")[0]))/2 for value in verified["Guidance"]]
-                fig = go.Figure()
-                fig.add_bar(x=verified["Period"], y=mids, name="Original guidance midpoint", error_y=dict(type="data", array=halfwidths), marker_color="#829CB0")
-                fig.add_bar(x=verified["Period"], y=verified["Actual"], name="Reported outcome", marker_color="#16C7B2")
-                fig.update_layout(barmode="group", height=300, margin=dict(l=8,r=8,t=24,b=8), title=f"{metric} · {unit}", legend=dict(orientation="h"))
-                st.plotly_chart(fig, use_container_width=True, config={"displayModeBar":False}, key=f"guidance_{selected_ticker}_{metric}_{unit}")
-        st.caption("Selected historical guidance records, not a comprehensive management scorecard. Outcomes are evaluated against the original published range.")
-    else:
-        st.caption("Verified guidance history is not yet available for this company. Coverage is being expanded from original earnings releases.")
-    with st.expander("Company Evolution Timeline · Material disclosures", expanded=False):
-        st.caption("A dated index of corporate disclosures, not a verified narrative of business outcomes. Events are classified from SEC filing forms and disclosed item numbers.")
-        event_labels = {
-            "1.01": "Material agreement", "1.02": "Termination of material agreement",
-            "1.03": "Bankruptcy or receivership", "2.01": "Acquisition or disposition completion",
-            "2.02": "Results of operations and financial condition", "2.03": "Direct financial obligation",
-            "2.05": "Exit or disposal costs", "2.06": "Material impairment",
-            "4.01": "Change in certifying accountant", "4.02": "Non-reliance on financial statements",
-            "5.02": "Director or officer changes / compensation",
-            "5.03": "Charter or bylaws amendment", "7.01": "Regulation FD disclosure",
-            "8.01": "Other disclosed event",
-        }
-        events = []
-        seen_events = set()
-        for filing in selected_filings:
-            form = str(filing.get("form", "")).upper()
-            filed = str(filing.get("filing_date") or "")
-            url = filing.get("url")
-            if not filed or not url or (filed, url) in seen_events:
-                continue
-            if form in {"10-K", "10-K/A", "20-F", "20-F/A", "40-F", "40-F/A"}:
-                category, description = "Financial reporting", "Annual report" + (" (amended)" if form.endswith("/A") else "")
-            elif form in {"10-Q", "10-Q/A"}:
-                category, description = "Financial reporting", "Quarterly report" + (" (amended)" if form.endswith("/A") else "")
-            elif form in {"8-K", "8-K/A", "6-K", "6-K/A"}:
-                import re
-                codes = re.findall(r"\b\d\.\d{2}\b", str(filing.get("items") or ""))
-                labels = list(dict.fromkeys(event_labels[c] for c in codes if c in event_labels))
-                if not labels and codes and all(c == "9.01" for c in codes):
+    if "Promise vs. Performance" in active_tools:
+        section("Corporate accountability", "Promise vs. Performance")
+        st.caption("Compare original management guidance with subsequently reported results. Guidance is a forecast, not a guarantee. Only source-verified records are shown.")
+        if guidance_rows:
+            guidance_frame = pd.DataFrame(guidance_rows)
+            st.dataframe(guidance_frame, hide_index=True, use_container_width=True, column_config={
+                "Actual": st.column_config.NumberColumn(format="%.3f"),
+                "Original guidance": st.column_config.LinkColumn(display_text="View guidance"),
+                "Reported result": st.column_config.LinkColumn(display_text="View result"),
+            })
+            # Group only comparable metrics and units in a single chart.
+            for (metric, unit), group in guidance_frame.groupby(["Metric", "Unit"], sort=False):
+                verified = group.dropna(subset=["Actual"])
+                if not verified.empty:
+                    mids = [float(sum(map(float, value.split(" – ")))/2) for value in verified["Guidance"]]
+                    halfwidths = [(float(value.split(" – ")[1])-float(value.split(" – ")[0]))/2 for value in verified["Guidance"]]
+                    fig = go.Figure()
+                    fig.add_bar(x=verified["Period"], y=mids, name="Original guidance midpoint", error_y=dict(type="data", array=halfwidths), marker_color="#829CB0")
+                    fig.add_bar(x=verified["Period"], y=verified["Actual"], name="Reported outcome", marker_color="#16C7B2")
+                    fig.update_layout(barmode="group", height=300, margin=dict(l=8,r=8,t=24,b=8), title=f"{metric} · {unit}", legend=dict(orientation="h"))
+                    st.plotly_chart(fig, use_container_width=True, config={"displayModeBar":False}, key=f"guidance_{selected_ticker}_{metric}_{unit}")
+            st.caption("Selected historical guidance records, not a comprehensive management scorecard. Outcomes are evaluated against the original published range.")
+        else:
+            st.caption("Verified guidance history is not yet available for this company. Coverage is being expanded from original earnings releases.")
+    if "Company Evolution Timeline" in active_tools:
+        with st.expander("Company Evolution Timeline · Material disclosures", expanded=True):
+            st.caption("A dated index of corporate disclosures, not a verified narrative of business outcomes. Events are classified from SEC filing forms and disclosed item numbers.")
+            event_labels = {
+                "1.01": "Material agreement", "1.02": "Termination of material agreement",
+                "1.03": "Bankruptcy or receivership", "2.01": "Acquisition or disposition completion",
+                "2.02": "Results of operations and financial condition", "2.03": "Direct financial obligation",
+                "2.05": "Exit or disposal costs", "2.06": "Material impairment",
+                "4.01": "Change in certifying accountant", "4.02": "Non-reliance on financial statements",
+                "5.02": "Director or officer changes / compensation",
+                "5.03": "Charter or bylaws amendment", "7.01": "Regulation FD disclosure",
+                "8.01": "Other disclosed event",
+            }
+            events = []
+            seen_events = set()
+            for filing in selected_filings:
+                form = str(filing.get("form", "")).upper()
+                filed = str(filing.get("filing_date") or "")
+                url = filing.get("url")
+                if not filed or not url or (filed, url) in seen_events:
                     continue
-                category, description = "Corporate disclosures", "; ".join(labels) if labels else "Current report · review original disclosure"
-            else:
-                continue
-            seen_events.add((filed, url))
-            events.append({"Filed": filed, "Category": category, "Event": description,
-                           "Form": form, "Reporting period": filing.get("report_date") or "", "Source": url})
-        events.sort(key=lambda row: row["Filed"], reverse=True)
-        if events:
-            category_filter = st.radio("Timeline filter", ["All disclosures", "Financial reporting", "Corporate disclosures"], horizontal=True, key=f"timeline_filter_{selected_ticker}")
-            filtered = [row for row in events if category_filter == "All disclosures" or row["Category"] == category_filter]
-            st.caption(f"{len(filtered)} matching disclosures in the currently loaded SEC filing history.")
-            for event in filtered[:8]:
-                st.markdown(f"**{event['Filed']} · {event['Event']}**")
-                st.caption(f"{event['Form']} · {event['Category']}")
-                st.link_button("Read SEC disclosure", event["Source"], key=f"timeline_link_{selected_ticker}_{event['Source']}")
-            with st.expander("Full available disclosure index"):
-                st.dataframe(pd.DataFrame(filtered), hide_index=True, use_container_width=True,
-                    column_config={"Source": st.column_config.LinkColumn(display_text="Open SEC filing")})
-        else:
-            st.caption("No qualifying dated disclosures are available in the current SEC filing history.")
-    with st.expander("Investment Thesis Lab · Explore your assumptions", expanded=False):
-        st.caption("Educational scenario modeling, not a prediction, recommendation, or intrinsic-value estimate. All future inputs are assumptions you control.")
-        import math
-        annual_records = brief_income.get("annual_history") or []
-        annual_base = annual_records[-1] if annual_records else {}
-        reported_revenue = safe_float(annual_base.get("revenue"))
-        usable_base = reported_revenue is not None and math.isfinite(reported_revenue) and reported_revenue > 0
-        if usable_base:
-            st.caption(f"Starting reference: fiscal year {annual_base.get('fiscal_year', 'unavailable')} · {brief_income.get('annual_source', 'Annual statement')}. Enter revenue in billions of a single consistent currency.")
-        else:
-            st.caption("No usable positive annual revenue is available. Enter your own starting revenue; the default is hypothetical.")
-        inputs = st.columns(2)
-        with inputs[0]:
-            base = st.number_input("Starting annual revenue (billions)", min_value=0.001, value=float(max(0.001, reported_revenue / 1e9)) if usable_base else 1.0, step=0.1, format="%.3f", key=f"thesis_base_{selected_ticker}")
-            years = st.slider("Projection horizon (years)", 1, 10, 3, key=f"thesis_years_{selected_ticker}")
-            growth = st.slider("Annual revenue growth (%)", -50.0, 100.0, 10.0, 0.5, key=f"thesis_growth_{selected_ticker}")
-        with inputs[1]:
-            margin = st.slider("Future net profit margin (%)", -50.0, 70.0, 15.0, 0.5, key=f"thesis_margin_{selected_ticker}")
-            multiple = st.slider("Future P/E multiple", 1.0, 80.0, 20.0, 0.5, key=f"thesis_multiple_{selected_ticker}")
-            discount = st.slider("Annual discount rate (%)", 0.0, 35.0, 10.0, 0.5, key=f"thesis_discount_{selected_ticker}")
-        future_revenue = base * (1 + growth/100)**years
-        future_earnings = future_revenue * margin/100
-        future_value = future_earnings * multiple if future_earnings > 0 else None
-        discounted_value = future_value / (1 + discount/100)**years if future_value is not None else None
-        thesis_cols = st.columns(2)
-        thesis_cols[0].metric("Projected annual revenue", f"{future_revenue:,.2f}B")
-        thesis_cols[1].metric("Projected annual net income", f"{future_earnings:,.2f}B")
-        thesis_cols = st.columns(2)
-        thesis_cols[0].metric("Implied future equity value", f"{future_value:,.2f}B" if future_value is not None else "N/A")
-        thesis_cols[1].metric("Discounted terminal equity value", f"{discounted_value:,.2f}B" if discounted_value is not None else "N/A")
-        if future_value is None:
-            st.caption("P/E valuation is not meaningful with non-positive projected earnings.")
-        projection_years = list(range(years+1))
-        projection = [base*(1+growth/100)**year for year in projection_years]
-        thesis_fig = go.Figure(go.Scatter(x=projection_years, y=projection, mode="lines+markers", name="Scenario revenue", line={"color":"#16C7B2"}))
-        thesis_fig.update_layout(height=260, margin=dict(l=8,r=8,t=12,b=8), xaxis_title="Years from starting period", yaxis_title="Revenue (billions)")
-        st.plotly_chart(thesis_fig, use_container_width=True, config={"displayModeBar":False}, key=f"thesis_projection_{selected_ticker}")
-        st.markdown("**Sensitivity analysis · implied future equity value (billions)**")
-        margin_cases = sorted(set(max(-50.0,min(70.0,margin+delta)) for delta in (-5,0,5)))
-        growth_cases = sorted(set(max(-50.0,min(100.0,growth+delta)) for delta in (-5,0,5)))
-        sensitivity = []
-        for g in growth_cases:
-            row = {"Annual revenue growth":f"{g:.1f}%"}
-            for m in margin_cases:
-                earnings = base*(1+g/100)**years*m/100
-                row[f"Margin {m:.1f}%"] = f"{earnings*multiple:,.2f}" if earnings>0 else "N/A"
-            sensitivity.append(row)
-        st.dataframe(pd.DataFrame(sensitivity), hide_index=True, use_container_width=True)
-        st.caption("Formula: starting annual revenue × (1 + growth)^years × net margin × P/E. Discounted terminal value excludes interim dividends, cash flows, dilution and changes in capital structure. This is not a DCF or a share price target. All outputs use the same currency unit as your starting revenue.")
-        if brief_income.get("source_url"):
-            st.link_button("Review source financial filing", brief_income["source_url"], key=f"thesis_source_{selected_ticker}")
-    with st.expander("Business segment intelligence · Where revenue comes from", expanded=False):
-        st.caption("Explore annual revenue broken down by business segment, product or geography when the original SEC filing includes comparable tagged data. Each breakdown is separate, not additive across categories.")
-        if latest_annual and latest_annual.get("url") and latest_annual.get("report_date"):
-            st.caption(f"Annual reporting period ended {latest_annual['report_date']}.")
-            st.link_button("Open original annual report", latest_annual["url"], key=f"segment_source_{selected_ticker}")
-            segment_state_key = f"segment_results_{selected_ticker}_{latest_annual['report_date']}"
-            if st.button("Load revenue breakdown", key=f"load_segments_{selected_ticker}"):
-                from sec_data import get_revenue_breakdowns
-                try:
-                    with st.spinner("Reading tagged revenue disclosures from SEC EDGAR…"):
-                        st.session_state[segment_state_key] = {"groups": get_revenue_breakdowns(latest_annual["url"], latest_annual["report_date"])}
-                except Exception:
-                    st.session_state[segment_state_key] = {"error": True}
-            segment_result = st.session_state.get(segment_state_key)
-            if segment_result is not None:
-                if segment_result.get("error"):
-                    st.info("The filing could not be retrieved or parsed. Try again or read the original annual report.")
-                elif not segment_result.get("groups"):
-                    st.caption("No reliably reconciled tagged revenue breakdown was identified. This does not mean the company has no segments.")
-                else:
-                    groups = segment_result["groups"]
-                    selected_group = st.selectbox("Revenue breakdown", range(len(groups)), format_func=lambda i: f"{groups[i]['category']} · {groups[i]['axis']} · {groups[i]['concept'].split(':')[-1]}", key=f"segment_group_{selected_ticker}")
-                    group = groups[selected_group]
+                if form in {"10-K", "10-K/A", "20-F", "20-F/A", "40-F", "40-F/A"}:
+                    category, description = "Financial reporting", "Annual report" + (" (amended)" if form.endswith("/A") else "")
+                elif form in {"10-Q", "10-Q/A"}:
+                    category, description = "Financial reporting", "Quarterly report" + (" (amended)" if form.endswith("/A") else "")
+                elif form in {"8-K", "8-K/A", "6-K", "6-K/A"}:
                     import re
-                    def readable_member(value):
-                        name = value.split(":")[-1]
-                        name = re.sub(r"Member$", "", name)
-                        return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", name)
-                    segment_rows = [{"Segment / member": readable_member(row["member"]), "Revenue": row["revenue"], "Share of tagged total (%)": 100 * row["revenue"]/group["total"], "XBRL member": row["member"]} for row in group["members"]]
-                    segment_frame = pd.DataFrame(segment_rows)
-                    segment_fig = go.Figure(go.Bar(x=segment_frame["Revenue"], y=segment_frame["Segment / member"], orientation="h", marker_color="#16C7B2", customdata=segment_frame["Share of tagged total (%)"], hovertemplate="%{y}: %{x:,.0f} · %{customdata:.1f}%<extra></extra>"))
-                    segment_fig.update_layout(height=max(240, min(650, 42*len(segment_rows)+100)), margin=dict(l=8,r=8,t=16,b=8), yaxis=dict(autorange="reversed"), xaxis_title=f"Reported revenue ({group['currency']})")
-                    st.plotly_chart(segment_fig, use_container_width=True, config={"displayModeBar":False}, key=f"segment_chart_{selected_ticker}")
-                    st.dataframe(segment_frame, hide_index=True, use_container_width=True, column_config={"Revenue": st.column_config.NumberColumn(format="localized"), "Share of tagged total (%)": st.column_config.NumberColumn(format="%.2f")})
-                    st.caption(f"Tagged consolidated revenue: {group['total']:,.0f} {group['currency']} · sum of displayed members: {group['subtotal']:,.0f} {group['currency']}. Only single-axis groups reconciling within 0.5% are displayed. Labels are derived from XBRL member identifiers, not independently verified segment titles.")
-                    st.caption("Reconciliation is a screening check, not proof of segment classification or completeness. Confirm the figures and definitions in the original filing. Historical segment comparisons are not yet available.")
-        else:
-            st.caption("An annual SEC report with a known reporting period is required.")
-    with st.expander("Industry intelligence · Metrics that drive this business", expanded=False):
-        from industry_intelligence import PROFILES, available_metrics
-        profile = PROFILES.get(selected_ticker)
-        if profile:
-            st.markdown(f"**{profile[0]}**")
-            st.caption("Company-specific research priorities. Specialized KPIs below are a disclosure checklist, not populated estimates.")
-            st.dataframe(pd.DataFrame([{"Metric": name, "Why it matters": reason, "Required evidence": evidence, "Status": "Specialized value not yet captured"} for name, reason, evidence in profile[1]]), hide_index=True, use_container_width=True)
-        else:
-            st.caption("A company-specific KPI profile is not yet available. Consolidated financial metrics remain available below.")
-        cash_records = selected_financial_fallback.get("cashflow_history") or []
-        annual_cash = cash_records[-1] if cash_records else {}
-        industry_rows = available_metrics(selected_ticker, brief_record, annual_cash)
-        if industry_rows:
-            st.markdown("**Available calculated metrics**")
-            metric_rows = [{"Metric": name, "Value": f"{value:.2f}%", "Calculation": formula,
-                            "Period": brief_income["period"] if basis == "Selected income statement" else annual_cash.get("period_end", "Unavailable"),
-                            "Source": brief_income["source"] if basis == "Selected income statement" else "Yahoo Finance annual cash flow statement"}
-                           for name, value, formula, basis in industry_rows]
-            st.dataframe(pd.DataFrame(metric_rows), hide_index=True, use_container_width=True)
-            st.caption("Consolidated financial ratios are not substitutes for individual segment or management-defined operating KPIs.")
-        if latest_quarter and latest_quarter.get("url"):
-            st.link_button("Research operating metrics in quarterly filing", latest_quarter["url"], key=f"industry_quarter_{selected_ticker}")
-        if latest_annual and latest_annual.get("url"):
-            st.link_button("Research industry disclosures in annual filing", latest_annual["url"], key=f"industry_annual_{selected_ticker}")
+                    codes = re.findall(r"\b\d\.\d{2}\b", str(filing.get("items") or ""))
+                    labels = list(dict.fromkeys(event_labels[c] for c in codes if c in event_labels))
+                    if not labels and codes and all(c == "9.01" for c in codes):
+                        continue
+                    category, description = "Corporate disclosures", "; ".join(labels) if labels else "Current report · review original disclosure"
+                else:
+                    continue
+                seen_events.add((filed, url))
+                events.append({"Filed": filed, "Category": category, "Event": description,
+                               "Form": form, "Reporting period": filing.get("report_date") or "", "Source": url})
+            events.sort(key=lambda row: row["Filed"], reverse=True)
+            if events:
+                category_filter = st.radio("Timeline filter", ["All disclosures", "Financial reporting", "Corporate disclosures"], horizontal=True, key=f"timeline_filter_{selected_ticker}")
+                filtered = [row for row in events if category_filter == "All disclosures" or row["Category"] == category_filter]
+                st.caption(f"{len(filtered)} matching disclosures in the currently loaded SEC filing history.")
+                for event in filtered[:8]:
+                    st.markdown(f"**{event['Filed']} · {event['Event']}**")
+                    st.caption(f"{event['Form']} · {event['Category']}")
+                    st.link_button("Read SEC disclosure", event["Source"], key=f"timeline_link_{selected_ticker}_{event['Source']}")
+                with st.expander("Full available disclosure index"):
+                    st.dataframe(pd.DataFrame(filtered), hide_index=True, use_container_width=True,
+                        column_config={"Source": st.column_config.LinkColumn(display_text="Open SEC filing")})
+            else:
+                st.caption("No qualifying dated disclosures are available in the current SEC filing history.")
+    if "Investment Thesis Lab" in active_tools:
+        with st.expander("Investment Thesis Lab · Explore your assumptions", expanded=True):
+            st.caption("Educational scenario modeling, not a prediction, recommendation, or intrinsic-value estimate. All future inputs are assumptions you control.")
+            import math
+            annual_records = brief_income.get("annual_history") or []
+            annual_base = annual_records[-1] if annual_records else {}
+            reported_revenue = safe_float(annual_base.get("revenue"))
+            usable_base = reported_revenue is not None and math.isfinite(reported_revenue) and reported_revenue > 0
+            if usable_base:
+                st.caption(f"Starting reference: fiscal year {annual_base.get('fiscal_year', 'unavailable')} · {brief_income.get('annual_source', 'Annual statement')}. Enter revenue in billions of a single consistent currency.")
+            else:
+                st.caption("No usable positive annual revenue is available. Enter your own starting revenue; the default is hypothetical.")
+            inputs = st.columns(2)
+            with inputs[0]:
+                base = st.number_input("Starting annual revenue (billions)", min_value=0.001, value=float(max(0.001, reported_revenue / 1e9)) if usable_base else 1.0, step=0.1, format="%.3f", key=f"thesis_base_{selected_ticker}")
+                years = st.slider("Projection horizon (years)", 1, 10, 3, key=f"thesis_years_{selected_ticker}")
+                growth = st.slider("Annual revenue growth (%)", -50.0, 100.0, 10.0, 0.5, key=f"thesis_growth_{selected_ticker}")
+            with inputs[1]:
+                margin = st.slider("Future net profit margin (%)", -50.0, 70.0, 15.0, 0.5, key=f"thesis_margin_{selected_ticker}")
+                multiple = st.slider("Future P/E multiple", 1.0, 80.0, 20.0, 0.5, key=f"thesis_multiple_{selected_ticker}")
+                discount = st.slider("Annual discount rate (%)", 0.0, 35.0, 10.0, 0.5, key=f"thesis_discount_{selected_ticker}")
+            future_revenue = base * (1 + growth/100)**years
+            future_earnings = future_revenue * margin/100
+            future_value = future_earnings * multiple if future_earnings > 0 else None
+            discounted_value = future_value / (1 + discount/100)**years if future_value is not None else None
+            thesis_cols = st.columns(2)
+            thesis_cols[0].metric("Projected annual revenue", f"{future_revenue:,.2f}B")
+            thesis_cols[1].metric("Projected annual net income", f"{future_earnings:,.2f}B")
+            thesis_cols = st.columns(2)
+            thesis_cols[0].metric("Implied future equity value", f"{future_value:,.2f}B" if future_value is not None else "N/A")
+            thesis_cols[1].metric("Discounted terminal equity value", f"{discounted_value:,.2f}B" if discounted_value is not None else "N/A")
+            if future_value is None:
+                st.caption("P/E valuation is not meaningful with non-positive projected earnings.")
+            projection_years = list(range(years+1))
+            projection = [base*(1+growth/100)**year for year in projection_years]
+            thesis_fig = go.Figure(go.Scatter(x=projection_years, y=projection, mode="lines+markers", name="Scenario revenue", line={"color":"#16C7B2"}))
+            thesis_fig.update_layout(height=260, margin=dict(l=8,r=8,t=12,b=8), xaxis_title="Years from starting period", yaxis_title="Revenue (billions)")
+            st.plotly_chart(thesis_fig, use_container_width=True, config={"displayModeBar":False}, key=f"thesis_projection_{selected_ticker}")
+            st.markdown("**Sensitivity analysis · implied future equity value (billions)**")
+            margin_cases = sorted(set(max(-50.0,min(70.0,margin+delta)) for delta in (-5,0,5)))
+            growth_cases = sorted(set(max(-50.0,min(100.0,growth+delta)) for delta in (-5,0,5)))
+            sensitivity = []
+            for g in growth_cases:
+                row = {"Annual revenue growth":f"{g:.1f}%"}
+                for m in margin_cases:
+                    earnings = base*(1+g/100)**years*m/100
+                    row[f"Margin {m:.1f}%"] = f"{earnings*multiple:,.2f}" if earnings>0 else "N/A"
+                sensitivity.append(row)
+            st.dataframe(pd.DataFrame(sensitivity), hide_index=True, use_container_width=True)
+            st.caption("Formula: starting annual revenue × (1 + growth)^years × net margin × P/E. Discounted terminal value excludes interim dividends, cash flows, dilution and changes in capital structure. This is not a DCF or a share price target. All outputs use the same currency unit as your starting revenue.")
+            if brief_income.get("source_url"):
+                st.link_button("Review source financial filing", brief_income["source_url"], key=f"thesis_source_{selected_ticker}")
+    if "Business segment intelligence" in active_tools:
+        with st.expander("Business segment intelligence · Where revenue comes from", expanded=True):
+            st.caption("Explore annual revenue broken down by business segment, product or geography when the original SEC filing includes comparable tagged data. Each breakdown is separate, not additive across categories.")
+            if latest_annual and latest_annual.get("url") and latest_annual.get("report_date"):
+                st.caption(f"Annual reporting period ended {latest_annual['report_date']}.")
+                st.link_button("Open original annual report", latest_annual["url"], key=f"segment_source_{selected_ticker}")
+                segment_state_key = f"segment_results_{selected_ticker}_{latest_annual['report_date']}"
+                if st.button("Load revenue breakdown", key=f"load_segments_{selected_ticker}"):
+                    from sec_data import get_revenue_breakdowns
+                    try:
+                        with st.spinner("Reading tagged revenue disclosures from SEC EDGAR…"):
+                            st.session_state[segment_state_key] = {"groups": get_revenue_breakdowns(latest_annual["url"], latest_annual["report_date"])}
+                    except Exception:
+                        st.session_state[segment_state_key] = {"error": True}
+                segment_result = st.session_state.get(segment_state_key)
+                if segment_result is not None:
+                    if segment_result.get("error"):
+                        st.info("The filing could not be retrieved or parsed. Try again or read the original annual report.")
+                    elif not segment_result.get("groups"):
+                        st.caption("No reliably reconciled tagged revenue breakdown was identified. This does not mean the company has no segments.")
+                    else:
+                        groups = segment_result["groups"]
+                        selected_group = st.selectbox("Revenue breakdown", range(len(groups)), format_func=lambda i: f"{groups[i]['category']} · {groups[i]['axis']} · {groups[i]['concept'].split(':')[-1]}", key=f"segment_group_{selected_ticker}")
+                        group = groups[selected_group]
+                        import re
+                        def readable_member(value):
+                            name = value.split(":")[-1]
+                            name = re.sub(r"Member$", "", name)
+                            return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", name)
+                        segment_rows = [{"Segment / member": readable_member(row["member"]), "Revenue": row["revenue"], "Share of tagged total (%)": 100 * row["revenue"]/group["total"], "XBRL member": row["member"]} for row in group["members"]]
+                        segment_frame = pd.DataFrame(segment_rows)
+                        segment_fig = go.Figure(go.Bar(x=segment_frame["Revenue"], y=segment_frame["Segment / member"], orientation="h", marker_color="#16C7B2", customdata=segment_frame["Share of tagged total (%)"], hovertemplate="%{y}: %{x:,.0f} · %{customdata:.1f}%<extra></extra>"))
+                        segment_fig.update_layout(height=max(240, min(650, 42*len(segment_rows)+100)), margin=dict(l=8,r=8,t=16,b=8), yaxis=dict(autorange="reversed"), xaxis_title=f"Reported revenue ({group['currency']})")
+                        st.plotly_chart(segment_fig, use_container_width=True, config={"displayModeBar":False}, key=f"segment_chart_{selected_ticker}")
+                        st.dataframe(segment_frame, hide_index=True, use_container_width=True, column_config={"Revenue": st.column_config.NumberColumn(format="localized"), "Share of tagged total (%)": st.column_config.NumberColumn(format="%.2f")})
+                        st.caption(f"Tagged consolidated revenue: {group['total']:,.0f} {group['currency']} · sum of displayed members: {group['subtotal']:,.0f} {group['currency']}. Only single-axis groups reconciling within 0.5% are displayed. Labels are derived from XBRL member identifiers, not independently verified segment titles.")
+                        st.caption("Reconciliation is a screening check, not proof of segment classification or completeness. Confirm the figures and definitions in the original filing. Historical segment comparisons are not yet available.")
+            else:
+                st.caption("An annual SEC report with a known reporting period is required.")
+    if "Industry intelligence" in active_tools:
+        with st.expander("Industry intelligence · Metrics that drive this business", expanded=True):
+            from industry_intelligence import PROFILES, available_metrics
+            profile = PROFILES.get(selected_ticker)
+            if profile:
+                st.markdown(f"**{profile[0]}**")
+                st.caption("Company-specific research priorities. Specialized KPIs below are a disclosure checklist, not populated estimates.")
+                st.dataframe(pd.DataFrame([{"Metric": name, "Why it matters": reason, "Required evidence": evidence, "Status": "Specialized value not yet captured"} for name, reason, evidence in profile[1]]), hide_index=True, use_container_width=True)
+            else:
+                st.caption("A company-specific KPI profile is not yet available. Consolidated financial metrics remain available below.")
+            cash_records = selected_financial_fallback.get("cashflow_history") or []
+            annual_cash = cash_records[-1] if cash_records else {}
+            industry_rows = available_metrics(selected_ticker, brief_record, annual_cash)
+            if industry_rows:
+                st.markdown("**Available calculated metrics**")
+                metric_rows = [{"Metric": name, "Value": f"{value:.2f}%", "Calculation": formula,
+                                "Period": brief_income["period"] if basis == "Selected income statement" else annual_cash.get("period_end", "Unavailable"),
+                                "Source": brief_income["source"] if basis == "Selected income statement" else "Yahoo Finance annual cash flow statement"}
+                               for name, value, formula, basis in industry_rows]
+                st.dataframe(pd.DataFrame(metric_rows), hide_index=True, use_container_width=True)
+                st.caption("Consolidated financial ratios are not substitutes for individual segment or management-defined operating KPIs.")
+            if latest_quarter and latest_quarter.get("url"):
+                st.link_button("Research operating metrics in quarterly filing", latest_quarter["url"], key=f"industry_quarter_{selected_ticker}")
+            if latest_annual and latest_annual.get("url"):
+                st.link_button("Research industry disclosures in annual filing", latest_annual["url"], key=f"industry_annual_{selected_ticker}")
     section("Business outlook", "What is management focused on?")
     outlook = selected_analysis.get("management_strategy") or selected_analysis.get("growth_strategy")
     if outlook:
