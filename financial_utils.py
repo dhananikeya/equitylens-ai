@@ -1,9 +1,13 @@
+import math
+
+
 def safe_float(value):
     try:
         if value in (None, ""):
             return None
-        return float(value)
-    except (TypeError, ValueError):
+        number = float(value)
+        return number if math.isfinite(number) else None
+    except (TypeError, ValueError, OverflowError):
         return None
 
 
@@ -39,6 +43,7 @@ def format_market_volume(value):
 
 
 def format_money(value):
+    value = safe_float(value)
     if value is None:
         return "N/A"
     sign = "-" if value < 0 else ""
@@ -51,21 +56,25 @@ def format_money(value):
 
 
 def pct(value):
+    value = safe_float(value)
     return f"{value:.1f}%" if value is not None else "N/A"
 
 
 def format_multiple(value):
+    value = safe_float(value)
     return f"{value:.2f}x" if value is not None else "N/A"
 
 
 def calc_growth(current, prior):
-    if current is None or prior in (None, 0):
+    current, prior = safe_float(current), safe_float(prior)
+    if current is None or prior is None or prior <= 0:
         return None
     return ((current - prior) / prior) * 100
 
 
 def calc_margin(profit, revenue):
-    if profit is None or revenue in (None, 0):
+    profit, revenue = safe_float(profit), safe_float(revenue)
+    if profit is None or revenue is None or revenue <= 0:
         return None
     return (profit / revenue) * 100
 
