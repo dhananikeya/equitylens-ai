@@ -1008,6 +1008,30 @@ def render_company_research(
                     st.caption("Reconciliation is a screening check, not proof of segment classification or completeness. Confirm the figures and definitions in the original filing. Historical segment comparisons are not yet available.")
         else:
             st.caption("An annual SEC report with a known reporting period is required.")
+    with st.expander("Industry intelligence · Metrics that drive this business", expanded=False):
+        from industry_intelligence import PROFILES, available_metrics
+        profile = PROFILES.get(selected_ticker)
+        if profile:
+            st.markdown(f"**{profile[0]}**")
+            st.caption("Company-specific research priorities. Specialized KPIs below are a disclosure checklist, not populated estimates.")
+            st.dataframe(pd.DataFrame([{"Metric": name, "Why it matters": reason, "Required evidence": evidence, "Status": "Specialized value not yet captured"} for name, reason, evidence in profile[1]]), hide_index=True, use_container_width=True)
+        else:
+            st.caption("A company-specific KPI profile is not yet available. Consolidated financial metrics remain available below.")
+        cash_records = selected_financial_fallback.get("cashflow_history") or []
+        annual_cash = cash_records[-1] if cash_records else {}
+        industry_rows = available_metrics(selected_ticker, brief_record, annual_cash)
+        if industry_rows:
+            st.markdown("**Available calculated metrics**")
+            metric_rows = [{"Metric": name, "Value": f"{value:.2f}%", "Calculation": formula,
+                            "Period": brief_income["period"] if basis == "Selected income statement" else annual_cash.get("period_end", "Unavailable"),
+                            "Source": brief_income["source"] if basis == "Selected income statement" else "Yahoo Finance annual cash flow statement"}
+                           for name, value, formula, basis in industry_rows]
+            st.dataframe(pd.DataFrame(metric_rows), hide_index=True, use_container_width=True)
+            st.caption("Consolidated financial ratios are not substitutes for individual segment or management-defined operating KPIs.")
+        if latest_quarter and latest_quarter.get("url"):
+            st.link_button("Research operating metrics in quarterly filing", latest_quarter["url"], key=f"industry_quarter_{selected_ticker}")
+        if latest_annual and latest_annual.get("url"):
+            st.link_button("Research industry disclosures in annual filing", latest_annual["url"], key=f"industry_annual_{selected_ticker}")
     section("Business outlook", "What is management focused on?")
     outlook = selected_analysis.get("management_strategy") or selected_analysis.get("growth_strategy")
     if outlook:
