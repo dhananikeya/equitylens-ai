@@ -588,6 +588,28 @@ def get_company_financial_snapshot(symbol):
                 cashflow_history.append(row)
     cashflow_history.sort(key=lambda row: row["period_end"])
 
+    # Historical balance-sheet metrics: each row uses one actual statement date.
+    balance_history = []
+    if isinstance(balance, pd.DataFrame) and not balance.empty:
+        for column in balance.columns[:5]:
+            date = pd.to_datetime(column, errors="coerce")
+            if pd.isna(date):
+                continue
+            row = {"period_end": date.date().isoformat()}
+            for key, labels in {
+                "assets": ["Total Assets"],
+                "liabilities": ["Total Liabilities Net Minority Interest"],
+                "equity": ["Stockholders Equity"],
+                "debt": ["Total Debt"],
+                "cash": ["Cash Cash Equivalents And Short Term Investments", "Cash And Short Term Investments"],
+                "current_assets": ["Current Assets"],
+                "current_liabilities": ["Current Liabilities"],
+            }.items():
+                row[key] = _statement_value(balance, labels, column)
+            if any(value is not None for key, value in row.items() if key != "period_end"):
+                balance_history.append(row)
+    balance_history.sort(key=lambda row: row["period_end"])
+
     latest_income = annual_history[-1] if annual_history else {}
     latest_balance_column = balance.columns[0] if not balance.empty else None
 
@@ -657,6 +679,7 @@ def get_company_financial_snapshot(symbol):
         "history": annual_history,
         "quarterly_history": quarterly_history,
         "cashflow_history": cashflow_history,
+        "balance_history": balance_history,
         "capital_structure": {
             "shares_outstanding": shares_outstanding,
             "total_debt": total_debt,
