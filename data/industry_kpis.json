@@ -1,0 +1,107 @@
+{
+  "TSLA": [
+    {
+      "metric": "Vehicle deliveries",
+      "value": 486532,
+      "unit": "vehicles",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-02",
+      "source_url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments"
+    },
+    {
+      "metric": "Vehicle production",
+      "value": 464391,
+      "unit": "vehicles",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-02",
+      "source_url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments"
+    },
+    {
+      "metric": "Energy storage deployments",
+      "value": 13.7,
+      "unit": "GWh",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-02",
+      "source_url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments"
+    }
+  ],
+  "AMZN": [
+    {
+      "metric": "AWS revenue",
+      "value": 45.984,
+      "unit": "USD billions",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-29",
+      "source_url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx"
+    },
+    {
+      "metric": "AWS operating income",
+      "value": 17.773,
+      "unit": "USD billions",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-29",
+      "source_url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx"
+    },
+    {
+      "metric": "Advertising services revenue",
+      "value": 19.637,
+      "unit": "USD billions",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-29",
+      "source_url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx"
+    },
+    {
+      "metric": "AWS operating margin",
+      "value": 38.7,
+      "unit": "%",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-29",
+      "source_url": "https://ir.aboutamazon.com/news-release/news-release-details/2026/Amazon-com-Announces-Third-Quarter-Results/default.aspx"
+    }
+  ],
+  "CRWD": [
+    {
+      "metric": "Annual recurring revenue (ARR)",
+      "value": 6.26,
+      "unit": "USD billions",
+      "period": "Q3 FY2027",
+      "period_end": "2026-10-31",
+      "published": "2026-11-23",
+      "source_url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial"
+    },
+    {
+      "metric": "Net new ARR",
+      "value": 419.2,
+      "unit": "USD millions",
+      "period": "Q3 FY2027",
+      "period_end": "2026-10-31",
+      "published": "2026-11-23",
+      "source_url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial"
+    },
+    {
+      "metric": "Subscription revenue",
+      "value": 1.5,
+      "unit": "USD billions",
+      "period": "Q3 FY2027",
+      "period_end": "2026-10-31",
+      "published": "2026-11-23",
+      "source_url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial"
+    },
+    {
+      "metric": "ARR year-over-year growth",
+      "value": 27,
+      "unit": "%",
+      "period": "Q3 FY2027",
+      "period_end": "2026-10-31",
+      "published": "2026-11-23",
+      "source_url": "https://ir.crowdstrike.com/news-releases/news-release-details/crowdstrike-reports-third-quarter-fiscal-year-2027-financial"
+    }
+  ]
+}
