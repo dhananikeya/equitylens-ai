@@ -57,6 +57,8 @@ def get_live_market_data(symbols):
             "symbol": symbol,
             "close": close,
             "open": open_price,
+            "day_low": float(latest["Low"]) if pd.notna(latest.get("Low")) else None,
+            "day_high": float(latest["High"]) if pd.notna(latest.get("High")) else None,
             "previous_close": previous_close,
             "percent_change": percent_change,
             "quote_session": pd.Timestamp(history.index[-1]).date().isoformat(),
@@ -629,6 +631,12 @@ def get_company_financial_snapshot(symbol):
             "total_assets": total_assets,
             "balance_sheet_as_of": balance_date or "Latest available",
         },
+        "market_snapshot": {key: info.get(key) for key in (
+            "currency", "marketCap", "beta", "trailingPE", "trailingEps",
+            "fiftyTwoWeekLow", "fiftyTwoWeekHigh", "averageVolume",
+            "bid", "ask", "bidSize", "askSize", "targetMeanPrice",
+            "dividendRate", "dividendYield", "earningsTimestamp",
+        )},
         "source": "Yahoo Finance via yfinance",
     }
 
