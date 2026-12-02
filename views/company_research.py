@@ -970,6 +970,44 @@ def render_company_research(
         st.caption("Formula: starting annual revenue × (1 + growth)^years × net margin × P/E. Discounted terminal value excludes interim dividends, cash flows, dilution and changes in capital structure. This is not a DCF or a share price target. All outputs use the same currency unit as your starting revenue.")
         if brief_income.get("source_url"):
             st.link_button("Review source financial filing", brief_income["source_url"], key=f"thesis_source_{selected_ticker}")
+    with st.expander("Business segment intelligence · Where revenue comes from", expanded=False):
+        st.caption("Explore annual revenue broken down by business segment, product or geography when the original SEC filing includes comparable tagged data. Each breakdown is separate, not additive across categories.")
+        if latest_annual and latest_annual.get("url") and latest_annual.get("report_date"):
+            st.caption(f"Annual reporting period ended {latest_annual['report_date']}.")
+            st.link_button("Open original annual report", latest_annual["url"], key=f"segment_source_{selected_ticker}")
+            segment_state_key = f"segment_results_{selected_ticker}_{latest_annual['report_date']}"
+            if st.button("Load revenue breakdown", key=f"load_segments_{selected_ticker}"):
+                from sec_data import get_revenue_breakdowns
+                try:
+                    with st.spinner("Reading tagged revenue disclosures from SEC EDGAR…"):
+                        st.session_state[segment_state_key] = {"groups": get_revenue_breakdowns(latest_annual["url"], latest_annual["report_date"])}
+                except Exception:
+                    st.session_state[segment_state_key] = {"error": True}
+            segment_result = st.session_state.get(segment_state_key)
+            if segment_result is not None:
+                if segment_result.get("error"):
+                    st.info("The filing could not be retrieved or parsed. Try again or read the original annual report.")
+                elif not segment_result.get("groups"):
+                    st.caption("No reliably reconciled tagged revenue breakdown was identified. This does not mean the company has no segments.")
+                else:
+                    groups = segment_result["groups"]
+                    selected_group = st.selectbox("Revenue breakdown", range(len(groups)), format_func=lambda i: f"{groups[i]['category']} · {groups[i]['axis']} · {groups[i]['concept'].split(':')[-1]}", key=f"segment_group_{selected_ticker}")
+                    group = groups[selected_group]
+                    import re
+                    def readable_member(value):
+                        name = value.split(":")[-1]
+                        name = re.sub(r"Member$", "", name)
+                        return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", name)
+                    segment_rows = [{"Segment / member": readable_member(row["member"]), "Revenue": row["revenue"], "Share of tagged total (%)": 100 * row["revenue"]/group["total"], "XBRL member": row["member"]} for row in group["members"]]
+                    segment_frame = pd.DataFrame(segment_rows)
+                    segment_fig = go.Figure(go.Bar(x=segment_frame["Revenue"], y=segment_frame["Segment / member"], orientation="h", marker_color="#16C7B2", customdata=segment_frame["Share of tagged total (%)"], hovertemplate="%{y}: %{x:,.0f} · %{customdata:.1f}%<extra></extra>"))
+                    segment_fig.update_layout(height=max(240, min(650, 42*len(segment_rows)+100)), margin=dict(l=8,r=8,t=16,b=8), yaxis=dict(autorange="reversed"), xaxis_title=f"Reported revenue ({group['currency']})")
+                    st.plotly_chart(segment_fig, use_container_width=True, config={"displayModeBar":False}, key=f"segment_chart_{selected_ticker}")
+                    st.dataframe(segment_frame, hide_index=True, use_container_width=True, column_config={"Revenue": st.column_config.NumberColumn(format="localized"), "Share of tagged total (%)": st.column_config.NumberColumn(format="%.2f")})
+                    st.caption(f"Tagged consolidated revenue: {group['total']:,.0f} {group['currency']} · sum of displayed members: {group['subtotal']:,.0f} {group['currency']}. Only single-axis groups reconciling within 0.5% are displayed. Labels are derived from XBRL member identifiers, not independently verified segment titles.")
+                    st.caption("Reconciliation is a screening check, not proof of segment classification or completeness. Confirm the figures and definitions in the original filing. Historical segment comparisons are not yet available.")
+        else:
+            st.caption("An annual SEC report with a known reporting period is required.")
     section("Business outlook", "What is management focused on?")
     outlook = selected_analysis.get("management_strategy") or selected_analysis.get("growth_strategy")
     if outlook:
