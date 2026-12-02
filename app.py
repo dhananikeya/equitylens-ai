@@ -2345,6 +2345,9 @@ if active_destination == "Learn":
     render_learn()
 
 
+from beta_feedback import render_beta_feedback
+render_beta_feedback(st)
+
 save_rendered_choices()
 
 # Detailed source guidance belongs in the learning workspace, not on Home.
