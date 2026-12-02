@@ -32,9 +32,55 @@ from market_tables import render_crisp_table
 from ui_components import format_utc_timestamp, section
 
 
-def render_nyse_market_monitor(nyse_finviz, workspace_known_tickers, research_link):
+@st.cache_data(ttl=900)
+def get_nyse_sample():
+    """Selected NYSE listings, not an exchange-wide feed."""
+    from concurrent.futures import ThreadPoolExecutor
+    import yfinance as yf
+    universe = [
+        ("JPM", "JPMorgan Chase", "Financials"), ("BAC", "Bank of America", "Financials"),
+        ("WFC", "Wells Fargo", "Financials"), ("GS", "Goldman Sachs", "Financials"),
+        ("V", "Visa", "Financials"), ("MA", "Mastercard", "Financials"),
+        ("XOM", "Exxon Mobil", "Energy"), ("CVX", "Chevron", "Energy"),
+        ("JNJ", "Johnson & Johnson", "Health Care"), ("UNH", "UnitedHealth", "Health Care"),
+        ("ABBV", "AbbVie", "Health Care"), ("LLY", "Eli Lilly", "Health Care"),
+        ("KO", "Coca-Cola", "Consumer Staples"), ("PG", "Procter & Gamble", "Consumer Staples"),
+        ("HD", "Home Depot", "Consumer Discretionary"), ("MCD", "McDonald's", "Consumer Discretionary"),
+        ("CAT", "Caterpillar", "Industrials"), ("GE", "GE Aerospace", "Industrials"),
+        ("IBM", "IBM", "Technology"), ("ORCL", "Oracle", "Technology"),
+        ("DIS", "Disney", "Communication Services"), ("VZ", "Verizon", "Communication Services"),
+        ("NEE", "NextEra Energy", "Utilities"), ("DUK", "Duke Energy", "Utilities"),
+        ("SHW", "Sherwin-Williams", "Materials"), ("PLD", "Prologis", "Real Estate"),
+    ]
+    def load(entry):
+        symbol, name, sector = entry
+        try:
+            ticker = yf.Ticker(symbol)
+            history = ticker.history(period="5d", interval="1d", auto_adjust=False, timeout=8)
+            history = history.dropna(subset=["Close"])
+            if len(history) < 2:
+                return None
+            price, prior = float(history["Close"].iloc[-1]), float(history["Close"].iloc[-2])
+            if prior <= 0:
+                return None
+            try:
+                cap = ticker.fast_info["market_cap"]
+            except Exception:
+                cap = None
+            return {"Ticker": symbol, "Company": name, "Sector": sector,
+                    "Price": price, "Change": (price / prior - 1) * 100,
+                    "Volume": float(history["Volume"].iloc[-1]), "Market Cap": cap,
+                    "Session": str(history.index[-1].date())}
+        except Exception:
+            return None
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        rows = [row for row in pool.map(load, universe) if row is not None]
+    return pd.DataFrame(rows)
+
+
+def render_nyse_market_monitor(nyse_finviz, workspace_known_tickers, research_link, sample=False):
     """Render the NYSE market ticker and heat map."""
-    section("NYSE", "NYSE Market Ticker")
+    section("NYSE", "Selected NYSE Stocks · Market Ticker" if sample else "NYSE Market Ticker")
 
     if nyse_finviz is None or nyse_finviz.empty:
         st.info(
@@ -123,13 +169,13 @@ def render_nyse_market_monitor(nyse_finviz, workspace_known_tickers, research_li
     else:
         st.caption("NYSE ticker data is not available in the current market feed.")
 
-    section("Market Map", "NYSE Heat Map")
+    section("Market Map", "Selected NYSE Stocks · Heat Map" if sample else "NYSE Heat Map")
 
     st.markdown(
         """
         <div class="el-heatmap-head">
             <div class="el-heatmap-copy">
-                Larger tiles represent larger market capitalization. Color represents today's price move.
+                Larger tiles represent larger market capitalization. Color represents the latest available session's price move.
             </div>
             <div class="el-heatmap-legend">
                 <span class="el-legend-item"><span class="el-legend-swatch" style="background:#7F1D1D;"></span>Lower</span>
@@ -176,8 +222,8 @@ def render_nyse_market_monitor(nyse_finviz, workspace_known_tickers, research_li
     with heat_controls[1]:
         heatmap_limit = st.select_slider(
             "Companies shown",
-            options=[40, 60, 80, 100, 120],
-            value=120,
+            options=([10, 20, 26] if sample else [40, 60, 80, 100, 120]),
+            value=(26 if sample else 120),
             key="nyse_heatmap_limit"
         )
     with heat_controls[2]:
@@ -475,6 +521,7 @@ def render_market_monitor(
         ):
             if market_view == "Overview":
                 get_live_market_data.clear()
+                get_nyse_sample.clear()
                 get_finviz_screener_data.clear()
                 get_bloomberg_market_news.clear()
             elif market_view == "Stocks":
@@ -492,7 +539,7 @@ def render_market_monitor(
 
     with source_col:
         source_copy = {
-            "Overview": "NYSE feed + Yahoo Finance market proxies + linked Bloomberg headlines",
+            "Overview": "NYSE-listed stocks + Yahoo Finance market proxies + linked Bloomberg headlines",
             "Stocks": "Yahoo Finance quotes + market-data screener + SEC filing context",
             "Rates": "U.S. Treasury + Federal Reserve Bank of New York + public swap context",
             "Macro": "U.S. Bureau of Labor Statistics",
@@ -507,28 +554,27 @@ def render_market_monitor(
         if public_finviz_data_enabled:
             try:
                 nyse_finviz = normalize_finviz_screener(
-                    get_finviz_screener_data(
-                        filters="exch_nyse"
-                    )
+                    get_finviz_screener_data(filters="exch_nyse")
                 )
-            except Exception as exc:
-                st.info(
-                    market_provider_error(
-                        "NYSE market feed",
-                        exc,
-                    )
-                    + " Broad-market proxies and linked news remain available."
-                )
-        else:
-            st.info(
-                "The NYSE market-data feed is not configured. "
-                "Broad-market proxies and news remain available."
-            )
+            except Exception:
+                pass
+
+        sample = nyse_finviz.empty
+        if sample:
+            nyse_finviz = get_nyse_sample()
+            if not nyse_finviz.empty:
+                sessions = ", ".join(sorted(nyse_finviz["Session"].unique()))
+                st.caption(f"Yahoo Finance · {len(nyse_finviz)} selected NYSE-listed stocks · session(s): {sessions} · may be delayed. Not exchange-wide coverage.")
+                if nyse_finviz["Market Cap"].isna().any():
+                    st.caption("Stocks without available market capitalization are excluded from the heat map.")
+            else:
+                st.caption("Yahoo Finance quotes are temporarily unavailable.")
 
         render_nyse_market_monitor(
             nyse_finviz,
             workspace_known_tickers,
             research_link,
+            sample=sample,
         )
 
         st.markdown("**Broad-market proxies · may be delayed**")
