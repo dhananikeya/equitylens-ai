@@ -500,17 +500,30 @@ def render_report_download(st, company_name, ticker, industry, sector,
         'The complete interactive workspace remains below.</p></div>',
         unsafe_allow_html=True,
     )
-    pdf_bytes = build_research_pdf(
-        company_name, ticker, industry, sector, analysis, filings, metrics, intelligence,
-    )
-    st.download_button(
-        "Download EquityLens Intelligence Report (PDF)",
-        data=pdf_bytes,
-        file_name="EquityLens_%s_intelligence.pdf" % "".join(c for c in ticker if c.isalnum()),
-        mime="application/pdf",
-        key="research_pdf_%s" % ticker,
-        use_container_width=True,
-    )
+    # Generate only on explicit request; retain one snapshot per browser session.
+    state_key = "equitylens_prepared_report"
+    if st.button("Prepare intelligence report", key=f"prepare_report_{ticker}", use_container_width=True):
+        try:
+            with st.spinner("Preparing your research report…"):
+                pdf_bytes = build_research_pdf(
+                    company_name, ticker, industry, sector, analysis, filings, metrics, intelligence,
+                )
+            st.session_state[state_key] = {"ticker": ticker, "pdf": pdf_bytes,
+                "generated": datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")}
+        except Exception:
+            st.session_state.pop(state_key, None)
+            st.error("The report could not be prepared. Please retry.")
+    prepared = st.session_state.get(state_key) or {}
+    if prepared.get("ticker") == ticker and prepared.get("pdf"):
+        st.caption(f"Report snapshot prepared {prepared['generated']}. Prepare again to capture refreshed data.")
+        st.download_button(
+            "Download EquityLens Intelligence Report (PDF)",
+            data=prepared["pdf"],
+            file_name="EquityLens_%s_intelligence.pdf" % "".join(c for c in ticker if c.isalnum()),
+            mime="application/pdf",
+            key="research_pdf_%s" % ticker,
+            use_container_width=True,
+        )
     st.caption(
         "This summary exports currently available information, not every underlying "
         "financial statement. Use the full Company Research tabs for complete detail."
