@@ -1176,86 +1176,58 @@ def get_fed_monetary_updates(limit=6):
     return rows
 
 
-@st.cache_data(ttl=900)
+@st.cache_data(ttl=300)
 def get_bloomberg_market_news(limit=10):
-    """Return Bloomberg market headlines and outbound links only."""
-    # Owner-confirmed permission; retain headline-only attribution and links.
+    """Merge dated Bloomberg RSS headlines, newest first, with source links."""
+    from email.utils import parsedate_to_datetime
+    from urllib.parse import urlsplit, urlunsplit
     feed_candidates = [
         "https://feeds.bloomberg.com/markets/news.rss",
         "https://feeds.bloomberg.com/economics/news.rss",
     ]
-    stories = []
-    seen = set()
-
-    for feed_url in feed_candidates:
+    stories = {}
+    def fetch(feed_url):
         try:
-            response = requests.get(
-                feed_url,
-                headers=PUBLIC_DATA_HEADERS,
-                timeout=20,
-            )
-            if not response.ok:
-                continue
-            root = ET.fromstring(response.content)
-            for item in root.findall(".//item"):
-                title = (item.findtext("title") or "").strip()
-                link = (item.findtext("link") or "").strip()
-                published = (item.findtext("pubDate") or "").strip()
-                if not title or not link or title in seen:
-                    continue
-                seen.add(title)
-                stories.append({
-                    "Published": published,
-                    "Headline": title,
-                    "Bloomberg": link,
-                })
-                if len(stories) >= limit:
-                    return stories
+            response = requests.get(feed_url, headers=PUBLIC_DATA_HEADERS, timeout=12)
+            response.raise_for_status()
+            return ET.fromstring(response.content).findall(".//item")
         except Exception:
-            continue
-
-    # Fallback: capture headline links from Bloomberg Markets without
-    # reproducing article text.
-    try:
-        response = requests.get(
-            "https://www.bloomberg.com/markets",
-            headers={
-                **PUBLIC_DATA_HEADERS,
-                "User-Agent": (
-                    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
-                    "AppleWebKit/537.36 Safari/537.36"
-                ),
-            },
-            timeout=25,
-        )
-        response.raise_for_status()
-        soup = BeautifulSoup(response.text, "html.parser")
-        for anchor in soup.find_all("a", href=True):
-            title = " ".join(anchor.stripped_strings).strip()
-            href = urljoin(
-                "https://www.bloomberg.com",
-                anchor.get("href", ""),
-            )
-            if (
-                len(title) < 20
-                or len(title) > 180
-                or "bloomberg.com" not in href
-                or "/news/" not in href
-                or title in seen
-            ):
+            return []
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        batches = list(pool.map(fetch, feed_candidates))
+    now = datetime.now(timezone.utc)
+    for batch in batches:
+        for item in batch:
+            title = (item.findtext("title") or "").strip()
+            link = (item.findtext("link") or "").strip()
+            published = (item.findtext("pubDate") or "").strip()
+            try:
+                parsed = parsedate_to_datetime(published)
+                if parsed.tzinfo is None:
+                    continue
+                parsed = parsed.astimezone(timezone.utc)
+                parts = urlsplit(link)
+                host = parts.hostname or ""
+                if not title or parts.scheme != "https" or not (host == "bloomberg.com" or host.endswith(".bloomberg.com")) or parsed > now:
+                    continue
+                key = urlunsplit((parts.scheme, parts.netloc, parts.path.rstrip("/"), "", ""))
+                existing = stories.get(key)
+                if existing is None or parsed > existing["_published"]:
+                    stories[key] = {"Published": parsed.isoformat(), "Headline": title,
+                                    "Bloomberg": link, "_published": parsed}
+            except (ValueError, TypeError, OverflowError):
                 continue
-            seen.add(title)
-            stories.append({
-                "Published": "",
-                "Headline": title,
-                "Bloomberg": href,
-            })
-            if len(stories) >= limit:
-                break
-    except Exception:
-        pass
-
-    return stories
+    ordered = sorted(stories.values(), key=lambda row: row["_published"], reverse=True)
+    result, seen = [], set()
+    for row in ordered:
+        title_key = " ".join(row["Headline"].lower().split())
+        if title_key in seen:
+            continue
+        seen.add(title_key)
+        result.append({k: v for k, v in row.items() if k != "_published"})
+        if len(result) >= limit:
+            break
+    return result
 
 
 def _market_news_topic(headline):
@@ -1285,7 +1257,7 @@ def _market_news_topic(headline):
 
 def _market_news_time(value):
     if not value:
-        return "Latest"
+        return "Publication time unavailable"
     parsed = pd.to_datetime(value, errors="coerce", utc=True)
     if pd.isna(parsed):
         return str(value)[:42]
