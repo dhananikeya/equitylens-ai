@@ -1113,7 +1113,7 @@ def render_company_research(
                     kpi_records = []
                 captured = set()
                 if kpi_records:
-                    st.markdown("**Company-reported operating metrics**")
+                    st.markdown("**Reported and calculated operating metrics**")
                     display_rows = []
                     for record in kpi_records:
                         value = safe_float(record.get("value"))
@@ -1122,7 +1122,7 @@ def render_company_research(
                         captured.add(record["metric"])
                         unit = record["unit"]
                         formatted = f"{value:,.0f}" if unit == "vehicles" else f"{value:,.3f}".rstrip("0").rstrip(".")
-                        display_rows.append({"Metric": record["metric"], "Value": formatted, "Unit": unit, "Period": record["period"], "Period end": record["period_end"], "Published": record["published"], "Source": record["source_url"]})
+                        display_rows.append({"Metric": record["metric"], "Value": formatted, "Unit": unit, "Period": record["period"], "Period end": record["period_end"], "Published": record["published"], "Basis": record.get("basis", "Not specified"), "Calculation": record.get("formula", ""), "Source": record["source_url"]})
                     if display_rows:
                         st.dataframe(pd.DataFrame(display_rows), hide_index=True, use_container_width=True, column_config={"Source": st.column_config.LinkColumn(display_text="Original disclosure")})
                         st.caption("Curated historical disclosures, not a live feed. Check the reporting date and original release; metrics may have different company-specific definitions.")
