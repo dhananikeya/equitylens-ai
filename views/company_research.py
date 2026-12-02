@@ -735,6 +735,56 @@ def render_company_research(
         st.caption("Selected historical guidance records, not a comprehensive management scorecard. Outcomes are evaluated against the original published range.")
     else:
         st.caption("Verified guidance history is not yet available for this company. Coverage is being expanded from original earnings releases.")
+    with st.expander("Company Evolution Timeline · Material disclosures", expanded=False):
+        st.caption("A dated index of corporate disclosures, not a verified narrative of business outcomes. Events are classified from SEC filing forms and disclosed item numbers.")
+        event_labels = {
+            "1.01": "Material agreement", "1.02": "Termination of material agreement",
+            "1.03": "Bankruptcy or receivership", "2.01": "Acquisition or disposition completion",
+            "2.02": "Results of operations and financial condition", "2.03": "Direct financial obligation",
+            "2.05": "Exit or disposal costs", "2.06": "Material impairment",
+            "4.01": "Change in certifying accountant", "4.02": "Non-reliance on financial statements",
+            "5.02": "Director or officer changes / compensation",
+            "5.03": "Charter or bylaws amendment", "7.01": "Regulation FD disclosure",
+            "8.01": "Other disclosed event",
+        }
+        events = []
+        seen_events = set()
+        for filing in selected_filings:
+            form = str(filing.get("form", "")).upper()
+            filed = str(filing.get("filing_date") or "")
+            url = filing.get("url")
+            if not filed or not url or (filed, url) in seen_events:
+                continue
+            if form in {"10-K", "10-K/A", "20-F", "20-F/A", "40-F", "40-F/A"}:
+                category, description = "Financial reporting", "Annual report" + (" (amended)" if form.endswith("/A") else "")
+            elif form in {"10-Q", "10-Q/A"}:
+                category, description = "Financial reporting", "Quarterly report" + (" (amended)" if form.endswith("/A") else "")
+            elif form in {"8-K", "8-K/A", "6-K", "6-K/A"}:
+                import re
+                codes = re.findall(r"\b\d\.\d{2}\b", str(filing.get("items") or ""))
+                labels = list(dict.fromkeys(event_labels[c] for c in codes if c in event_labels))
+                if not labels and codes and all(c == "9.01" for c in codes):
+                    continue
+                category, description = "Corporate disclosures", "; ".join(labels) if labels else "Current report · review original disclosure"
+            else:
+                continue
+            seen_events.add((filed, url))
+            events.append({"Filed": filed, "Category": category, "Event": description,
+                           "Form": form, "Reporting period": filing.get("report_date") or "", "Source": url})
+        events.sort(key=lambda row: row["Filed"], reverse=True)
+        if events:
+            category_filter = st.radio("Timeline filter", ["All disclosures", "Financial reporting", "Corporate disclosures"], horizontal=True, key=f"timeline_filter_{selected_ticker}")
+            filtered = [row for row in events if category_filter == "All disclosures" or row["Category"] == category_filter]
+            st.caption(f"{len(filtered)} matching disclosures in the currently loaded SEC filing history.")
+            for event in filtered[:8]:
+                st.markdown(f"**{event['Filed']} · {event['Event']}**")
+                st.caption(f"{event['Form']} · {event['Category']}")
+                st.link_button("Read SEC disclosure", event["Source"], key=f"timeline_link_{selected_ticker}_{event['Source']}")
+            with st.expander("Full available disclosure index"):
+                st.dataframe(pd.DataFrame(filtered), hide_index=True, use_container_width=True,
+                    column_config={"Source": st.column_config.LinkColumn(display_text="Open SEC filing")})
+        else:
+            st.caption("No qualifying dated disclosures are available in the current SEC filing history.")
     section("Business outlook", "What is management focused on?")
     outlook = selected_analysis.get("management_strategy") or selected_analysis.get("growth_strategy")
     if outlook:
