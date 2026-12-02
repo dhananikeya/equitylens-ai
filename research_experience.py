@@ -389,10 +389,11 @@ def render_company_evidence(st, ticker, analysis, filings, growth_label, period_
 
 
 def build_research_pdf(company_name, ticker, industry, sector, analysis,
-                       filings, metric_labels):
+                       filings, metric_labels, intelligence=None):
     """Produce a concise, source-linked educational brief from known data."""
     analysis = analysis or {}
     metrics = metric_labels or {}
+    intelligence = intelligence or {}
     buffer = io.BytesIO()
     doc = SimpleDocTemplate(
         buffer, pagesize=letter, leftMargin=44, rightMargin=44,
@@ -418,7 +419,7 @@ def build_research_pdf(company_name, ticker, industry, sector, analysis,
         story.append(Paragraph("<b>%s:</b> %s" % (safe(label), safe(value)), styles[style]))
 
     story = [
-        Paragraph("EQUITYLENS | COMPANY RESEARCH", styles["ELSmall"]),
+        Paragraph("EQUITYLENS AI | INTELLIGENCE REPORT", styles["ELSmall"]),
         Paragraph(safe(company_name), styles["Title"]),
         Paragraph(safe("%s · %s · %s" % (ticker, sector or "Sector unavailable",
                                       industry or "Industry unavailable")), styles["ELSmall"]),
@@ -432,6 +433,26 @@ def build_research_pdf(company_name, ticker, industry, sector, analysis,
     story.append(Paragraph("Financial snapshot", styles["ELHeading"]))
     for label, value in metrics.items():
         add(label, value)
+    story.append(Paragraph("Financial health and capital allocation", styles["ELHeading"]))
+    for label, value in intelligence.get("financial_health", {}).items():
+        add(label, value)
+    if not intelligence.get("financial_health"):
+        story.append(Paragraph("Additional financial health metrics are unavailable.", styles["ELBody"]))
+    story.append(Paragraph("Management accountability", styles["ELHeading"]))
+    guidance = intelligence.get("guidance", [])
+    if guidance:
+        for row in guidance:
+            add(row.get("period", "Reporting period"), row.get("summary", "Outcome unavailable"))
+            for label, url in (("Original guidance", row.get("guidance_url")), ("Reported outcome", row.get("result_url"))):
+                parsed = urlparse(str(url or ""))
+                if parsed.scheme == "https" and parsed.hostname in {"www.sec.gov", "sec.gov", "investor.nvidia.com", "investors.palantir.com"}:
+                    story.append(Paragraph('<link href="%s" color="#126876">%s</link>' % (safe(url), safe(label)), styles["ELSmall"]))
+        story.append(Paragraph("Selected historical forecasts only; not a comprehensive management rating. Guidance is not a guarantee.", styles["ELSmall"]))
+    else:
+        story.append(Paragraph("Historical guidance coverage is unavailable for this company.", styles["ELBody"]))
+    story.append(Paragraph("Recent corporate disclosures", styles["ELHeading"]))
+    for filing in _filer_timeline(filings, 4):
+        add(_clean(filing.get("filing_date")), "%s — %s" % (_clean(filing.get("form")), _clean(filing.get("description"), "Review original disclosure")))
     story.append(Paragraph("Growth questions / bull lens", styles["ELHeading"]))
     story.append(Paragraph(
         "Investigate whether reported revenue trends and the business model are durable. "
@@ -472,7 +493,7 @@ def build_research_pdf(company_name, ticker, industry, sector, analysis,
 
 
 def render_report_download(st, company_name, ticker, industry, sector,
-                           analysis, filings, metrics):
+                           analysis, filings, metrics, intelligence=None):
     st.markdown(
         '<div class="el-readable-section"><h3>Keep researching</h3>'
         '<p>Export a brief with the available disclosures, analysis and original SEC links. '
@@ -480,12 +501,12 @@ def render_report_download(st, company_name, ticker, industry, sector,
         unsafe_allow_html=True,
     )
     pdf_bytes = build_research_pdf(
-        company_name, ticker, industry, sector, analysis, filings, metrics,
+        company_name, ticker, industry, sector, analysis, filings, metrics, intelligence,
     )
     st.download_button(
-        "Download free research brief (PDF)",
+        "Download EquityLens Intelligence Report (PDF)",
         data=pdf_bytes,
-        file_name="EquityLens_%s_research.pdf" % "".join(c for c in ticker if c.isalnum()),
+        file_name="EquityLens_%s_intelligence.pdf" % "".join(c for c in ticker if c.isalnum()),
         mime="application/pdf",
         key="research_pdf_%s" % ticker,
         use_container_width=True,
