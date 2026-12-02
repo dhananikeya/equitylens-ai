@@ -1178,10 +1178,8 @@ def get_fed_monetary_updates(limit=6):
 
 @st.cache_data(ttl=900)
 def get_bloomberg_market_news(limit=10):
-    # Public republication permission has not been established.
-    return []
-
     """Return Bloomberg market headlines and outbound links only."""
+    # Owner-confirmed permission; retain headline-only attribution and links.
     feed_candidates = [
         "https://feeds.bloomberg.com/markets/news.rss",
         "https://feeds.bloomberg.com/economics/news.rss",
