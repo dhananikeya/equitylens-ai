@@ -1640,6 +1640,28 @@ def render_company_research(
                     "Data source": revenue_source_label,
                     "Most recent filing": f"{filing_form} · {filing_date}",
                 },
+                intelligence={
+                    "financial_health": {
+                        "Balance sheet reporting date": brief_balance.get("balance_sheet_as_of") or "Unavailable",
+                        "Balance sheet source": "Structured company dataset" if has_balance else "Yahoo Finance supplemental data",
+                        "Cash and investments (reported units)": summary_amount(brief_balance.get("cash_and_investments")),
+                        "Total debt (reported units)": summary_amount(brief_balance.get("total_debt")),
+                        "Total assets (reported units)": summary_amount(assets),
+                        "Annual cash flow period": annual_cash.get("period_end") or "Unavailable",
+                        "Annual operating cash flow (reported units)": summary_amount(annual_cash.get("operating_cash_flow")),
+                        "Annual capital expenditure (reported units)": summary_amount(annual_cash.get("capital_expenditure")),
+                        "Annual free cash flow (reported units)": summary_amount(annual_cash.get("free_cash_flow")),
+                        "Cash flow source": "Yahoo Finance annual statements",
+                        "Currency note": "Verify reporting currency in original statements; amounts may use different reporting periods.",
+                    },
+                    "guidance": [
+                        {"period": row.get("Period"),
+                         "summary": f"{row.get('Metric')} | Original range {row.get('Guidance')} {row.get('Unit')} | Actual {row.get('Actual') if row.get('Actual') is not None else 'Unavailable'} | {row.get('Outcome')}",
+                         "guidance_url": row.get("Original guidance"),
+                         "result_url": row.get("Reported result")}
+                        for row in guidance_rows
+                    ],
+                },
             )
 
     if company_section == "Business & Risks":
