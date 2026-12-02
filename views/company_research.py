@@ -1106,8 +1106,28 @@ def render_company_research(
             profile = PROFILES.get(selected_ticker)
             if profile:
                 st.markdown(f"**{profile[0]}**")
-                st.caption("Company-specific research priorities. Specialized KPIs below are a disclosure checklist, not populated estimates.")
-                st.dataframe(pd.DataFrame([{"Metric": name, "Why it matters": reason, "Required evidence": evidence, "Status": "Specialized value not yet captured"} for name, reason, evidence in profile[1]]), hide_index=True, use_container_width=True)
+                from pathlib import Path
+                try:
+                    kpi_records = json.loads((Path(__file__).resolve().parents[1] / "data" / "industry_kpis.json").read_text(encoding="utf-8")).get(selected_ticker, [])
+                except (OSError, ValueError, TypeError):
+                    kpi_records = []
+                captured = set()
+                if kpi_records:
+                    st.markdown("**Company-reported operating metrics**")
+                    display_rows = []
+                    for record in kpi_records:
+                        value = safe_float(record.get("value"))
+                        if value is None or not record.get("source_url") or not record.get("period_end"):
+                            continue
+                        captured.add(record["metric"])
+                        unit = record["unit"]
+                        formatted = f"{value:,.0f}" if unit == "vehicles" else f"{value:,.3f}".rstrip("0").rstrip(".")
+                        display_rows.append({"Metric": record["metric"], "Value": formatted, "Unit": unit, "Period": record["period"], "Period end": record["period_end"], "Published": record["published"], "Source": record["source_url"]})
+                    if display_rows:
+                        st.dataframe(pd.DataFrame(display_rows), hide_index=True, use_container_width=True, column_config={"Source": st.column_config.LinkColumn(display_text="Original disclosure")})
+                        st.caption("Curated historical disclosures, not a live feed. Check the reporting date and original release; metrics may have different company-specific definitions.")
+                st.markdown("**Research checklist**")
+                st.dataframe(pd.DataFrame([{"Metric": name, "Why it matters": reason, "Required evidence": evidence, "Status": "Dated disclosure captured" if name in captured else "Specialized value not yet captured"} for name, reason, evidence in profile[1]]), hide_index=True, use_container_width=True)
             else:
                 st.caption("A company-specific KPI profile is not yet available. Consolidated financial metrics remain available below.")
             cash_records = selected_financial_fallback.get("cashflow_history") or []
