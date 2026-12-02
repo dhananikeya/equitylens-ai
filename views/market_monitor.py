@@ -636,41 +636,37 @@ def render_market_monitor(
             + ". Individual proxy cards show the trading session represented."
         )
 
-        section("News", "Linked Market Headlines")
-        try:
-            bloomberg_news = (
-                get_bloomberg_market_news()
-            )
-        except Exception:
-            bloomberg_news = []
-
-        if bloomberg_news:
-            news_context = {
-                symbol: safe_float(
-                    overview_quotes.get(
-                        symbol,
-                        {},
-                    ).get("percent_change")
+        @st.fragment(run_every="5m")
+        def render_bloomberg_news():
+            section("News", "Linked Market Headlines")
+            if st.button("Refresh news", key="refresh_bloomberg_news"):
+                get_bloomberg_market_news.clear()
+            try:
+                bloomberg_news = get_bloomberg_market_news()
+            except Exception:
+                bloomberg_news = []
+            if bloomberg_news:
+                st.session_state["last_bloomberg_news"] = bloomberg_news
+            else:
+                bloomberg_news = st.session_state.get("last_bloomberg_news", [])
+                if bloomberg_news:
+                    st.caption("Showing previously retrieved headlines while Bloomberg is temporarily unavailable.")
+            if bloomberg_news:
+                news_context = {
+                    symbol: safe_float(overview_quotes.get(symbol, {}).get("percent_change"))
+                    for symbol in proxy_labels
+                }
+                render_market_news_cards(bloomberg_news, market_context=news_context)
+                st.caption(
+                    "Bloomberg headlines ordered by publication time, newest first. "
+                    "Refreshes every five minutes while this page is open. "
+                    "EquityLens does not copy article text or infer that a headline caused a market move."
                 )
-                for symbol in proxy_labels
-            }
-            render_market_news_cards(
-                bloomberg_news,
-                market_context=news_context,
-            )
-            st.caption(
-                "Bloomberg supplies the linked headlines. EquityLens does not copy article text "
-                "or infer that a headline caused a market move."
-            )
-        else:
-            st.info(
-                "Automated news headlines are paused pending content licensing review."
-            )
-            st.link_button(
-                "Open Bloomberg Markets",
-                "https://www.bloomberg.com/markets",
-                use_container_width=True,
-            )
+            else:
+                st.info("Bloomberg headlines are temporarily unavailable. Open Bloomberg Markets for the latest news.")
+                st.link_button("Open Bloomberg Markets", "https://www.bloomberg.com/markets", use_container_width=True)
+
+        render_bloomberg_news()
 
     if market_view == "Stocks":
         section("Stocks", "Industry Market Board & Movement")
