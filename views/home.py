@@ -48,14 +48,35 @@ def render_home(
         """
         <div class="el-reference-home">
         <div class="el-ref-intro">
-        <h1 class="el-ref-title">Understand companies.<span>Start with the evidence.</span></h1>
-        <p class="el-ref-copy">Explore public-company financials, SEC filings, industry comparisons and market context in one independent research workspace.</p>
+        <h1 class="el-ref-title">Beyond the stock price.<span>Understand the business behind it.</span></h1>
+        <p class="el-ref-copy">Understand what companies promise, what they deliver and what changes over time. Start with a concise investor brief, then explore financial performance, business risks and original corporate disclosures.</p>
         <p class="el-ref-access">Free to explore · No account required · No subscription</p>
         <p class="el-ref-credit">Independently created by Keya Dhanani</p>
         </div>
-        <h2 class="el-ref-heading">Choose your research workspace</h2>
+        </div>
+        """,
+        unsafe_allow_html=True,
+    )
+
+    st.markdown("#### Find a company")
+    choices = {}
+    for _, row in company_universe.iterrows():
+        ticker = str(row.get("Ticker", "")).strip().upper()
+        name = str(row.get("Company", "")).strip()
+        if ticker and ticker.lower() != "nan":
+            choices[f"{ticker} · {name}"] = ticker
+    if choices:
+        selected = st.selectbox("Search by name or ticker", sorted(choices), index=None, placeholder="e.g. AAPL, NVIDIA or American Express", key="home_investor_search")
+        if selected:
+            st.button("Open investor brief", type="primary", key="home_open_investor_brief", on_click=open_company_research, args=(choices[selected],), use_container_width=True)
+    st.caption("Independent educational research, not investment advice. Management accountability and filing-change coverage are being developed; availability varies by company.")
+
+    st.markdown(
+        """
+        <div class="el-reference-home">
+        <h2 class="el-ref-heading">Explore research tools</h2>
         <div class="el-ref-grid">
-        <a class="el-ref-card" href="?section=Company%20Research" target="_self"><svg class="el-ref-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="el-ref-label">Research a company</span><span class="el-ref-description">Financials, business models and risks</span></a>
+        <a class="el-ref-card" href="?section=Company%20Research" target="_self"><svg class="el-ref-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg><span class="el-ref-label">Research a company</span><span class="el-ref-description">Investor brief, financial growth, business strategy and source evidence</span></a>
         <a class="el-ref-card" href="?section=Industry%20Comparison" target="_self"><svg class="el-ref-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3v18h18M7 7h9M7 12h14M7 17h10"/></svg><span class="el-ref-label">Compare companies</span><span class="el-ref-description">Growth, margins and peer research</span></a>
         <a class="el-ref-card" href="?section=Market%20Monitor" target="_self"><svg class="el-ref-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 12 6-6 5 5 9-9M4 21v-4M9 21v-8M14 21v-5M19 21V10"/></svg><span class="el-ref-label">Explore markets</span><span class="el-ref-description">Market movements and economic data</span></a>
         <a class="el-ref-card" href="?section=Filings" target="_self"><svg class="el-ref-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h8l5 5v13H9M15 3v5h5M7 3v7"/><circle cx="6.5" cy="14.5" r="3.5"/><path d="m9 17 3 3"/></svg><span class="el-ref-label">Track SEC filings</span><span class="el-ref-description">Original corporate disclosures</span></a>
