@@ -2,13 +2,146 @@
   "TSLA": [
     {
       "metric": "Vehicle deliveries",
+      "value": 497099,
+      "unit": "vehicles",
+      "period": "Q3 2025",
+      "period_end": "2025-09-30",
+      "published": "2025-10-02",
+      "source_url": "https://ir.tesla.com/press-release/tesla-third-quarter-2025-production-deliveries-deployments",
+      "basis": "Reported",
+      "series_id": "quarterly_vehicle_deliveries"
+    },
+    {
+      "metric": "Vehicle production",
+      "value": 447450,
+      "unit": "vehicles",
+      "period": "Q3 2025",
+      "period_end": "2025-09-30",
+      "published": "2025-10-02",
+      "source_url": "https://ir.tesla.com/press-release/tesla-third-quarter-2025-production-deliveries-deployments",
+      "basis": "Reported",
+      "series_id": "quarterly_vehicle_production"
+    },
+    {
+      "metric": "Energy storage deployments",
+      "value": 12.5,
+      "unit": "GWh",
+      "period": "Q3 2025",
+      "period_end": "2025-09-30",
+      "published": "2025-10-02",
+      "source_url": "https://ir.tesla.com/press-release/tesla-third-quarter-2025-production-deliveries-deployments",
+      "basis": "Reported",
+      "series_id": "quarterly_storage_deployed"
+    },
+    {
+      "metric": "Vehicle deliveries",
+      "value": 418227,
+      "unit": "vehicles",
+      "period": "Q4 2025",
+      "period_end": "2025-12-31",
+      "published": "2026-01-02",
+      "source_url": "https://ir.tesla.com/press-release/tesla-fourth-quarter-2025-production-deliveries-deployments",
+      "basis": "Reported",
+      "series_id": "quarterly_vehicle_deliveries"
+    },
+    {
+      "metric": "Vehicle production",
+      "value": 434358,
+      "unit": "vehicles",
+      "period": "Q4 2025",
+      "period_end": "2025-12-31",
+      "published": "2026-01-02",
+      "source_url": "https://ir.tesla.com/press-release/tesla-fourth-quarter-2025-production-deliveries-deployments",
+      "basis": "Reported",
+      "series_id": "quarterly_vehicle_production"
+    },
+    {
+      "metric": "Energy storage deployments",
+      "value": 14.2,
+      "unit": "GWh",
+      "period": "Q4 2025",
+      "period_end": "2025-12-31",
+      "published": "2026-01-02",
+      "source_url": "https://ir.tesla.com/press-release/tesla-fourth-quarter-2025-production-deliveries-deployments",
+      "basis": "Reported",
+      "series_id": "quarterly_storage_deployed"
+    },
+    {
+      "metric": "Vehicle deliveries",
+      "value": 358023,
+      "unit": "vehicles",
+      "period": "Q1 2026",
+      "period_end": "2026-03-31",
+      "published": "2026-04-02",
+      "source_url": "https://ir.tesla.com/press-release/tesla-first-quarter-2026-production-deliveries-and-deployments",
+      "basis": "Reported",
+      "series_id": "quarterly_vehicle_deliveries"
+    },
+    {
+      "metric": "Vehicle production",
+      "value": 408386,
+      "unit": "vehicles",
+      "period": "Q1 2026",
+      "period_end": "2026-03-31",
+      "published": "2026-04-02",
+      "source_url": "https://ir.tesla.com/press-release/tesla-first-quarter-2026-production-deliveries-and-deployments",
+      "basis": "Reported",
+      "series_id": "quarterly_vehicle_production"
+    },
+    {
+      "metric": "Energy storage deployments",
+      "value": 8.8,
+      "unit": "GWh",
+      "period": "Q1 2026",
+      "period_end": "2026-03-31",
+      "published": "2026-04-02",
+      "source_url": "https://ir.tesla.com/press-release/tesla-first-quarter-2026-production-deliveries-and-deployments",
+      "basis": "Reported",
+      "series_id": "quarterly_storage_deployed"
+    },
+    {
+      "metric": "Vehicle deliveries",
+      "value": 480126,
+      "unit": "vehicles",
+      "period": "Q2 2026",
+      "period_end": "2026-06-30",
+      "published": "2026-07-02",
+      "source_url": "https://ir.tesla.com/press-release/tesla-second-quarter-2026-production-deliveries-and-deployments",
+      "basis": "Reported",
+      "series_id": "quarterly_vehicle_deliveries"
+    },
+    {
+      "metric": "Vehicle production",
+      "value": 451758,
+      "unit": "vehicles",
+      "period": "Q2 2026",
+      "period_end": "2026-06-30",
+      "published": "2026-07-02",
+      "source_url": "https://ir.tesla.com/press-release/tesla-second-quarter-2026-production-deliveries-and-deployments",
+      "basis": "Reported",
+      "series_id": "quarterly_vehicle_production"
+    },
+    {
+      "metric": "Energy storage deployments",
+      "value": 13.5,
+      "unit": "GWh",
+      "period": "Q2 2026",
+      "period_end": "2026-06-30",
+      "published": "2026-07-02",
+      "source_url": "https://ir.tesla.com/press-release/tesla-second-quarter-2026-production-deliveries-and-deployments",
+      "basis": "Reported",
+      "series_id": "quarterly_storage_deployed"
+    },
+    {
+      "metric": "Vehicle deliveries",
       "value": 486532,
       "unit": "vehicles",
       "period": "Q3 2026",
       "period_end": "2026-09-30",
       "published": "2026-10-02",
       "source_url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments",
-      "basis": "Reported"
+      "basis": "Reported",
+      "series_id": "quarterly_vehicle_deliveries"
     },
     {
       "metric": "Vehicle production",
@@ -18,7 +151,8 @@
       "period_end": "2026-09-30",
       "published": "2026-10-02",
       "source_url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments",
-      "basis": "Reported"
+      "basis": "Reported",
+      "series_id": "quarterly_vehicle_production"
     },
     {
       "metric": "Energy storage deployments",
@@ -28,7 +162,8 @@
       "period_end": "2026-09-30",
       "published": "2026-10-02",
       "source_url": "https://ir.tesla.com/press-release/tesla-third-quarter-2026-production-deliveries-and-deployments",
-      "basis": "Reported"
+      "basis": "Reported",
+      "series_id": "quarterly_storage_deployed"
     }
   ],
   "AMZN": [
