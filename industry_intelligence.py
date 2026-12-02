@@ -83,3 +83,43 @@ def available_metrics(ticker, income, annual_cash):
     if capex is not None and capex <= 0:
         rows.append(("Capex / operating cash flow", _ratio(-capex, operating), "Absolute signed capex / positive operating cash flow", "Annual cash flow statement"))
     return [row for row in rows if row[1] is not None]
+
+
+def historical_series(records):
+    """Only chart explicitly curated comparable series; no implicit name matching."""
+    from datetime import date
+    groups = {}
+    for row in records:
+        if not row.get("series_id") or row.get("basis") not in {"Reported", "Calculated"} or _finite(row.get("value")) is None:
+            continue
+        try:
+            date.fromisoformat(row["period_end"])
+        except (ValueError, TypeError, KeyError):
+            continue
+        if not row.get("source_url") or not row.get("unit") or not row.get("metric"):
+            continue
+        key = (row["series_id"], row["metric"], row["unit"], row["basis"])
+        groups.setdefault(key, []).append(row)
+    return {key: sorted(rows, key=lambda row: row["period_end"])
+            for key, rows in groups.items()
+            if len(rows) >= 2 and len({row["period_end"] for row in rows}) == len(rows)}
+
+
+def comparable_quarter_change(rows, year_over_year=False):
+    """Compare only consecutive quarters or approximately one year apart."""
+    from datetime import date
+    if len(rows) < 2:
+        return None
+    latest = rows[-1]
+    end = date.fromisoformat(latest["period_end"])
+    low, high = (350, 380) if year_over_year else (75, 105)
+    matches = [row for row in rows[:-1] if low <= (end-date.fromisoformat(row["period_end"])).days <= high]
+    if len(matches) != 1:
+        return None
+    previous = _finite(matches[0]["value"])
+    current = _finite(latest["value"])
+    if previous is None or current is None or previous <= 0:
+        return None
+    if latest["unit"].startswith("%"):
+        return (current-previous, "percentage points")
+    return ((current-previous)/previous*100, "%")
