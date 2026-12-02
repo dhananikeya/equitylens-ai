@@ -787,6 +787,41 @@ def render_company_research(
         else:
             st.caption("Comparable annual balance sheet history is unavailable.")
         st.caption("Use the separate filing text comparison below to investigate changes in disclosures.")
+    with st.expander("Filing intelligence · Compare annual disclosures", expanded=False):
+        st.caption("Compare wording in Risk Factors and Management Discussion across consecutive original 10-K reports. Text differences are research leads, not verified new risks or strategy changes.")
+        annual_reports = {}
+        for filing in selected_filings:
+            if filing.get("form") == "10-K" and filing.get("report_date") and filing.get("url"):
+                annual_reports.setdefault(filing["report_date"], filing)
+        report_dates = sorted(annual_reports, reverse=True)
+        if len(report_dates) >= 2:
+            newer, older = (annual_reports[d] for d in report_dates[:2])
+            st.caption(f"Reporting periods: {older['report_date']} → {newer['report_date']}")
+            cols = st.columns(2)
+            cols[0].link_button("Previous annual report", older["url"])
+            cols[1].link_button("Latest annual report", newer["url"])
+            if st.button("Compare disclosure wording", key=f"compare_disclosures_{selected_ticker}"):
+                from sec_data import get_annual_disclosure_sections, compare_disclosure_sections
+                try:
+                    with st.spinner("Retrieving and comparing original SEC reports…"):
+                        old_sections = get_annual_disclosure_sections(older["url"])
+                        new_sections = get_annual_disclosure_sections(newer["url"])
+                    for name in ("Risk factors", "Management discussion"):
+                        st.markdown(f"**{name}**")
+                        diff = compare_disclosure_sections(old_sections.get(name, []), new_sections.get(name, []))
+                        if diff is None:
+                            st.caption("Comparable section extraction was unsuccessful. Review the original filings.")
+                            continue
+                        st.caption(f"{diff['added_count']} unmatched newer text passages · {diff['removed_count']} unmatched older text passages")
+                        for label, passages in (("Examples in newer report", diff["added"]), ("Examples in older report", diff["removed"])):
+                            st.markdown(label)
+                            for passage in passages:
+                                st.text(passage[:1500] + ("…" if len(passage)>1500 else ""))
+                        st.caption("Formatting, dates, revised wording and section extraction can create differences. Verify the full passage and context in the original filings.")
+                except Exception:
+                    st.info("The SEC reports could not be retrieved or compared. The original source links remain available.")
+        else:
+            st.caption("Two original annual 10-K reports are not available in the loaded filing history.")
     section("Corporate accountability", "Promise vs. Performance")
     st.caption("Compare original management guidance with subsequently reported results. Guidance is a forecast, not a guarantee. Only source-verified records are shown.")
     try:
