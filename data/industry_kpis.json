@@ -148,5 +148,174 @@
       "basis": "Calculated",
       "formula": "(31,573 - 7,593) / 31,573 × 100"
     }
+  ],
+  "NVDA": [
+    {
+      "metric": "Data Center revenue",
+      "value": 107.6,
+      "unit": "USD billions",
+      "period": "Q3 FY2027",
+      "period_end": "2026-10-25",
+      "published": "2026-11-17",
+      "source_url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+      "basis": "Reported"
+    },
+    {
+      "metric": "Data Center growth",
+      "value": 110,
+      "unit": "% YoY",
+      "period": "Q3 FY2027",
+      "period_end": "2026-10-25",
+      "published": "2026-11-17",
+      "source_url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+      "basis": "Reported"
+    },
+    {
+      "metric": "Inventory",
+      "value": 39.724,
+      "unit": "USD billions",
+      "period": "Q3 FY2027",
+      "period_end": "2026-10-25",
+      "published": "2026-11-17",
+      "source_url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+      "basis": "Reported",
+      "notes": "Period-end balance"
+    },
+    {
+      "metric": "GAAP gross margin",
+      "value": 74.8,
+      "unit": "%",
+      "period": "Q3 FY2027",
+      "period_end": "2026-10-25",
+      "published": "2026-11-17",
+      "source_url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+      "basis": "Reported"
+    },
+    {
+      "metric": "Data Center share of revenue",
+      "value": 92.92,
+      "unit": "%",
+      "period": "Q3 FY2027",
+      "period_end": "2026-10-25",
+      "published": "2026-11-17",
+      "source_url": "https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/",
+      "basis": "Calculated",
+      "notes": "Approximate; rounded reported inputs",
+      "formula": "107.6 / 115.8 × 100"
+    }
+  ],
+  "MSFT": [
+    {
+      "metric": "Azure growth",
+      "value": 48,
+      "unit": "% YoY",
+      "period": "Q1 FY2027",
+      "period_end": "2026-09-30",
+      "published": "2026-10-28",
+      "source_url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast",
+      "basis": "Reported"
+    },
+    {
+      "metric": "Commercial remaining performance obligations",
+      "value": 677,
+      "unit": "USD billions",
+      "period": "Q1 FY2027",
+      "period_end": "2026-09-30",
+      "published": "2026-10-28",
+      "source_url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast",
+      "basis": "Reported",
+      "notes": "Contracted obligations, not recognized revenue"
+    },
+    {
+      "metric": "Cloud revenue",
+      "value": 63.9,
+      "unit": "USD billions",
+      "period": "Q1 FY2027",
+      "period_end": "2026-09-30",
+      "published": "2026-10-28",
+      "source_url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast",
+      "basis": "Reported"
+    },
+    {
+      "metric": "Cloud revenue growth",
+      "value": 30,
+      "unit": "% YoY",
+      "period": "Q1 FY2027",
+      "period_end": "2026-09-30",
+      "published": "2026-10-28",
+      "source_url": "https://www.microsoft.com/en-us/investor/earnings/fy-2027-q1/press-release-webcast",
+      "basis": "Reported",
+      "notes": "Reported currency basis"
+    }
+  ],
+  "AXP": [
+    {
+      "metric": "Card member spending",
+      "value": 454,
+      "unit": "USD billions",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-23",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000405/q326exhibit991.htm",
+      "basis": "Reported",
+      "notes": "Billed business"
+    },
+    {
+      "metric": "Net write-off rate",
+      "value": 1.8,
+      "unit": "%",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-23",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/4962/000000496226000405/q326exhibit991.htm",
+      "basis": "Reported",
+      "notes": "Consumer and small business card balances; principal only"
+    }
+  ],
+  "JPM": [
+    {
+      "metric": "CET1 ratio",
+      "value": 13.9,
+      "unit": "%",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-13",
+      "source_url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/6c1f8114-1be4-4174-8292-f75bbb59bc21.pdf",
+      "basis": "Reported",
+      "notes": "Standardized, estimated at earnings release; may differ from subsequent filing"
+    },
+    {
+      "metric": "Net charge-offs",
+      "value": 2.2,
+      "unit": "USD billions",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-13",
+      "source_url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/6c1f8114-1be4-4174-8292-f75bbb59bc21.pdf",
+      "basis": "Reported",
+      "notes": "Rounded firmwide amount"
+    },
+    {
+      "metric": "Average deposit growth",
+      "value": 8,
+      "unit": "% YoY",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-13",
+      "source_url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/6c1f8114-1be4-4174-8292-f75bbb59bc21.pdf",
+      "basis": "Reported",
+      "notes": "Firmwide average deposits"
+    },
+    {
+      "metric": "Card Services net charge-off rate",
+      "value": 2.91,
+      "unit": "%",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-13",
+      "source_url": "https://www.jpmorganchase.com/content/dam/jpmc/jpmorgan-chase-and-co/investor-relations/documents/quarterly-earnings/2026/3rd-quarter/6c1f8114-1be4-4174-8292-f75bbb59bc21.pdf",
+      "basis": "Reported",
+      "notes": "Consumer & Community Banking Card Services"
+    }
   ]
 }
