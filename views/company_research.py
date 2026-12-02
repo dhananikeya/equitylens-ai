@@ -1122,7 +1122,7 @@ def render_company_research(
                         captured.add(record["metric"])
                         unit = record["unit"]
                         formatted = f"{value:,.0f}" if unit == "vehicles" else f"{value:,.3f}".rstrip("0").rstrip(".")
-                        display_rows.append({"Metric": record["metric"], "Value": formatted, "Unit": unit, "Period": record["period"], "Period end": record["period_end"], "Published": record["published"], "Basis": record.get("basis", "Not specified"), "Calculation": record.get("formula", ""), "Source": record["source_url"]})
+                        display_rows.append({"Metric": record["metric"], "Value": formatted, "Unit": unit, "Period": record["period"], "Period end": record["period_end"], "Published": record["published"], "Basis": record.get("basis", "Not specified"), "Calculation": record.get("formula", ""), "Definition / notes": record.get("notes", ""), "Source": record["source_url"]})
                     if display_rows:
                         st.dataframe(pd.DataFrame(display_rows), hide_index=True, use_container_width=True, column_config={"Source": st.column_config.LinkColumn(display_text="Original disclosure")})
                         st.caption("Curated historical disclosures, not a live feed. Check the reporting date and original release; metrics may have different company-specific definitions.")
