@@ -1938,7 +1938,7 @@ for _, _row in company_universe.iterrows():
     company_s1[_key] = _s1_by_ticker.get(_ticker, {})
     _company_key_by_ticker[_ticker] = _key
 
-public_market_data_enabled = False  # Pending public-display permission
+public_market_data_enabled = True  # Owner-confirmed Yahoo display permission
 
 public_finviz_data_enabled = False  # Pending explicit public-display permission
 
