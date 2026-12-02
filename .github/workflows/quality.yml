@@ -1,0 +1,16 @@
+name: EquityLens quality checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Compile Python source
+        run: python -m compileall -q app.py views financial_utils.py industry_intelligence.py market_data.py sec_data.py tests
+      - name: Run financial regression tests
+        run: python -m unittest discover -s tests -v
