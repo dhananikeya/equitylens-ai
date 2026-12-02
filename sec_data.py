@@ -180,3 +180,66 @@ def latest_filing_by_forms(filings, forms):
         if filing.get("form") in wanted_forms:
             return filing
     return {}
+
+
+@st.cache_data(ttl=86400, max_entries=40)
+def get_annual_disclosure_sections(url):
+    """Conservative heading-based extraction from original SEC annual HTML."""
+    import re
+    from urllib.parse import urlsplit
+    from bs4 import BeautifulSoup
+    parts = urlsplit(str(url))
+    if parts.scheme != "https" or parts.hostname != "www.sec.gov" or not parts.path.startswith("/Archives/edgar/data/"):
+        raise ValueError("Expected an original SEC archive filing URL.")
+    response = requests.get(url, headers={**SEC_REQUEST_HEADERS, "Accept": "text/html"}, timeout=20, allow_redirects=False)
+    response.raise_for_status()
+    if response.status_code != 200 or len(response.content) > 30_000_000:
+        raise ValueError("Filing unavailable or too large for this comparison.")
+    soup = BeautifulSoup(response.content, "html.parser")
+    for tag in soup.find_all(["script", "style", "table", "ix:hidden", "ix:header"]):
+        tag.decompose()
+    lines = [" ".join(line.split()) for line in soup.get_text("\n").splitlines() if line.strip()]
+    headings = []
+    for i, line in enumerate(lines):
+        if len(line) > 180:
+            continue
+        candidate = line
+        if i+1 < len(lines) and len(line) < 25:
+            candidate += " " + lines[i+1]
+        match = re.match(r"^item\s+(1a|1b|1c|1|2|3|4|5|6|7a|7|8)\s*[.\-–:]?\s*(.*)", candidate, re.I)
+        if match:
+            headings.append((i, match.group(1).lower(), match.group(2).lower()))
+    output = {}
+    for name, item, title in [
+        ("Risk factors", "1a", "risk factors"),
+        ("Management discussion", "7", "management"),
+    ]:
+        candidates = []
+        for n, (start, code, heading) in enumerate(headings):
+            if code != item or title not in heading:
+                continue
+            end = headings[n+1][0] if n+1 < len(headings) else start
+            body = lines[start+1:end]
+            if sum(len(x) for x in body) >= 1000 and sum(len(x) for x in body) <= 500_000:
+                candidates.append(body)
+        if candidates:
+            output[name] = max(candidates, key=lambda body: sum(len(x) for x in body))
+    return output
+
+
+def compare_disclosure_sections(previous, current, max_examples=5):
+    """Exact normalized paragraph comparison, not semantic risk classification."""
+    def paragraphs(lines):
+        result = {}
+        for line in lines:
+            normalized = " ".join(line.lower().split())
+            if len(normalized) >= 120:
+                result.setdefault(normalized, line)
+        return result
+    old, new = paragraphs(previous), paragraphs(current)
+    if not old or not new:
+        return None
+    added = [new[k] for k in new if k not in old]
+    removed = [old[k] for k in old if k not in new]
+    return {"added_count": len(added), "removed_count": len(removed),
+            "added": added[:max_examples], "removed": removed[:max_examples]}
