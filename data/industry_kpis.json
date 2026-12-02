@@ -317,5 +317,135 @@
       "basis": "Reported",
       "notes": "Consumer & Community Banking Card Services"
     }
+  ],
+  "META": [
+    {
+      "metric": "Ad impressions growth",
+      "value": 10,
+      "unit": "% YoY",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-21",
+      "source_url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+      "basis": "Reported",
+      "notes": "Family of Apps"
+    },
+    {
+      "metric": "Average price per ad growth",
+      "value": 14,
+      "unit": "% YoY",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-21",
+      "source_url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+      "basis": "Reported"
+    },
+    {
+      "metric": "Advertising revenue",
+      "value": 63.061,
+      "unit": "USD billions",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-21",
+      "source_url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+      "basis": "Reported"
+    },
+    {
+      "metric": "Reality Labs operating loss",
+      "value": -4.129,
+      "unit": "USD billions",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-21",
+      "source_url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+      "basis": "Reported",
+      "notes": "Signed operating loss"
+    },
+    {
+      "metric": "Family daily active people",
+      "value": 3.64,
+      "unit": "billions of people",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-21",
+      "source_url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+      "basis": "Reported",
+      "notes": "September average"
+    },
+    {
+      "metric": "Capital expenditures",
+      "value": 34.91,
+      "unit": "USD billions",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-10-21",
+      "source_url": "https://investor.atmeta.com/investor-news/press-release-details/2026/Meta-Reports-Third-Quarter-2026-Results/default.aspx",
+      "basis": "Reported",
+      "notes": "Includes principal payments on finance leases"
+    }
+  ],
+  "PLTR": [
+    {
+      "metric": "US commercial revenue",
+      "value": 984,
+      "unit": "USD millions",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-11-02",
+      "source_url": "https://investors.palantir.com/files/Palantir%20-%20Q3%202026%20Business%20Update.pdf",
+      "basis": "Reported"
+    },
+    {
+      "metric": "US government revenue",
+      "value": 953,
+      "unit": "USD millions",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-11-02",
+      "source_url": "https://investors.palantir.com/files/Palantir%20-%20Q3%202026%20Business%20Update.pdf",
+      "basis": "Reported"
+    },
+    {
+      "metric": "US commercial revenue growth",
+      "value": 148,
+      "unit": "% YoY",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-11-02",
+      "source_url": "https://investors.palantir.com/files/Palantir%20-%20Q3%202026%20Business%20Update.pdf",
+      "basis": "Reported"
+    },
+    {
+      "metric": "US government revenue growth",
+      "value": 96,
+      "unit": "% YoY",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-11-02",
+      "source_url": "https://investors.palantir.com/files/Palantir%20-%20Q3%202026%20Business%20Update.pdf",
+      "basis": "Reported"
+    },
+    {
+      "metric": "Net dollar retention",
+      "value": 165,
+      "unit": "%",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-11-02",
+      "source_url": "https://investors.palantir.com/files/Palantir%20-%20Q3%202026%20Business%20Update.pdf",
+      "basis": "Reported",
+      "notes": "Company-defined trailing twelve-month cohort revenue ratio"
+    },
+    {
+      "metric": "Total revenue",
+      "value": 2.31,
+      "unit": "USD billions",
+      "period": "Q3 2026",
+      "period_end": "2026-09-30",
+      "published": "2026-11-02",
+      "source_url": "https://investors.palantir.com/files/Palantir%20-%20Q3%202026%20Business%20Update.pdf",
+      "basis": "Reported",
+      "notes": "Rounded reported value"
+    }
   ]
 }
