@@ -652,6 +652,42 @@ def render_company_research(
             st.caption("Annual cash flow data is unavailable from the supplemental provider for this company.")
         if latest_annual and latest_annual.get("url"):
             st.link_button("Review cash flow in the annual SEC filing", latest_annual["url"], key=f"cashflow_source_{selected_ticker}")
+    with st.expander("Financial health · Balance sheet trends", expanded=False):
+        balance_history = selected_financial_fallback.get("balance_history") or []
+        if balance_history:
+            st.caption("Annual balance sheets · Yahoo Finance supplemental statements · each point represents its own reported period end.")
+            last_balance = balance_history[-1]
+            health_cols = st.columns(3)
+            health_cols[0].metric("Total assets", format_money(last_balance.get("assets")))
+            health_cols[1].metric("Total liabilities", format_money(last_balance.get("liabilities")))
+            health_cols[2].metric("Shareholders’ equity", format_money(last_balance.get("equity")))
+            health_frame = pd.DataFrame(balance_history)
+            for title, fields in [
+                ("Assets, liabilities and equity", [("assets","Assets","#16C7B2"),("liabilities","Liabilities","#C76568"),("equity","Equity","#829CB0")]),
+                ("Cash and debt", [("cash","Cash & short-term investments","#16C7B2"),("debt","Total debt","#C76568")]),
+            ]:
+                health_fig = go.Figure()
+                for field, label, color in fields:
+                    if field in health_frame and health_frame[field].notna().any():
+                        health_fig.add_trace(go.Scatter(x=health_frame["period_end"], y=health_frame[field], mode="lines+markers", name=label, line={"color":color}, connectgaps=False))
+                if health_fig.data:
+                    health_fig.update_layout(title=title, height=280, margin=dict(l=8,r=8,t=40,b=8), legend=dict(orientation="h"), xaxis_title="Fiscal period end", yaxis_title="Reported amount")
+                    st.plotly_chart(health_fig, use_container_width=True, config={"displayModeBar":False}, key=f"health_{title}_{selected_ticker}")
+            def same_period_ratio(numerator, denominator):
+                n, d = safe_float(numerator), safe_float(denominator)
+                if n is None or d is None or not pd.notna(n) or not pd.notna(d) or d <= 0:
+                    return "N/A"
+                return f"{n/d:.2f}x"
+            ratio_rows = [{"Period end": row["period_end"],
+                           "Debt / equity": same_period_ratio(row.get("debt"), row.get("equity")),
+                           "Current ratio": same_period_ratio(row.get("current_assets"), row.get("current_liabilities"))}
+                          for row in balance_history]
+            st.dataframe(pd.DataFrame(ratio_rows), hide_index=True, use_container_width=True)
+            st.caption("Ratios use same-period figures and are suppressed for missing or non-positive denominators. Current ratio and debt/equity may be less informative for banks and insurers. These are research metrics, not financial health scores.")
+        else:
+            st.caption("Historical balance sheets are unavailable for this company.")
+        if latest_annual and latest_annual.get("url"):
+            st.link_button("Verify balance sheet in the annual SEC filing", latest_annual["url"], key=f"health_source_{selected_ticker}")
     section("Business outlook", "What is management focused on?")
     outlook = selected_analysis.get("management_strategy") or selected_analysis.get("growth_strategy")
     if outlook:
