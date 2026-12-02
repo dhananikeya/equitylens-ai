@@ -513,6 +513,106 @@ def render_company_research(
         unsafe_allow_html=True,
     )
 
+    # Investor-first summary: one compact view, before navigation and diagnostics.
+    brief_income = choose_income_period(selected_data, selected_qdata, selected_financial_fallback)
+    brief_record = brief_income["record"]
+    quote_meta = selected_financial_fallback.get("market_snapshot", {})
+    currency = quote_meta.get("currency") or ""
+    def brief_number(value, decimals=2):
+        n = safe_float(value)
+        return f"{n:,.{decimals}f}" if n is not None and pd.notna(n) else "N/A"
+    def brief_range(low, high):
+        return f"{brief_number(low)} – {brief_number(high)}" if safe_float(low) is not None and safe_float(high) is not None else "N/A"
+    def brief_money(value):
+        return format_money(value) if currency == "USD" else (f"{brief_number(value, 0)} {currency}" if safe_float(value) is not None and currency else "N/A")
+    def brief_bid_ask(value, size):
+        price = brief_number(value)
+        return f"{price} × {brief_number(size, 0)}" if price != "N/A" and safe_float(size) is not None else price
+    earnings_date = pd.to_datetime(quote_meta.get("earningsTimestamp"), unit="s", utc=True, errors="coerce")
+    section("Investor Brief", "Essential market data")
+    st.caption(f"Yahoo Finance · daily quote session: {selected_quote.get('quote_session') or 'Unavailable'} · currency: {currency or 'Unavailable'} · supplemental quote fields may have different update times and may be delayed.")
+    snapshot_groups = [
+        [("Previous close", brief_number(selected_quote.get("previous_close"))),
+         ("Open", brief_number(selected_quote.get("open"))),
+         ("Bid", brief_bid_ask(quote_meta.get("bid"), quote_meta.get("bidSize"))),
+         ("Ask", brief_bid_ask(quote_meta.get("ask"), quote_meta.get("askSize")))],
+        [("Day range", brief_range(selected_quote.get("day_low"), selected_quote.get("day_high"))),
+         ("52-week range", brief_range(quote_meta.get("fiftyTwoWeekLow"), quote_meta.get("fiftyTwoWeekHigh"))),
+         ("Volume", brief_number(selected_quote.get("volume"), 0)),
+         ("Average volume", brief_number(quote_meta.get("averageVolume"), 0))],
+        [("Market cap", brief_money(quote_meta.get("marketCap"))),
+         ("Beta", brief_number(quote_meta.get("beta"))),
+         ("P/E (TTM)", brief_number(quote_meta.get("trailingPE"))),
+         ("EPS (TTM)", brief_number(quote_meta.get("trailingEps")))],
+        [("Earnings date (est.)", earnings_date.strftime("%b %d, %Y") if pd.notna(earnings_date) else "N/A"),
+         ("Annual dividend rate", brief_number(quote_meta.get("dividendRate"))),
+         ("Analyst mean target", brief_number(quote_meta.get("targetMeanPrice"))),
+         ("Last available price", brief_number(selected_price))],
+    ]
+    snapshot_html = "".join(
+        '<div class="el-brief-group">' + "".join(
+            f'<div class="el-brief-row"><span>{html.escape(label)}</span><strong>{html.escape(str(value))}</strong></div>'
+            for label, value in group
+        ) + '</div>' for group in snapshot_groups
+    )
+    st.markdown(
+        """<style>
+        .el-brief-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 24px;margin:10px 0 24px}
+        .el-brief-row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed #34434c;font-size:.88rem}
+        .el-brief-row span{color:#a9b8c7}.el-brief-row strong{text-align:right;overflow-wrap:anywhere;color:#e9f0f4}
+        @media(max-width:1000px){.el-brief-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+        @media(max-width:480px){.el-brief-grid{grid-template-columns:1fr}}
+        </style><div class="el-brief-grid">""" + snapshot_html + "</div>",
+        unsafe_allow_html=True,
+    )
+    section("Fundamentals", "Growth, profitability & financial position")
+    st.caption(f"Income statement: {brief_income['period']} · {brief_income['source']} · growth: {brief_income['growth_basis']}.")
+    brief_metrics = st.columns(4)
+    brief_metrics[0].metric("Revenue", format_money(brief_record.get("revenue")))
+    brief_metrics[1].metric("Revenue growth", pct(brief_income["growth"]))
+    brief_metrics[2].metric("Net income", format_money(brief_record.get("net_income")))
+    brief_metrics[3].metric("Operating margin", pct(calc_margin(brief_record.get("operating_income"), brief_record.get("revenue"))))
+    annual = brief_income["annual_history"]
+    if len(annual) >= 2:
+        growth_frame = pd.DataFrame(annual)
+        if {"fiscal_year", "revenue"}.issubset(growth_frame.columns):
+            growth_chart = go.Figure()
+            for key, label, color in [("revenue", "Revenue", "#16C7B2"), ("net_income", "Net income", "#829CB0")]:
+                if key in growth_frame.columns:
+                    growth_chart.add_bar(x=growth_frame["fiscal_year"].astype(str), y=growth_frame[key], name=label, marker_color=color)
+            growth_chart.update_layout(barmode="group", height=260, margin=dict(l=8,r=8,t=12,b=8), xaxis_title="Fiscal year", yaxis_title="Reported amount", legend=dict(orientation="h"), paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)")
+            st.plotly_chart(growth_chart, use_container_width=True, config={"displayModeBar": False})
+            st.caption(brief_income["annual_source"])
+    structured_balance = selected_data.get("capital_structure", {}) or {}
+    fallback_balance = selected_financial_fallback.get("capital_structure", {}) or {}
+    has_balance = any(structured_balance.get(k) is not None for k in ("cash_and_investments", "total_debt")) or selected_data.get("assets") is not None
+    brief_balance = structured_balance if has_balance else fallback_balance
+    assets = selected_data.get("assets") if has_balance else brief_balance.get("total_assets")
+    st.caption(f"Balance sheet: {brief_balance.get('balance_sheet_as_of') or 'Date unavailable'} · {'Structured company dataset' if has_balance else 'Yahoo Finance supplemental data'}.")
+    balance_metrics = st.columns(3)
+    balance_metrics[0].metric("Cash & investments", format_money(brief_balance.get("cash_and_investments")))
+    balance_metrics[1].metric("Total debt", format_money(brief_balance.get("total_debt")))
+    balance_metrics[2].metric("Total assets", format_money(assets))
+    section("Business outlook", "What is management focused on?")
+    outlook = selected_analysis.get("management_strategy") or selected_analysis.get("growth_strategy")
+    if outlook:
+        st.write(outlook)
+    else:
+        st.caption("A verified management strategy summary is not yet available. Read management discussion and outlook in the latest filings.")
+    if selected_analysis.get("primary_revenue_source"):
+        st.markdown("**Revenue drivers**")
+        st.write(selected_analysis["primary_revenue_source"])
+    risks = selected_analysis.get("key_risk_themes") or []
+    if risks:
+        st.markdown("**Key disclosed risks**")
+        for risk in risks[:3]:
+            st.write("• " + str(risk))
+    source_columns = st.columns(2)
+    for col, label, filing in zip(source_columns, ("Annual report / strategy", "Quarterly report / outlook"), (latest_annual, latest_quarter)):
+        if filing and filing.get("url"):
+            col.link_button(label, filing["url"])
+    st.caption("Research and educational context only; not an investment recommendation. Missing data is not zero.")
+
     availability_cards = [
         ("SEC filings", *sec_status),
         ("Financials", *financial_status),
