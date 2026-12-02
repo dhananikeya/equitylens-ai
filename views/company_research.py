@@ -593,6 +593,31 @@ def render_company_research(
     balance_metrics[0].metric("Cash & investments", format_money(brief_balance.get("cash_and_investments")))
     balance_metrics[1].metric("Total debt", format_money(brief_balance.get("total_debt")))
     balance_metrics[2].metric("Total assets", format_money(assets))
+    # Financial DNA: reconcile reported income-statement stages without inventing segment data.
+    with st.expander("Financial DNA · Where revenue goes", expanded=True):
+        st.caption(f"{brief_income['period']} · {brief_income['source']}. Calculated differences from the same reporting record.")
+        dna_values = [safe_float(brief_record.get(k)) for k in ("revenue", "gross_profit", "operating_income", "net_income")]
+        if all(v is not None and pd.notna(v) for v in dna_values):
+            rev, gross, operating, net = dna_values
+            dna_fig = go.Figure(go.Waterfall(
+                orientation="v",
+                measure=["absolute", "relative", "total", "relative", "total", "relative", "total"],
+                x=["Revenue", "Cost of revenue", "Gross profit", "Net operating costs", "Operating income", "Net non-operating & tax effect", "Net income"],
+                y=[rev, gross-rev, 0, operating-gross, 0, net-operating, 0],
+                connector={"line": {"color": "#829CB0"}},
+                decreasing={"marker": {"color": "#C76568"}},
+                increasing={"marker": {"color": "#16C7B2"}},
+                totals={"marker": {"color": "#547E9B"}},
+                hovertemplate="%{x}: %{y:,.2f}<extra></extra>",
+            ))
+            dna_fig.update_layout(height=340, margin=dict(l=8,r=8,t=16,b=8), showlegend=False, paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", yaxis_title="Reported amount")
+            st.plotly_chart(dna_fig, use_container_width=True, config={"displayModeBar": False})
+            st.caption("Net operating costs and non-operating/tax effects are reconciled differences, not separately reported expense categories. A negative profit remains negative. Financial institutions may use different income-statement definitions.")
+        else:
+            st.caption("A complete same-period income statement is not available for this visualization. See Financials for available reported values.")
+        if brief_income.get("source_url"):
+            st.link_button("Verify Financial DNA in the source filing", brief_income["source_url"], key=f"dna_source_{selected_ticker}")
+
     section("Business outlook", "What is management focused on?")
     outlook = selected_analysis.get("management_strategy") or selected_analysis.get("growth_strategy")
     if outlook:
