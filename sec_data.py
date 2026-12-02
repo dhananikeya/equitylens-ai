@@ -243,3 +243,104 @@ def compare_disclosure_sections(previous, current, max_examples=5):
     removed = [old[k] for k in old if k not in new]
     return {"added_count": len(added), "removed_count": len(removed),
             "added": added[:max_examples], "removed": removed[:max_examples]}
+
+
+def extract_revenue_breakdowns(document, report_date):
+    """Find single-axis, same-period revenue groups reconciled to consolidated revenue."""
+    from bs4 import BeautifulSoup
+    from datetime import date
+    from decimal import Decimal, InvalidOperation
+    import re
+
+    soup = BeautifulSoup(document, "html.parser")
+    def local(tag):
+        return (tag.name or "").split(":")[-1]
+    def first_text(tag, name):
+        node = tag.find(lambda t: local(t) == name)
+        return node.get_text(strip=True) if node else ""
+    def suffix(value):
+        return str(value or "").split(":")[-1].lower()
+    contexts, units = {}, {}
+    for tag in soup.find_all(lambda t: local(t) in {"context", "unit"}):
+        identifier = tag.get("id")
+        if not identifier:
+            continue
+        if local(tag) == "unit":
+            measures = tag.find_all(lambda t: local(t) == "measure")
+            if len(measures) == 1 and not tag.find(lambda t: local(t) == "divide"):
+                currency = measures[0].get_text(strip=True)
+                if currency.lower().startswith("iso4217:"):
+                    units[identifier] = currency.split(":")[-1].upper()
+            continue
+        start, end = first_text(tag, "startdate"), first_text(tag, "enddate")
+        try:
+            if end != report_date or not 350 <= (date.fromisoformat(end)-date.fromisoformat(start)).days <= 380:
+                continue
+        except ValueError:
+            continue
+        members = tag.find_all(lambda t: local(t) in {"explicitmember", "typedmember"})
+        if not members:
+            contexts[identifier] = (start, end, "", "")
+        elif len(members) == 1 and local(members[0]) == "explicitmember":
+            contexts[identifier] = (start, end, members[0].get("dimension", ""), members[0].get_text(strip=True))
+    concepts = {"revenuefromcontractwithcustomerexcludingassessedtax", "revenues", "salesrevenuenet", "revenuefromcontractwithcustomerincludingassessedtax"}
+    axes = {"statementbusinesssegmentsaxis": "Business segments", "productorserviceaxis": "Products and services", "geographicalaxis": "Geographic markets"}
+    totals, groups = {}, {}
+    for fact in soup.find_all(lambda t: local(t) == "nonfraction"):
+        concept = fact.get("name", "")
+        if suffix(concept) not in concepts or not concept.lower().startswith("us-gaap:"):
+            continue
+        context = contexts.get(fact.get("contextref"))
+        currency = units.get(fact.get("unitref"))
+        if not context or not currency or fact.get("xsi:nil") == "true":
+            continue
+        raw = fact.get_text(strip=True).replace(",", "").replace(" ", "").replace("\u00a0", "")
+        fmt = suffix(fact.get("format"))
+        if fmt and fmt not in {"num-dot-decimal", "numdotdecimal", "num-dot-decimal-in", "numdotdecimalin"}:
+            continue
+        if not re.fullmatch(r"\d+(?:\.\d+)?", raw) or fact.get("sign") == "-":
+            continue
+        try:
+            scale = int(fact.get("scale", "0"))
+            if not -9 <= scale <= 12:
+                continue
+            amount = Decimal(raw) * Decimal(10)**scale
+        except (InvalidOperation, ValueError):
+            continue
+        start, end, axis, member = context
+        base = (concept.lower(), currency, start, end)
+        if not axis:
+            totals.setdefault(base, set()).add(amount)
+        elif suffix(axis) in axes and member:
+            groups.setdefault((base, axis), {}).setdefault(member, set()).add(amount)
+    result = []
+    for (base, axis), members in groups.items():
+        total_values = totals.get(base, set())
+        if len(total_values) != 1 or len(members) < 2 or any(len(v) != 1 for v in members.values()):
+            continue
+        total = next(iter(total_values))
+        if total <= 0:
+            continue
+        rows = [(member, next(iter(values))) for member, values in members.items()]
+        subtotal = sum(amount for _, amount in rows)
+        if abs(subtotal-total) > total*Decimal("0.005"):
+            continue
+        result.append({"category": axes[suffix(axis)], "axis": axis, "concept": base[0],
+                       "currency": base[1], "period_start": base[2], "period_end": base[3],
+                       "total": float(total), "subtotal": float(subtotal),
+                       "members": [{"member": member, "revenue": float(amount)}
+                                   for member, amount in sorted(rows, key=lambda row: row[1], reverse=True)]})
+    return result
+
+
+@st.cache_data(ttl=86400, max_entries=40)
+def get_revenue_breakdowns(url, report_date):
+    from urllib.parse import urlsplit
+    parts = urlsplit(str(url))
+    if parts.scheme != "https" or parts.hostname != "www.sec.gov" or not parts.path.startswith("/Archives/edgar/data/"):
+        raise ValueError("Expected an original SEC filing.")
+    response = requests.get(url, headers={**SEC_REQUEST_HEADERS, "Accept": "text/html"}, timeout=20, allow_redirects=False)
+    response.raise_for_status()
+    if response.status_code != 200 or len(response.content) > 30_000_000:
+        raise ValueError("Filing unavailable or too large.")
+    return extract_revenue_breakdowns(response.content, report_date)
