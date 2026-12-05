@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-04T23:12:55+00:00",
+  "generated_at_utc": "2026-12-05T04:20:48+00:00",
   "company_count": 517,
   "synced_companies": 517,
   "companies": {
@@ -332,16 +332,16 @@
       "entity_name": "AKAMAI TECHNOLOGIES INC",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
-        "filing_date": "2026-11-19",
-        "report_date": "2026-11-18",
-        "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1086222/000184557426000020/xslF345X06/wk-form4_1795125126.xml"
+        "form": "SCHEDULE 13G/A",
+        "filing_date": "2026-12-04",
+        "report_date": "",
+        "description": "xslSCHEDULE_13G_X02/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/1086222/000142284926000217/xslSCHEDULE_13G_X02/primary_doc.xml"
       },
       "registration_count": 9,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-19T23:48:22+00:00"
+      "last_checked_utc": "2026-12-05T04:20:48+00:00"
     },
     "ALAB": {
       "ticker": "ALAB",
@@ -502,16 +502,16 @@
       "entity_name": "AMETEK INC/",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-12-03",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1037868/000192109426001286/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-12-04",
+        "report_date": "2026-12-03",
+        "description": "FORM 4",
+        "url": "https://www.sec.gov/Archives/edgar/data/1037868/000126230526000007/xslF345X06/wk-form4_1796429119.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-04T07:23:33+00:00"
+      "last_checked_utc": "2026-12-05T04:20:48+00:00"
     },
     "AMGN": {
       "ticker": "AMGN",
@@ -588,15 +588,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-12-03",
-        "report_date": "2026-12-01",
+        "filing_date": "2026-12-04",
+        "report_date": "2026-12-02",
         "description": "PRIMARY DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000314/xslF345X06/edgardoc.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000316/xslF345X06/edgardoc.xml"
       },
       "registration_count": 4,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-04T07:23:33+00:00"
+      "last_checked_utc": "2026-12-05T04:20:48+00:00"
     },
     "AON": {
       "ticker": "AON",
@@ -760,13 +760,13 @@
         "form": "4",
         "filing_date": "2026-12-04",
         "report_date": "2026-12-02",
-        "description": "OWNERSHIP DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/1176948/000110465926134821/xslF345X06/tm2631243-1_4seq1.xml"
+        "description": "FORM 4",
+        "url": "https://www.sec.gov/Archives/edgar/data/1176948/000177901426000011/xslF345X06/wk-form4_1796431735.xml"
       },
       "registration_count": 6,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-04T23:12:55+00:00"
+      "last_checked_utc": "2026-12-05T04:20:48+00:00"
     },
     "ARM": {
       "ticker": "ARM",
@@ -2033,15 +2033,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-12-02",
-        "report_date": "2026-12-01",
-        "description": "xslF345X06/form4-12022026_081204.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1535527/000120132626000031/xslF345X06/form4-12022026_081204.xml"
+        "filing_date": "2026-12-04",
+        "report_date": "2026-12-02",
+        "description": "xslF345X06/form4-12042026_081204.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/1535527/000177856426000223/xslF345X06/form4-12042026_081204.xml"
       },
       "registration_count": 3,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-03T11:36:06+00:00"
+      "last_checked_utc": "2026-12-05T04:20:48+00:00"
     },
     "CRWV": {
       "ticker": "CRWV",
@@ -3545,16 +3545,16 @@
       "entity_name": "Gen Digital Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
+        "form": "4",
         "filing_date": "2026-12-04",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/849399/000195004726011933/xsl144X01/primary_doc.xml"
+        "report_date": "2026-12-04",
+        "description": "FORM 4",
+        "url": "https://www.sec.gov/Archives/edgar/data/849399/000191103926000004/xslF345X06/wk-form4_1796435414.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-04T23:12:55+00:00"
+      "last_checked_utc": "2026-12-05T04:20:48+00:00"
     },
     "GEV": {
       "ticker": "GEV",
@@ -3750,15 +3750,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-12-02",
-        "report_date": "2026-11-30",
-        "description": "PRIMARY DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/1121788/000101410826000070/xslF345X06/primary_doc.xml"
+        "filing_date": "2026-12-04",
+        "report_date": "2026-12-04",
+        "description": "4",
+        "url": "https://www.sec.gov/Archives/edgar/data/1121788/000119312526488725/xslF345X06/ownership.xml"
       },
       "registration_count": 7,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-03T11:36:06+00:00"
+      "last_checked_utc": "2026-12-05T04:20:48+00:00"
     },
     "GS": {
       "ticker": "GS",
@@ -5485,14 +5485,14 @@
       "latest_filing": {
         "form": "4",
         "filing_date": "2026-12-04",
-        "report_date": "2026-12-03",
-        "description": "PRIMARY DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/1682852/000168285226000224/xslF345X06/form4.xml"
+        "report_date": "2026-12-04",
+        "description": "4",
+        "url": "https://www.sec.gov/Archives/edgar/data/1682852/000119312526488627/xslF345X06/ownership.xml"
       },
       "registration_count": 3,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-04T23:12:55+00:00"
+      "last_checked_utc": "2026-12-05T04:20:48+00:00"
     },
     "MRSH": {
       "ticker": "MRSH",
