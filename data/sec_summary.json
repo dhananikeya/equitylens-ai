@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-07T23:05:44+00:00",
+  "generated_at_utc": "2026-12-08T08:09:34+00:00",
   "company_count": 517,
   "synced_companies": 517,
   "companies": {
@@ -511,7 +511,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "AMGN": {
       "ticker": "AMGN",
@@ -588,15 +588,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-12-04",
-        "report_date": "2026-12-02",
+        "filing_date": "2026-12-07",
+        "report_date": "2026-12-03",
         "description": "PRIMARY DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000316/xslF345X06/edgardoc.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000324/xslF345X06/edgardoc.xml"
       },
       "registration_count": 4,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-05T04:20:48+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "AON": {
       "ticker": "AON",
@@ -664,7 +664,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "APH": {
       "ticker": "APH",
@@ -944,16 +944,16 @@
       "entity_name": "BANK OF AMERICA CORP /DE/",
       "has_filings": true,
       "latest_filing": {
-        "form": "FWP",
+        "form": "SCHEDULE 13G/A",
         "filing_date": "2026-12-07",
         "report_date": "",
-        "description": "FWP",
-        "url": "https://www.sec.gov/Archives/edgar/data/70858/000191870426038617/formfwp-bac.htm"
+        "description": "xslSCHEDULE_13G_X02/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/70858/000007085826000623/xslSCHEDULE_13G_X02/primary_doc.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "BALL": {
       "ticker": "BALL",
@@ -1021,7 +1021,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "BE": {
       "ticker": "BE",
@@ -1123,7 +1123,7 @@
       "registration_count": 9,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "BKR": {
       "ticker": "BKR",
@@ -1259,7 +1259,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "BX": {
       "ticker": "BX",
@@ -1310,7 +1310,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "CAH": {
       "ticker": "CAH",
@@ -1412,7 +1412,7 @@
       "registration_count": 13,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "CCEP": {
       "ticker": "CCEP",
@@ -1582,7 +1582,7 @@
       "registration_count": 3,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "CHTR": {
       "ticker": "CHTR",
@@ -1956,7 +1956,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "CPT": {
       "ticker": "CPT",
@@ -2052,13 +2052,13 @@
         "form": "424B2",
         "filing_date": "2026-12-07",
         "report_date": "",
-        "description": "424B2",
-        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000162828026077548/coreweave-finalprosupp.htm"
+        "description": "crwvex127exfilingfees.htm",
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000162828026077548/crwvex127exfilingfees.htm"
       },
       "registration_count": 3,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "CSCO": {
       "ticker": "CSCO",
@@ -2169,15 +2169,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-12-03",
-        "report_date": "2026-12-01",
+        "filing_date": "2026-12-07",
+        "report_date": "2026-12-03",
         "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1690820/000170054026000026/xslF345X06/wk-form4_1796338065.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1690820/000170053726000028/xslF345X06/wk-form4_1796685179.xml"
       },
       "registration_count": 5,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-04T07:23:33+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "CVS": {
       "ticker": "CVS",
@@ -2500,7 +2500,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "DOW": {
       "ticker": "DOW",
@@ -2857,7 +2857,7 @@
       "registration_count": 3,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "EQT": {
       "ticker": "EQT",
@@ -3069,16 +3069,16 @@
       "entity_name": "Extra Space Storage Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "SCHEDULE 13G/A",
-        "filing_date": "2026-12-04",
+        "form": "144",
+        "filing_date": "2026-12-07",
         "report_date": "",
-        "description": "xslSCHEDULE_13G_X02/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1289490/000119312526487854/xslSCHEDULE_13G_X02/primary_doc.xml"
+        "description": "xsl144X01/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/1289490/000196858226001232/xsl144X01/primary_doc.xml"
       },
       "registration_count": 7,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-04T16:10:34+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "F": {
       "ticker": "F",
@@ -3775,7 +3775,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "GWW": {
       "ticker": "GWW",
@@ -3987,16 +3987,16 @@
       "entity_name": "Hewlett Packard Enterprise Co",
       "has_filings": true,
       "latest_filing": {
-        "form": "8-K",
-        "filing_date": "2026-11-23",
-        "report_date": "2026-11-23",
-        "description": "8-K",
-        "url": "https://www.sec.gov/Archives/edgar/data/1645590/000164559026000097/hpe-20261123.htm"
+        "form": "4",
+        "filing_date": "2026-12-07",
+        "report_date": "2026-12-03",
+        "description": "STATEMENT OF CHANGES IN BENEFICIAL OWNERSHIP OF SECURITIES",
+        "url": "https://www.sec.gov/Archives/edgar/data/1645590/000154893326000002/xslF345X06/form4.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-24T01:04:00+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "HPQ": {
       "ticker": "HPQ",
@@ -4574,7 +4574,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "KDP": {
       "ticker": "KDP",
@@ -4608,7 +4608,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "KEYS": {
       "ticker": "KEYS",
@@ -4761,7 +4761,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "KVUE": {
       "ticker": "KVUE",
@@ -4982,7 +4982,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "LRCX": {
       "ticker": "LRCX",
@@ -5543,7 +5543,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "MSCI": {
       "ticker": "MSCI",
@@ -5577,7 +5577,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "MSI": {
       "ticker": "MSI",
@@ -6104,7 +6104,7 @@
       "registration_count": 4,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "ORCL": {
       "ticker": "ORCL",
@@ -6597,7 +6597,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "PSA": {
       "ticker": "PSA",
@@ -6894,16 +6894,16 @@
       "entity_name": "ROCKWELL AUTOMATION, INC",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
+        "form": "4",
         "filing_date": "2026-12-07",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1024478/000192109426001295/xsl144X01/primary_doc.xml"
+        "report_date": "2026-12-04",
+        "description": "FORM 4",
+        "url": "https://www.sec.gov/Archives/edgar/data/1024478/000102447826000073/xslF345X06/wk-form4_1796697518.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "ROL": {
       "ticker": "ROL",
@@ -7107,7 +7107,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "SLB": {
       "ticker": "SLB",
@@ -7167,15 +7167,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-30",
-        "report_date": "2026-11-25",
+        "filing_date": "2026-12-07",
+        "report_date": "2026-12-03",
         "description": "PRIMARY DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/2023554/000124264826000065/xslF345X06/edgardoc.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/2023554/000124264826000075/xslF345X06/edgardoc.xml"
       },
       "registration_count": 4,
       "registration_scan_complete": false,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-01T11:21:24+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "SNPS": {
       "ticker": "SNPS",
@@ -7243,7 +7243,7 @@
       "registration_count": 3,
       "registration_scan_complete": false,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "SPG": {
       "ticker": "SPG",
@@ -7286,15 +7286,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-12-04",
-        "report_date": "2026-12-03",
+        "filing_date": "2026-12-07",
+        "report_date": "2026-12-04",
         "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1032208/000146144626000037/xslF345X06/wk-form4_1796423013.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1032208/000146144626000040/xslF345X06/wk-form4_1796686809.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-04T23:12:55+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "STE": {
       "ticker": "STE",
@@ -7413,7 +7413,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "SWKS": {
       "ticker": "SWKS",
@@ -7677,15 +7677,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-11-03",
-        "report_date": "2026-11-01",
+        "filing_date": "2026-12-07",
+        "report_date": "2026-12-03",
         "description": "FORM 4",
-        "url": "https://www.sec.gov/Archives/edgar/data/1283699/000128369926000132/xslF345X06/wk-form4_1793745896.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1283699/000128369926000136/xslF345X06/wk-form4_1796687419.xml"
       },
       "registration_count": 5,
       "registration_scan_complete": false,
       "sec_status": "available",
-      "last_checked_utc": "2026-11-04T01:31:13+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "TPL": {
       "ticker": "TPL",
@@ -8382,7 +8382,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "WAT": {
       "ticker": "WAT",
@@ -8433,7 +8433,7 @@
       "registration_count": 4,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "WDC": {
       "ticker": "WDC",
@@ -8441,16 +8441,16 @@
       "entity_name": "WESTERN DIGITAL CORP",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-12-04",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/106040/000195004726011926/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-12-07",
+        "report_date": "2026-12-03",
+        "description": "PRIMARY DOCUMENT",
+        "url": "https://www.sec.gov/Archives/edgar/data/106040/000126682426000269/xslF345X06/edgardoc.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-04T23:12:55+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "WEC": {
       "ticker": "WEC",
@@ -8467,7 +8467,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "WELL": {
       "ticker": "WELL",
@@ -8501,7 +8501,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "WM": {
       "ticker": "WM",
@@ -8518,7 +8518,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "WMB": {
       "ticker": "WMB",
@@ -8535,7 +8535,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-07T23:05:44+00:00"
+      "last_checked_utc": "2026-12-08T08:09:34+00:00"
     },
     "WMT": {
       "ticker": "WMT",
