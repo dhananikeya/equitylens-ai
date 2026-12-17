@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-17T03:31:48+00:00",
+  "generated_at_utc": "2026-12-17T10:31:27+00:00",
   "company_count": 517,
   "synced_companies": 517,
   "companies": {
@@ -817,7 +817,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "AVGO": {
       "ticker": "AVGO",
@@ -834,7 +834,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "AVY": {
       "ticker": "AVY",
@@ -953,7 +953,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "BALL": {
       "ticker": "BALL",
@@ -1123,7 +1123,7 @@
       "registration_count": 9,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "BKR": {
       "ticker": "BKR",
@@ -1480,7 +1480,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "CDW": {
       "ticker": "CDW",
@@ -1973,7 +1973,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T17:36:31+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "CRH": {
       "ticker": "CRH",
@@ -3384,7 +3384,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "FOXA": {
       "ticker": "FOXA",
@@ -3401,7 +3401,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "FRT": {
       "ticker": "FRT",
@@ -3639,7 +3639,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "GM": {
       "ticker": "GM",
@@ -3775,7 +3775,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "GWW": {
       "ticker": "GWW",
@@ -4404,7 +4404,7 @@
       "registration_count": 9,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "IT": {
       "ticker": "IT",
@@ -4591,7 +4591,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "KEY": {
       "ticker": "KEY",
@@ -4693,7 +4693,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "KMB": {
       "ticker": "KMB",
@@ -4982,7 +4982,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "LRCX": {
       "ticker": "LRCX",
@@ -5203,7 +5203,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "MCO": {
       "ticker": "MCO",
@@ -5526,7 +5526,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "MS": {
       "ticker": "MS",
@@ -5543,7 +5543,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T17:36:31+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "MSCI": {
       "ticker": "MSCI",
@@ -7107,7 +7107,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "SLB": {
       "ticker": "SLB",
@@ -7413,7 +7413,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T17:36:31+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "SWKS": {
       "ticker": "SWKS",
@@ -8110,7 +8110,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "V": {
       "ticker": "V",
@@ -8433,7 +8433,7 @@
       "registration_count": 4,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "WDC": {
       "ticker": "WDC",
@@ -8484,7 +8484,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "WFC": {
       "ticker": "WFC",
@@ -8773,7 +8773,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-17T10:31:27+00:00"
     },
     "ZTS": {
       "ticker": "ZTS",
