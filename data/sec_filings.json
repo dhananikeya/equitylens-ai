@@ -13324,10 +13324,24 @@
     "sector": "Technology",
     "industry": "Computer Hardware",
     "country": "USA",
-    "last_checked_utc": "2026-12-18T05:11:38+00:00",
+    "last_checked_utc": "2026-12-19T04:25:57+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=1596532&owner=exclude&action=getcompany",
     "filings": [
+      {
+        "form": "4",
+        "filing_date": "2026-12-18",
+        "acceptance_datetime": "2026-12-19T00:06:11.000Z",
+        "report_date": "2026-12-16",
+        "accession_number": "0001596532-26-000336",
+        "primary_document": "xslF345X06/edgardoc.xml",
+        "description": "PRIMARY DOCUMENT",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-19T04:25:57+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000336/xslF345X06/edgardoc.xml"
+      },
       {
         "form": "4",
         "filing_date": "2026-12-17",
@@ -13663,20 +13677,6 @@
         "is_inline_xbrl": 0,
         "first_seen_utc": "2026-11-26T04:35:55+00:00",
         "url": "https://www.sec.gov/Archives/edgar/data/1596532/000159653226000295/xslF345X06/edgardoc.xml"
-      },
-      {
-        "form": "144",
-        "filing_date": "2026-11-25",
-        "acceptance_datetime": "2026-11-25T15:15:24.000Z",
-        "report_date": "",
-        "accession_number": "0001959173-26-008303",
-        "primary_document": "xsl144X01/primary_doc.xml",
-        "description": "",
-        "items": "",
-        "is_xbrl": 0,
-        "is_inline_xbrl": 0,
-        "first_seen_utc": "2026-11-25T22:46:49+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1596532/000195917326008303/xsl144X01/primary_doc.xml"
       }
     ],
     "registration_filings": [
@@ -17328,10 +17328,24 @@
     "sector": "Financial",
     "industry": "Asset Management",
     "country": "USA",
-    "last_checked_utc": "2026-12-12T07:58:48+00:00",
+    "last_checked_utc": "2026-12-19T04:25:57+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=1176948&owner=exclude&action=getcompany",
     "filings": [
+      {
+        "form": "4",
+        "filing_date": "2026-12-18",
+        "acceptance_datetime": "2026-12-19T00:13:19.000Z",
+        "report_date": "2026-12-16",
+        "accession_number": "0001304465-26-000002",
+        "primary_document": "xslF345X06/wk-form4_1797639197.xml",
+        "description": "FORM 4",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-19T04:25:57+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1176948/000130446526000002/xslF345X06/wk-form4_1797639197.xml"
+      },
       {
         "form": "4",
         "filing_date": "2026-12-11",
@@ -17667,20 +17681,6 @@
         "is_inline_xbrl": 0,
         "first_seen_utc": "2026-10-03T21:29:22+00:00",
         "url": "https://www.sec.gov/Archives/edgar/data/1176948/000120936426000002/xslF345X06/wk-form4_1785807623.xml"
-      },
-      {
-        "form": "4",
-        "filing_date": "2026-08-03",
-        "acceptance_datetime": "2026-08-04T01:39:47.000Z",
-        "report_date": "2026-07-30",
-        "accession_number": "0001287727-26-000004",
-        "primary_document": "xslF345X06/wk-form4_1785807584.xml",
-        "description": "FORM 4",
-        "items": "",
-        "is_xbrl": 0,
-        "is_inline_xbrl": 0,
-        "first_seen_utc": "2026-10-03T21:29:22+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1176948/000128772726000004/xslF345X06/wk-form4_1785807584.xml"
       }
     ],
     "registration_filings": [
@@ -27734,10 +27734,38 @@
     "sector": "Financial",
     "industry": "Insurance - Diversified",
     "country": "USA",
-    "last_checked_utc": "2026-11-19T23:48:22+00:00",
+    "last_checked_utc": "2026-12-19T04:25:57+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=1067983&owner=exclude&action=getcompany",
     "filings": [
+      {
+        "form": "4",
+        "filing_date": "2026-12-18",
+        "acceptance_datetime": "2026-12-19T01:54:04.000Z",
+        "report_date": "2026-12-16",
+        "accession_number": "0001193125-26-503585",
+        "primary_document": "xslF345X06/ownership.xml",
+        "description": "4",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-19T04:25:57+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526503585/xslF345X06/ownership.xml"
+      },
+      {
+        "form": "3",
+        "filing_date": "2026-12-18",
+        "acceptance_datetime": "2026-12-19T01:48:39.000Z",
+        "report_date": "2026-12-16",
+        "accession_number": "0001193125-26-503583",
+        "primary_document": "xslF345X06/ownership.xml",
+        "description": "3",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-19T04:25:57+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526503583/xslF345X06/ownership.xml"
+      },
       {
         "form": "4",
         "filing_date": "2026-11-19",
@@ -28059,34 +28087,6 @@
         "is_inline_xbrl": 0,
         "first_seen_utc": "2026-10-03T21:29:22+00:00",
         "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526409451/xslF345X06/ownership.xml"
-      },
-      {
-        "form": "4",
-        "filing_date": "2026-09-29",
-        "acceptance_datetime": "2026-09-29T21:16:08.000Z",
-        "report_date": "2026-09-28",
-        "accession_number": "0001728451-26-000004",
-        "primary_document": "xslF345X06/primary_doc.xml",
-        "description": "PRIMARY DOCUMENT",
-        "items": "",
-        "is_xbrl": 0,
-        "is_inline_xbrl": 0,
-        "first_seen_utc": "2026-10-03T21:29:22+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000172845126000004/xslF345X06/primary_doc.xml"
-      },
-      {
-        "form": "4",
-        "filing_date": "2026-09-25",
-        "acceptance_datetime": "2026-09-26T00:02:08.000Z",
-        "report_date": "2026-09-23",
-        "accession_number": "0001193125-26-403089",
-        "primary_document": "xslF345X06/ownership.xml",
-        "description": "4",
-        "items": "",
-        "is_xbrl": 0,
-        "is_inline_xbrl": 0,
-        "first_seen_utc": "2026-10-03T21:29:22+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1067983/000119312526403089/xslF345X06/ownership.xml"
       }
     ],
     "registration_filings": [],
@@ -47385,10 +47385,24 @@
     "sector": "Technology",
     "industry": "Software - Infrastructure",
     "country": "USA",
-    "last_checked_utc": "2026-12-18T05:11:38+00:00",
+    "last_checked_utc": "2026-12-19T04:25:57+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=1535527&owner=exclude&action=getcompany",
     "filings": [
+      {
+        "form": "144",
+        "filing_date": "2026-12-18",
+        "acceptance_datetime": "2026-12-19T00:50:14.000Z",
+        "report_date": "",
+        "accession_number": "0001968582-26-001293",
+        "primary_document": "xsl144X01/primary_doc.xml",
+        "description": "",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-19T04:25:57+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1535527/000196858226001293/xsl144X01/primary_doc.xml"
+      },
       {
         "form": "4",
         "filing_date": "2026-12-17",
@@ -47724,20 +47738,6 @@
         "is_inline_xbrl": 0,
         "first_seen_utc": "2026-11-24T01:04:00+00:00",
         "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926131153/tm2630454d17_425.htm"
-      },
-      {
-        "form": "425",
-        "filing_date": "2026-11-23",
-        "acceptance_datetime": "2026-11-23T22:06:17.000Z",
-        "report_date": "",
-        "accession_number": "0001104659-26-131152",
-        "primary_document": "tm2630454d15_425.htm",
-        "description": "425",
-        "items": "",
-        "is_xbrl": 0,
-        "is_inline_xbrl": 0,
-        "first_seen_utc": "2026-11-24T01:04:00+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926131152/tm2630454d15_425.htm"
       }
     ],
     "registration_filings": [
@@ -47793,10 +47793,66 @@
     "sector": "Technology",
     "industry": "Software - Infrastructure",
     "country": "USA",
-    "last_checked_utc": "2026-12-16T23:34:09+00:00",
+    "last_checked_utc": "2026-12-19T04:25:57+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=1769628&owner=exclude&action=getcompany",
     "filings": [
+      {
+        "form": "4",
+        "filing_date": "2026-12-18",
+        "acceptance_datetime": "2026-12-19T00:49:34.000Z",
+        "report_date": "2026-12-18",
+        "accession_number": "0001104659-26-139258",
+        "primary_document": "xslF345X06/tm2632242-4_4seq1.xml",
+        "description": "OWNERSHIP DOCUMENT",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-19T04:25:57+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000110465926139258/xslF345X06/tm2632242-4_4seq1.xml"
+      },
+      {
+        "form": "4",
+        "filing_date": "2026-12-18",
+        "acceptance_datetime": "2026-12-19T00:48:52.000Z",
+        "report_date": "2026-12-18",
+        "accession_number": "0001104659-26-139257",
+        "primary_document": "xslF345X06/tm2632242-3_4seq1.xml",
+        "description": "OWNERSHIP DOCUMENT",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-19T04:25:57+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000110465926139257/xslF345X06/tm2632242-3_4seq1.xml"
+      },
+      {
+        "form": "4",
+        "filing_date": "2026-12-18",
+        "acceptance_datetime": "2026-12-19T00:47:35.000Z",
+        "report_date": "2026-12-18",
+        "accession_number": "0001104659-26-139255",
+        "primary_document": "xslF345X06/tm2632242-2_4seq1.xml",
+        "description": "OWNERSHIP DOCUMENT",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-19T04:25:57+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000110465926139255/xslF345X06/tm2632242-2_4seq1.xml"
+      },
+      {
+        "form": "4",
+        "filing_date": "2026-12-18",
+        "acceptance_datetime": "2026-12-19T00:46:44.000Z",
+        "report_date": "2026-12-18",
+        "accession_number": "0001104659-26-139254",
+        "primary_document": "xslF345X06/tm2632242-1_4seq1.xml",
+        "description": "OWNERSHIP DOCUMENT",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-19T04:25:57+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000110465926139254/xslF345X06/tm2632242-1_4seq1.xml"
+      },
       {
         "form": "4",
         "filing_date": "2026-12-15",
@@ -48090,62 +48146,6 @@
         "is_inline_xbrl": 0,
         "first_seen_utc": "2026-11-21T02:49:44+00:00",
         "url": "https://www.sec.gov/Archives/edgar/data/1769628/000195004726011417/xsl144X01/primary_doc.xml"
-      },
-      {
-        "form": "144",
-        "filing_date": "2026-11-20",
-        "acceptance_datetime": "2026-11-20T22:14:19.000Z",
-        "report_date": "",
-        "accession_number": "0001950047-26-011410",
-        "primary_document": "xsl144X01/primary_doc.xml",
-        "description": "",
-        "items": "",
-        "is_xbrl": 0,
-        "is_inline_xbrl": 0,
-        "first_seen_utc": "2026-11-21T02:49:44+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000195004726011410/xsl144X01/primary_doc.xml"
-      },
-      {
-        "form": "144",
-        "filing_date": "2026-11-20",
-        "acceptance_datetime": "2026-11-20T21:38:22.000Z",
-        "report_date": "",
-        "accession_number": "0001950047-26-011403",
-        "primary_document": "xsl144X01/primary_doc.xml",
-        "description": "",
-        "items": "",
-        "is_xbrl": 0,
-        "is_inline_xbrl": 0,
-        "first_seen_utc": "2026-11-21T02:49:44+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000195004726011403/xsl144X01/primary_doc.xml"
-      },
-      {
-        "form": "144",
-        "filing_date": "2026-11-20",
-        "acceptance_datetime": "2026-11-20T21:37:40.000Z",
-        "report_date": "",
-        "accession_number": "0001950047-26-011402",
-        "primary_document": "xsl144X01/primary_doc.xml",
-        "description": "",
-        "items": "",
-        "is_xbrl": 0,
-        "is_inline_xbrl": 0,
-        "first_seen_utc": "2026-11-21T02:49:44+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000195004726011402/xsl144X01/primary_doc.xml"
-      },
-      {
-        "form": "144",
-        "filing_date": "2026-11-20",
-        "acceptance_datetime": "2026-11-20T21:36:59.000Z",
-        "report_date": "",
-        "accession_number": "0001950047-26-011401",
-        "primary_document": "xsl144X01/primary_doc.xml",
-        "description": "",
-        "items": "",
-        "is_xbrl": 0,
-        "is_inline_xbrl": 0,
-        "first_seen_utc": "2026-11-21T02:49:44+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000195004726011401/xsl144X01/primary_doc.xml"
       }
     ],
     "registration_filings": [
@@ -52078,10 +52078,38 @@
     "sector": "Industrials",
     "industry": "Airlines",
     "country": "USA",
-    "last_checked_utc": "2026-11-17T03:26:05+00:00",
+    "last_checked_utc": "2026-12-19T04:25:57+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=27904&owner=exclude&action=getcompany",
     "filings": [
+      {
+        "form": "4",
+        "filing_date": "2026-12-18",
+        "acceptance_datetime": "2026-12-19T01:54:04.000Z",
+        "report_date": "2026-12-16",
+        "accession_number": "0001193125-26-503585",
+        "primary_document": "xslF345X06/ownership.xml",
+        "description": "4",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-19T04:25:57+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/27904/000119312526503585/xslF345X06/ownership.xml"
+      },
+      {
+        "form": "3",
+        "filing_date": "2026-12-18",
+        "acceptance_datetime": "2026-12-19T01:48:39.000Z",
+        "report_date": "2026-12-16",
+        "accession_number": "0001193125-26-503583",
+        "primary_document": "xslF345X06/ownership.xml",
+        "description": "3",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-19T04:25:57+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/27904/000119312526503583/xslF345X06/ownership.xml"
+      },
       {
         "form": "SCHEDULE 13G/A",
         "filing_date": "2026-11-16",
@@ -52403,34 +52431,6 @@
         "is_inline_xbrl": 0,
         "first_seen_utc": "2026-10-03T21:29:22+00:00",
         "url": "https://www.sec.gov/Archives/edgar/data/27904/000168316826006058/xslF345X06/ownership.xml"
-      },
-      {
-        "form": "SCHEDULE 13G",
-        "filing_date": "2026-08-06",
-        "acceptance_datetime": "2026-08-06T14:20:12.000Z",
-        "report_date": "",
-        "accession_number": "0000315066-26-002003",
-        "primary_document": "xslSCHEDULE_13G_X02/primary_doc.xml",
-        "description": "",
-        "items": "",
-        "is_xbrl": 0,
-        "is_inline_xbrl": 0,
-        "first_seen_utc": "2026-10-03T21:29:22+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/27904/000031506626002003/xslSCHEDULE_13G_X02/primary_doc.xml"
-      },
-      {
-        "form": "4",
-        "filing_date": "2026-08-05",
-        "acceptance_datetime": "2026-08-05T22:01:43.000Z",
-        "report_date": "2026-08-04",
-        "accession_number": "0001683168-26-006002",
-        "primary_document": "xslF345X06/ownership.xml",
-        "description": "",
-        "items": "",
-        "is_xbrl": 0,
-        "is_inline_xbrl": 0,
-        "first_seen_utc": "2026-10-03T21:29:22+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/27904/000168316826006002/xslF345X06/ownership.xml"
       }
     ],
     "registration_filings": [
@@ -57291,10 +57291,24 @@
     "sector": "Consumer Defensive",
     "industry": "Discount Stores",
     "country": "USA",
-    "last_checked_utc": "2026-12-18T23:59:58+00:00",
+    "last_checked_utc": "2026-12-19T04:25:57+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=935703&owner=exclude&action=getcompany",
     "filings": [
+      {
+        "form": "4",
+        "filing_date": "2026-12-18",
+        "acceptance_datetime": "2026-12-19T00:29:39.000Z",
+        "report_date": "2026-12-16",
+        "accession_number": "0001104659-26-139250",
+        "primary_document": "xslF345X06/tm2632393-1_4seq1.xml",
+        "description": "OWNERSHIP DOCUMENT",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-19T04:25:57+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/935703/000110465926139250/xslF345X06/tm2632393-1_4seq1.xml"
+      },
       {
         "form": "144",
         "filing_date": "2026-12-18",
@@ -57630,20 +57644,6 @@
         "is_inline_xbrl": 1,
         "first_seen_utc": "2026-10-03T21:29:22+00:00",
         "url": "https://www.sec.gov/Archives/edgar/data/935703/000093570326000109/dltr-20260801.htm"
-      },
-      {
-        "form": "8-K",
-        "filing_date": "2026-08-27",
-        "acceptance_datetime": "2026-08-27T10:31:24.000Z",
-        "report_date": "2026-08-27",
-        "accession_number": "0000935703-26-000108",
-        "primary_document": "dltr-20260827.htm",
-        "description": "8-K",
-        "items": "2.02,7.01,9.01",
-        "is_xbrl": 1,
-        "is_inline_xbrl": 1,
-        "first_seen_utc": "2026-10-03T21:29:22+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/935703/000093570326000108/dltr-20260827.htm"
       }
     ],
     "registration_filings": [],
@@ -180505,10 +180505,24 @@
     "sector": "Consumer Cyclical",
     "industry": "Auto Manufacturers",
     "country": "USA",
-    "last_checked_utc": "2026-12-17T03:31:48+00:00",
+    "last_checked_utc": "2026-12-19T04:25:57+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=1318605&owner=exclude&action=getcompany",
     "filings": [
+      {
+        "form": "4",
+        "filing_date": "2026-12-18",
+        "acceptance_datetime": "2026-12-19T02:00:05.000Z",
+        "report_date": "2026-12-16",
+        "accession_number": "0001104659-26-139278",
+        "primary_document": "xslF345X06/tm2632077-2_4seq1.xml",
+        "description": "OWNERSHIP DOCUMENT",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-19T04:25:57+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926139278/xslF345X06/tm2632077-2_4seq1.xml"
+      },
       {
         "form": "4",
         "filing_date": "2026-12-16",
@@ -180844,20 +180858,6 @@
         "is_inline_xbrl": 0,
         "first_seen_utc": "2026-10-19T21:19:15+00:00",
         "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926116948/tm267596d7_defa14a.htm"
-      },
-      {
-        "form": "ARS",
-        "filing_date": "2026-10-19",
-        "acceptance_datetime": "2026-10-19T11:04:06.000Z",
-        "report_date": "2025-12-31",
-        "accession_number": "0001104659-26-116718",
-        "primary_document": "tm2626016d2_ars.pdf",
-        "description": "ARS",
-        "items": "",
-        "is_xbrl": 0,
-        "is_inline_xbrl": 0,
-        "first_seen_utc": "2026-10-19T11:09:24+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1318605/000110465926116718/tm2626016d2_ars.pdf"
       }
     ],
     "registration_filings": [
