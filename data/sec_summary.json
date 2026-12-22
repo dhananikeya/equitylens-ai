@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-22T01:41:19+00:00",
+  "generated_at_utc": "2026-12-22T07:57:02+00:00",
   "company_count": 517,
   "synced_companies": 517,
   "companies": {
@@ -2032,16 +2032,16 @@
       "entity_name": "CrowdStrike Holdings, Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
+        "form": "144",
         "filing_date": "2026-12-21",
-        "report_date": "2026-12-20",
-        "description": "xslF345X06/form4-12212026_071215.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1535527/000131924526000016/xslF345X06/form4-12212026_071215.xml"
+        "report_date": "",
+        "description": "xsl144X01/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/1535527/000095010326019614/xsl144X01/primary_doc.xml"
       },
       "registration_count": 3,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-22T01:41:19+00:00"
+      "last_checked_utc": "2026-12-22T07:57:02+00:00"
     },
     "CRWV": {
       "ticker": "CRWV",
@@ -2585,7 +2585,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-22T01:41:19+00:00"
+      "last_checked_utc": "2026-12-22T07:57:02+00:00"
     },
     "DVA": {
       "ticker": "DVA",
@@ -2823,7 +2823,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-21T19:26:07+00:00"
+      "last_checked_utc": "2026-12-22T07:57:02+00:00"
     },
     "EOG": {
       "ticker": "EOG",
@@ -2874,7 +2874,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-22T01:41:19+00:00"
+      "last_checked_utc": "2026-12-22T07:57:02+00:00"
     },
     "ERIE": {
       "ticker": "ERIE",
@@ -3103,16 +3103,16 @@
       "entity_name": "Diamondback Energy, Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "8-K",
+        "form": "SCHEDULE 13G",
         "filing_date": "2026-12-21",
-        "report_date": "2026-12-21",
-        "description": "FORM 8-K",
-        "url": "https://www.sec.gov/Archives/edgar/data/1539838/000110465926139714/tm2632337d3_8k.htm"
+        "report_date": "",
+        "description": "xslSCHEDULE_13G_X02/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/1539838/000119312526505992/xslSCHEDULE_13G_X02/primary_doc.xml"
       },
       "registration_count": 14,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-22T01:41:19+00:00"
+      "last_checked_utc": "2026-12-22T07:57:02+00:00"
     },
     "FAST": {
       "ticker": "FAST",
@@ -4166,7 +4166,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-22T01:41:19+00:00"
+      "last_checked_utc": "2026-12-22T07:57:02+00:00"
     },
     "ICE": {
       "ticker": "ICE",
@@ -4761,7 +4761,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-21T19:26:07+00:00"
+      "last_checked_utc": "2026-12-22T07:57:02+00:00"
     },
     "KVUE": {
       "ticker": "KVUE",
@@ -5934,7 +5934,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-21T19:26:07+00:00"
+      "last_checked_utc": "2026-12-22T07:57:02+00:00"
     },
     "NVDA": {
       "ticker": "NVDA",
@@ -7234,16 +7234,16 @@
       "entity_name": "SPACE EXPLORATION TECHNOLOGIES CORP",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
+        "form": "4",
         "filing_date": "2026-12-21",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1181412/000195004726012541/xsl144X01/primary_doc.xml"
+        "report_date": "2026-12-18",
+        "description": "OWNERSHIP DOCUMENT",
+        "url": "https://www.sec.gov/Archives/edgar/data/1181412/000110465926139807/xslF345X06/tm2632362-1_4seq1.xml"
       },
       "registration_count": 3,
       "registration_scan_complete": false,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-22T01:41:19+00:00"
+      "last_checked_utc": "2026-12-22T07:57:02+00:00"
     },
     "SPG": {
       "ticker": "SPG",

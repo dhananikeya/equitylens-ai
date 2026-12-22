@@ -47385,10 +47385,24 @@
     "sector": "Technology",
     "industry": "Software - Infrastructure",
     "country": "USA",
-    "last_checked_utc": "2026-12-22T01:41:19+00:00",
+    "last_checked_utc": "2026-12-22T07:57:02+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=1535527&owner=exclude&action=getcompany",
     "filings": [
+      {
+        "form": "144",
+        "filing_date": "2026-12-21",
+        "acceptance_datetime": "2026-12-22T01:56:24.000Z",
+        "report_date": "",
+        "accession_number": "0000950103-26-019614",
+        "primary_document": "xsl144X01/primary_doc.xml",
+        "description": "",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-22T07:57:02+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1535527/000095010326019614/xsl144X01/primary_doc.xml"
+      },
       {
         "form": "4",
         "filing_date": "2026-12-21",
@@ -47724,20 +47738,6 @@
         "is_inline_xbrl": 0,
         "first_seen_utc": "2026-12-03T11:36:06+00:00",
         "url": "https://www.sec.gov/Archives/edgar/data/1535527/000110465926133756/tm2630454d21_425.htm"
-      },
-      {
-        "form": "4",
-        "filing_date": "2026-11-30",
-        "acceptance_datetime": "2026-12-01T01:00:07.000Z",
-        "report_date": "2026-11-25",
-        "accession_number": "0001778564-26-000217",
-        "primary_document": "xslF345X06/form4-11302026_081102.xml",
-        "description": "",
-        "items": "",
-        "is_xbrl": 0,
-        "is_inline_xbrl": 0,
-        "first_seen_utc": "2026-12-01T11:21:24+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1535527/000177856426000217/xslF345X06/form4-11302026_081102.xml"
       }
     ],
     "registration_filings": [
@@ -59917,7 +59917,7 @@
     "sector": "Utilities",
     "industry": "Utilities - Regulated Electric",
     "country": "USA",
-    "last_checked_utc": "2026-12-22T01:41:19+00:00",
+    "last_checked_utc": "2026-12-22T07:57:02+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=1326160&owner=exclude&action=getcompany",
     "filings": [
@@ -60011,13 +60011,13 @@
         "acceptance_datetime": "2026-11-18T21:21:04.000Z",
         "report_date": "",
         "accession_number": "0001104659-26-129721",
-        "primary_document": "tm2629411d3_ex-filingfees.htm",
-        "description": "EX-FILING FEES",
+        "primary_document": "tm2629411-3_424b2.htm",
+        "description": "424B2",
         "items": "",
         "is_xbrl": 1,
         "is_inline_xbrl": 1,
         "first_seen_utc": "2026-11-19T01:10:03+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1326160/000110465926129721/tm2629411d3_ex-filingfees.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/1326160/000110465926129721/tm2629411-3_424b2.htm"
       },
       {
         "form": "FWP",
@@ -65422,7 +65422,7 @@
     "sector": "Industrials",
     "industry": "Specialty Industrial Machinery",
     "country": "USA",
-    "last_checked_utc": "2026-12-21T19:26:07+00:00",
+    "last_checked_utc": "2026-12-22T07:57:02+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=32604&owner=exclude&action=getcompany",
     "filings": [
@@ -65628,13 +65628,13 @@
         "acceptance_datetime": "2026-11-12T21:06:24.000Z",
         "report_date": "",
         "accession_number": "0001140361-26-043426",
-        "primary_document": "ny20084788x3_ex107.htm",
-        "description": "FILING FEES TABLE",
+        "primary_document": "ny20084788x3_424b5.htm",
+        "description": "424B5",
         "items": "",
         "is_xbrl": 1,
         "is_inline_xbrl": 1,
         "first_seen_utc": "2026-11-12T22:30:42+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/32604/000114036126043426/ny20084788x3_ex107.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/32604/000114036126043426/ny20084788x3_424b5.htm"
       },
       {
         "form": "4",
@@ -66560,7 +66560,7 @@
     "sector": "Energy",
     "industry": "Oil & Gas E&P",
     "country": "USA",
-    "last_checked_utc": "2026-12-22T01:41:19+00:00",
+    "last_checked_utc": "2026-12-22T07:57:02+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=33213&owner=exclude&action=getcompany",
     "filings": [
@@ -66584,13 +66584,13 @@
         "acceptance_datetime": "2026-12-14T21:19:32.000Z",
         "report_date": "",
         "accession_number": "0001213900-26-129329",
-        "primary_document": "ea031311601ex-fee.htm",
-        "description": "FILING FEE TABLE",
+        "primary_document": "ea0313116-01.htm",
+        "description": "REGISTRATION STATEMENT",
         "items": "",
         "is_xbrl": 1,
         "is_inline_xbrl": 1,
         "first_seen_utc": "2026-12-15T13:23:32+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/33213/000121390026129329/ea031311601ex-fee.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/33213/000121390026129329/ea0313116-01.htm"
       },
       {
         "form": "425",
@@ -71855,10 +71855,24 @@
     "sector": "Energy",
     "industry": "Oil & Gas E&P",
     "country": "USA",
-    "last_checked_utc": "2026-12-22T01:41:19+00:00",
+    "last_checked_utc": "2026-12-22T07:57:02+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=1539838&owner=exclude&action=getcompany",
     "filings": [
+      {
+        "form": "SCHEDULE 13G",
+        "filing_date": "2026-12-21",
+        "acceptance_datetime": "2026-12-22T02:14:10.000Z",
+        "report_date": "",
+        "accession_number": "0001193125-26-505992",
+        "primary_document": "xslSCHEDULE_13G_X02/primary_doc.xml",
+        "description": "",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-22T07:57:02+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1539838/000119312526505992/xslSCHEDULE_13G_X02/primary_doc.xml"
+      },
       {
         "form": "8-K",
         "filing_date": "2026-12-21",
@@ -72194,20 +72208,6 @@
         "is_inline_xbrl": 0,
         "first_seen_utc": "2026-10-03T21:29:22+00:00",
         "url": "https://www.sec.gov/Archives/edgar/data/1539838/000153983826000164/xslF345X06/wk-form4_1789675419.xml"
-      },
-      {
-        "form": "144",
-        "filing_date": "2026-09-16",
-        "acceptance_datetime": "2026-09-16T18:03:28.000Z",
-        "report_date": "",
-        "accession_number": "0001140361-26-036761",
-        "primary_document": "xsl144X01/primary_doc.xml",
-        "description": "",
-        "items": "",
-        "is_xbrl": 0,
-        "is_inline_xbrl": 0,
-        "first_seen_utc": "2026-10-03T21:29:22+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1539838/000114036126036761/xsl144X01/primary_doc.xml"
       }
     ],
     "registration_filings": [
@@ -96197,7 +96197,7 @@
     "sector": "Technology",
     "industry": "Information Technology Services",
     "country": "USA",
-    "last_checked_utc": "2026-12-22T01:41:19+00:00",
+    "last_checked_utc": "2026-12-22T07:57:02+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=51143&owner=exclude&action=getcompany",
     "filings": [
@@ -96249,13 +96249,13 @@
         "acceptance_datetime": "2026-11-16T22:06:11.000Z",
         "report_date": "",
         "accession_number": "0001104659-26-128526",
-        "primary_document": "tm2628653d2_ex-filingfees.htm",
-        "description": "EX-FILING FEES",
+        "primary_document": "tm2628653-2_424b5.htm",
+        "description": "424B5",
         "items": "",
         "is_xbrl": 1,
         "is_inline_xbrl": 1,
         "first_seen_utc": "2026-11-17T03:26:05+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926128526/tm2628653d2_ex-filingfees.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/51143/000110465926128526/tm2628653-2_424b5.htm"
       },
       {
         "form": "FWP",
@@ -109892,7 +109892,7 @@
     "sector": "Consumer Defensive",
     "industry": "Grocery Stores",
     "country": "USA",
-    "last_checked_utc": "2026-12-21T19:26:07+00:00",
+    "last_checked_utc": "2026-12-22T07:57:02+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=56873&owner=exclude&action=getcompany",
     "filings": [
@@ -110140,13 +110140,13 @@
         "acceptance_datetime": "2026-09-29T20:06:14.000Z",
         "report_date": "",
         "accession_number": "0001104659-26-111923",
-        "primary_document": "tm2625941d2_ex-filingfees.htm",
-        "description": "EX-FILING FEES",
+        "primary_document": "tm2625941-2_424b5.htm",
+        "description": "424B5",
         "items": "",
         "is_xbrl": 1,
         "is_inline_xbrl": 1,
         "first_seen_utc": "2026-10-03T21:29:22+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926111923/tm2625941d2_ex-filingfees.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/56873/000110465926111923/tm2625941-2_424b5.htm"
       },
       {
         "form": "FWP",
@@ -137031,7 +137031,7 @@
     "sector": "Basic Materials",
     "industry": "Steel",
     "country": "USA",
-    "last_checked_utc": "2026-12-21T19:26:07+00:00",
+    "last_checked_utc": "2026-12-22T07:57:02+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=73309&owner=exclude&action=getcompany",
     "filings": [
@@ -137209,13 +137209,13 @@
         "acceptance_datetime": "2026-08-21T13:25:12.000Z",
         "report_date": "",
         "accession_number": "0001193125-26-360088",
-        "primary_document": "d142584dexfilingfees.htm",
-        "description": "EX-FILING FEES",
+        "primary_document": "d142584ds3asr.htm",
+        "description": "S-3ASR",
         "items": "",
         "is_xbrl": 1,
         "is_inline_xbrl": 1,
         "first_seen_utc": "2026-10-03T21:29:22+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/73309/000119312526360088/d142584dexfilingfees.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/73309/000119312526360088/d142584ds3asr.htm"
       },
       {
         "form": "4",
@@ -166878,10 +166878,24 @@
     "sector": "Industrials",
     "industry": "Aerospace & Defense",
     "country": "USA",
-    "last_checked_utc": "2026-12-22T01:41:19+00:00",
+    "last_checked_utc": "2026-12-22T07:57:02+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=1181412&owner=exclude&action=getcompany",
     "filings": [
+      {
+        "form": "4",
+        "filing_date": "2026-12-21",
+        "acceptance_datetime": "2026-12-22T02:45:35.000Z",
+        "report_date": "2026-12-18",
+        "accession_number": "0001104659-26-139807",
+        "primary_document": "xslF345X06/tm2632362-1_4seq1.xml",
+        "description": "OWNERSHIP DOCUMENT",
+        "items": "",
+        "is_xbrl": 0,
+        "is_inline_xbrl": 0,
+        "first_seen_utc": "2026-12-22T07:57:02+00:00",
+        "url": "https://www.sec.gov/Archives/edgar/data/1181412/000110465926139807/xslF345X06/tm2632362-1_4seq1.xml"
+      },
       {
         "form": "144",
         "filing_date": "2026-12-21",
@@ -167000,13 +167014,13 @@
         "acceptance_datetime": "2026-10-22T20:24:30.000Z",
         "report_date": "",
         "accession_number": "0001628280-26-066903",
-        "primary_document": "exfilingfees.htm",
-        "description": "",
+        "primary_document": "spacex-cursorformsx8.htm",
+        "description": "S-8",
         "items": "",
         "is_xbrl": 1,
         "is_inline_xbrl": 1,
         "first_seen_utc": "2026-10-22T22:37:47+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066903/exfilingfees.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026066903/spacex-cursorformsx8.htm"
       },
       {
         "form": "10-Q",
@@ -167168,13 +167182,13 @@
         "acceptance_datetime": "2026-08-04T21:07:41.000Z",
         "report_date": "",
         "accession_number": "0001628280-26-052715",
-        "primary_document": "exfilingfees.htm",
-        "description": "",
+        "primary_document": "spacex-formsx8xmeshoptical.htm",
+        "description": "S-8",
         "items": "",
         "is_xbrl": 1,
         "is_inline_xbrl": 1,
         "first_seen_utc": "2026-10-03T21:29:22+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026052715/exfilingfees.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026052715/spacex-formsx8xmeshoptical.htm"
       },
       {
         "form": "S-8",
@@ -167182,13 +167196,13 @@
         "acceptance_datetime": "2026-08-04T21:06:27.000Z",
         "report_date": "",
         "accession_number": "0001628280-26-052712",
-        "primary_document": "exfilingfees.htm",
-        "description": "",
+        "primary_document": "spacex-formsx8xresalesx8.htm",
+        "description": "S-8",
         "items": "",
         "is_xbrl": 1,
         "is_inline_xbrl": 1,
         "first_seen_utc": "2026-10-03T21:29:22+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026052712/exfilingfees.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026052712/spacex-formsx8xresalesx8.htm"
       },
       {
         "form": "10-Q",
@@ -167217,20 +167231,6 @@
         "is_inline_xbrl": 1,
         "first_seen_utc": "2026-10-03T21:29:22+00:00",
         "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026052515/spcx-20260804.htm"
-      },
-      {
-        "form": "8-K",
-        "filing_date": "2026-06-26",
-        "acceptance_datetime": "2026-06-26T20:14:27.000Z",
-        "report_date": "2026-06-26",
-        "accession_number": "0001628280-26-045763",
-        "primary_document": "spcx-closing8xkjune2026.htm",
-        "description": "8-K",
-        "items": "8.01,9.01",
-        "is_xbrl": 0,
-        "is_inline_xbrl": 0,
-        "first_seen_utc": "2026-10-03T21:29:22+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026045763/spcx-closing8xkjune2026.htm"
       }
     ],
     "registration_filings": [
@@ -167268,13 +167268,13 @@
         "acceptance_datetime": "2026-05-20T20:40:21.000Z",
         "report_date": "",
         "accession_number": "0001628280-26-036936",
-        "primary_document": "exfilingfees.htm",
-        "description": "",
+        "primary_document": "spaceexplorationtechnologi.htm",
+        "description": "S-1",
         "items": "",
         "is_xbrl": 1,
         "is_inline_xbrl": 1,
         "first_seen_utc": "",
-        "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/exfilingfees.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/1181412/000162828026036936/spaceexplorationtechnologi.htm"
       }
     ],
     "registration_scan_complete": false
