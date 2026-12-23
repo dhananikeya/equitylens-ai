@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-23T01:04:45+00:00",
+  "generated_at_utc": "2026-12-23T07:11:31+00:00",
   "company_count": 517,
   "synced_companies": 517,
   "companies": {
@@ -1276,7 +1276,7 @@
       "registration_count": 10,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-23T01:04:45+00:00"
+      "last_checked_utc": "2026-12-23T07:11:31+00:00"
     },
     "BXP": {
       "ticker": "BXP",
@@ -2500,7 +2500,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-23T01:04:45+00:00"
+      "last_checked_utc": "2026-12-23T07:11:31+00:00"
     },
     "DOW": {
       "ticker": "DOW",
@@ -4905,16 +4905,16 @@
       "entity_name": "Lumentum Holdings Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "DEFM14A",
+        "form": "4",
         "filing_date": "2026-12-22",
-        "report_date": "",
-        "description": "DEFM14A",
-        "url": "https://www.sec.gov/Archives/edgar/data/1633978/000110465926140133/tm2632407-1_defm14a.htm"
+        "report_date": "2026-12-21",
+        "description": "xslF345X06/form4-12232026_021204.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/1633978/000157333826000023/xslF345X06/form4-12232026_021204.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-23T01:04:45+00:00"
+      "last_checked_utc": "2026-12-23T07:11:31+00:00"
     },
     "LLY": {
       "ticker": "LLY",
@@ -7209,7 +7209,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-22T15:29:58+00:00"
+      "last_checked_utc": "2026-12-23T07:11:31+00:00"
     },
     "SOLV": {
       "ticker": "SOLV",
