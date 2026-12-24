@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T00:33:57+00:00",
+  "generated_at_utc": "2026-12-24T06:42:58+00:00",
   "company_count": 517,
   "synced_companies": 517,
   "companies": {
@@ -511,7 +511,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-24T00:33:57+00:00"
+      "last_checked_utc": "2026-12-24T06:42:58+00:00"
     },
     "AMGN": {
       "ticker": "AMGN",
@@ -2024,7 +2024,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-24T00:33:57+00:00"
+      "last_checked_utc": "2026-12-24T06:42:58+00:00"
     },
     "CRWD": {
       "ticker": "CRWD",
@@ -2644,16 +2644,16 @@
       "entity_name": "EBAY INC",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-12-22",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/1065088/000195824426000826/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-12-23",
+        "report_date": "2026-12-22",
+        "description": "PRIMARY DOCUMENT",
+        "url": "https://www.sec.gov/Archives/edgar/data/1065088/000106508826000269/xslF345X06/form4.xml"
       },
       "registration_count": 7,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-23T01:04:45+00:00"
+      "last_checked_utc": "2026-12-24T06:42:58+00:00"
     },
     "ECHO": {
       "ticker": "ECHO",
@@ -7235,15 +7235,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-12-21",
-        "report_date": "2026-12-18",
+        "filing_date": "2026-12-23",
+        "report_date": "2026-12-21",
         "description": "OWNERSHIP DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/1181412/000110465926139807/xslF345X06/tm2632362-1_4seq1.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1181412/000110465926140710/xslF345X06/tm2632362-2_4seq1.xml"
       },
       "registration_count": 3,
       "registration_scan_complete": false,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-22T07:57:02+00:00"
+      "last_checked_utc": "2026-12-24T06:42:58+00:00"
     },
     "SPG": {
       "ticker": "SPG",
