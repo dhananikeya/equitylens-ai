@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-29T01:16:24+00:00",
+  "generated_at_utc": "2026-12-29T08:33:48+00:00",
   "company_count": 517,
   "synced_companies": 517,
   "companies": {
@@ -4608,7 +4608,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T06:42:14+00:00"
+      "last_checked_utc": "2026-12-29T08:33:48+00:00"
     },
     "KEYS": {
       "ticker": "KEYS",

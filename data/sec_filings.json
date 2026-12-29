@@ -106297,7 +106297,7 @@
     "sector": "Financial",
     "industry": "Banks - Regional",
     "country": "USA",
-    "last_checked_utc": "2026-12-16T06:42:14+00:00",
+    "last_checked_utc": "2026-12-29T08:33:48+00:00",
     "sec_status": "available",
     "sec_company_url": "https://www.sec.gov/edgar/browse/?CIK=91576&owner=exclude&action=getcompany",
     "filings": [
@@ -106419,13 +106419,13 @@
         "acceptance_datetime": "2026-10-28T21:09:27.000Z",
         "report_date": "",
         "accession_number": "0001193125-26-436340",
-        "primary_document": "d24756dexfilingfees.htm",
-        "description": "EX-FILING FEES",
+        "primary_document": "d24756d424b5.htm",
+        "description": "424B5",
         "items": "",
         "is_xbrl": 1,
         "is_inline_xbrl": 1,
         "first_seen_utc": "2026-10-28T23:42:57+00:00",
-        "url": "https://www.sec.gov/Archives/edgar/data/91576/000119312526436340/d24756dexfilingfees.htm"
+        "url": "https://www.sec.gov/Archives/edgar/data/91576/000119312526436340/d24756d424b5.htm"
       },
       {
         "form": "144",
