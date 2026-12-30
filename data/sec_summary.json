@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-29T22:31:34+00:00",
+  "generated_at_utc": "2026-12-30T02:59:32+00:00",
   "company_count": 517,
   "synced_companies": 517,
   "companies": {
@@ -1999,15 +1999,15 @@
       "has_filings": true,
       "latest_filing": {
         "form": "4",
-        "filing_date": "2026-12-22",
-        "report_date": "2026-12-21",
+        "filing_date": "2026-12-29",
+        "report_date": "2026-12-25",
         "description": "PRIMARY DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/1100682/000110068226000171/xslF345X06/form4.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/1100682/000110068226000173/xslF345X06/form4.xml"
       },
       "registration_count": 7,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-23T01:04:45+00:00"
+      "last_checked_utc": "2026-12-30T02:59:32+00:00"
     },
     "CRM": {
       "ticker": "CRM",
@@ -2457,16 +2457,16 @@
       "entity_name": "DOLLAR TREE, INC.",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
-        "filing_date": "2026-12-22",
-        "report_date": "2026-12-18",
+        "form": "4/A",
+        "filing_date": "2026-12-29",
+        "report_date": "2026-07-01",
         "description": "PRIMARY DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/935703/000093570326000147/xslF345X06/form4.xml"
+        "url": "https://www.sec.gov/Archives/edgar/data/935703/000093570326000150/xslF345X06/form4a.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-23T01:04:45+00:00"
+      "last_checked_utc": "2026-12-30T02:59:32+00:00"
     },
     "DOC": {
       "ticker": "DOC",
@@ -3681,16 +3681,16 @@
       "entity_name": "Alphabet Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "8-K",
+        "form": "4",
         "filing_date": "2026-12-29",
-        "report_date": "2026-12-24",
-        "description": "8-K",
-        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+        "report_date": "2026-12-25",
+        "description": "4",
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513823/xslF345X06/ownership.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-29T16:46:33+00:00"
+      "last_checked_utc": "2026-12-30T02:59:32+00:00"
     },
     "GOOGL": {
       "ticker": "GOOGL",
@@ -3698,16 +3698,16 @@
       "entity_name": "Alphabet Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "8-K",
+        "form": "4",
         "filing_date": "2026-12-29",
-        "report_date": "2026-12-24",
-        "description": "8-K",
-        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+        "report_date": "2026-12-25",
+        "description": "4",
+        "url": "https://www.sec.gov/Archives/edgar/data/1652044/000119312526513823/xslF345X06/ownership.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-29T16:46:33+00:00"
+      "last_checked_utc": "2026-12-30T02:59:32+00:00"
     },
     "GPC": {
       "ticker": "GPC",
@@ -4820,16 +4820,16 @@
       "entity_name": "LENNAR CORP /NEW/",
       "has_filings": true,
       "latest_filing": {
-        "form": "8-K",
-        "filing_date": "2026-12-16",
-        "report_date": "2026-12-16",
-        "description": "8-K",
-        "url": "https://www.sec.gov/Archives/edgar/data/920760/000162828026079770/len-20261216.htm"
+        "form": "4",
+        "filing_date": "2026-12-29",
+        "report_date": "2026-12-24",
+        "description": "4",
+        "url": "https://www.sec.gov/Archives/edgar/data/920760/000119312526513699/xslF345X06/ownership.xml"
       },
       "registration_count": 1,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-30T02:59:32+00:00"
     },
     "LH": {
       "ticker": "LH",
@@ -7880,16 +7880,16 @@
       "entity_name": "TAKE TWO INTERACTIVE SOFTWARE INC",
       "has_filings": true,
       "latest_filing": {
-        "form": "4",
-        "filing_date": "2026-12-16",
-        "report_date": "2026-12-15",
-        "description": "PRIMARY DOCUMENT",
-        "url": "https://www.sec.gov/Archives/edgar/data/946581/000094658126000114/xslF345X06/form4.xml"
+        "form": "144",
+        "filing_date": "2026-12-29",
+        "report_date": "",
+        "description": "xsl144X01/primary_doc.xml",
+        "url": "https://www.sec.gov/Archives/edgar/data/946581/000197372726000073/xsl144X01/primary_doc.xml"
       },
       "registration_count": 2,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-16T23:34:09+00:00"
+      "last_checked_utc": "2026-12-30T02:59:32+00:00"
     },
     "TXN": {
       "ticker": "TXN",
@@ -8822,24 +8822,6 @@
       "url": "https://www.sec.gov/Archives/edgar/data/320335/000032033526000244/gl-20261229.htm"
     },
     {
-      "ticker": "GOOG",
-      "company": "Alphabet Inc.",
-      "form": "8-K",
-      "filing_date": "2026-12-29",
-      "report_date": "2026-12-24",
-      "description": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
-    },
-    {
-      "ticker": "GOOGL",
-      "company": "Alphabet Inc.",
-      "form": "8-K",
-      "filing_date": "2026-12-29",
-      "report_date": "2026-12-24",
-      "description": "8-K",
-      "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
-    },
-    {
       "ticker": "NWS",
       "company": "NEWS CORP",
       "form": "8-K",
@@ -9018,6 +9000,24 @@
       "report_date": "2026-12-23",
       "description": "8-K",
       "url": "https://www.sec.gov/Archives/edgar/data/1174922/000117492226000083/wynn-20261223.htm"
+    },
+    {
+      "ticker": "AFL",
+      "company": "AFLAC INC",
+      "form": "8-K",
+      "filing_date": "2026-12-22",
+      "report_date": "2026-12-22",
+      "description": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/4977/000162828026080871/afl-20261222.htm"
+    },
+    {
+      "ticker": "AOS",
+      "company": "SMITH A O CORP",
+      "form": "8-K",
+      "filing_date": "2026-12-22",
+      "report_date": "2026-12-21",
+      "description": "8-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/91142/000009114226000111/aos-20261221.htm"
     }
   ]
 }
