@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2027-01-01T00:05:45+00:00",
+  "generated_at_utc": "2027-01-01T06:42:23+00:00",
   "company_count": 517,
   "synced_companies": 517,
   "companies": {
@@ -4336,7 +4336,7 @@
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-22T15:29:58+00:00"
+      "last_checked_utc": "2027-01-01T06:42:23+00:00"
     },
     "IQV": {
       "ticker": "IQV",
@@ -8543,16 +8543,16 @@
       "entity_name": "Walmart Inc.",
       "has_filings": true,
       "latest_filing": {
-        "form": "144",
-        "filing_date": "2026-12-29",
-        "report_date": "",
-        "description": "xsl144X01/primary_doc.xml",
-        "url": "https://www.sec.gov/Archives/edgar/data/104169/000195004726012705/xsl144X01/primary_doc.xml"
+        "form": "4",
+        "filing_date": "2026-12-31",
+        "report_date": "2026-12-29",
+        "description": "FORM 4",
+        "url": "https://www.sec.gov/Archives/edgar/data/104169/000205830926000025/xslF345X06/wk-form4_1798770671.xml"
       },
       "registration_count": 0,
       "registration_scan_complete": true,
       "sec_status": "available",
-      "last_checked_utc": "2026-12-29T22:31:34+00:00"
+      "last_checked_utc": "2027-01-01T06:42:23+00:00"
     },
     "WRB": {
       "ticker": "WRB",
